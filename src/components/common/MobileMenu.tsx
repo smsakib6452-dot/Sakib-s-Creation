@@ -4,7 +4,7 @@ import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { X, ArrowUpRight, Mail, Sparkles, Send } from 'lucide-react';
 import { SITE_SETTINGS } from '@/data/content';
-import BrandSymbol from './BrandSymbol';
+import BrandLogo from './BrandLogo';
 import MagneticButton from './MagneticButton';
 
 interface MobileMenuProps {
@@ -64,11 +64,9 @@ export default function MobileMenu({ isOpen, onClose, onOpenInquiry }: MobileMen
     { label: 'Selected Work', href: '#work', num: '03' },
     { label: 'Services', href: '#services', num: '04' },
     { label: 'Creative Process', href: '#process', num: '05' },
-    { label: 'AI + Creative Hub', href: '#ai-creative', num: '06' },
-    { label: 'Creative Playground', href: '#playground', num: '07' },
-    { label: 'Tools Matrix', href: '#tools', num: '08' },
-    { label: 'Learning Roadmap', href: '#journey', num: '09' },
-    { label: 'Contact & Inquire', href: '#contact', num: '10' },
+    { label: 'Creative & AI Playground', href: '#playground', num: '06' },
+    { label: 'Learning Roadmap', href: '#journey', num: '07' },
+    { label: 'Contact & Inquire', href: '#contact', num: '08' },
   ];
 
   const handleLinkClick = (href: string) => {
@@ -96,17 +94,7 @@ export default function MobileMenu({ isOpen, onClose, onOpenInquiry }: MobileMen
     >
       {/* Top Bar */}
       <div className="flex items-center justify-between border-b border-white/10 pb-5">
-        <div className="flex items-center space-x-3">
-          <BrandSymbol size={32} />
-          <div>
-            <div className="font-display tracking-[0.16em] text-xs uppercase font-bold text-white">
-              {SITE_SETTINGS.brandName}
-            </div>
-            <div className="text-[9px] font-mono-meta tracking-wider text-[#f26522] uppercase font-medium">
-              {SITE_SETTINGS.tagline}
-            </div>
-          </div>
-        </div>
+        <BrandLogo symbolSize={34} />
 
         <button
           onClick={onClose}

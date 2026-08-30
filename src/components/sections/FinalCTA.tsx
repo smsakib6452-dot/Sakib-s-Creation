@@ -2,7 +2,8 @@
 
 import React, { useState } from 'react';
 import { SITE_SETTINGS } from '@/data/content';
-import { Send, CheckCircle2, Sparkles, Mail, MapPin, ArrowUpRight } from 'lucide-react';
+import { Send, CheckCircle2, Sparkles, Mail, MapPin, ArrowUpRight, Copy, Check, MessageSquare } from 'lucide-react';
+import confetti from 'canvas-confetti';
 import MagneticButton from '../common/MagneticButton';
 import RevealText from '../common/RevealText';
 
@@ -12,6 +13,7 @@ interface FinalCTAProps {
 
 export default function FinalCTA({ onOpenInquiry }: FinalCTAProps) {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -19,9 +21,46 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps) {
     message: '',
   });
 
+  const generateMailtoUrl = () => {
+    const subject = encodeURIComponent(`Message from ${formData.name} — ${formData.projectType}`);
+    const body = encodeURIComponent(
+      `Hi Sakib,\n\nI reached out via your portfolio website.\n\n` +
+      `Name: ${formData.name}\n` +
+      `Email: ${formData.email}\n` +
+      `Project Type: ${formData.projectType}\n\n` +
+      `Message:\n${formData.message}\n`
+    );
+    return `mailto:${SITE_SETTINGS.email}?subject=${subject}&body=${body}`;
+  };
+
+  const handleCopyMessage = () => {
+    const text = 
+      `MESSAGE FOR SAKIB'S CREATION\n` +
+      `From: ${formData.name} (${formData.email})\n` +
+      `Project Type: ${formData.projectType}\n` +
+      `Message: ${formData.message}`;
+
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!formData.name || !formData.email) return;
+
     setIsSubmitted(true);
+
+    try {
+      confetti({
+        particleCount: 75,
+        spread: 65,
+        origin: { y: 0.7 },
+        colors: ['#f26522', '#ffffff', '#ff7d3b', '#64d2ff'],
+      });
+    } catch (err) {}
+
+    window.open(generateMailtoUrl(), '_blank');
   };
 
   return (
@@ -131,22 +170,55 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps) {
               <div className="absolute top-0 right-0 w-3 h-3 bg-[#f26522]" />
 
               {isSubmitted ? (
-                <div className="text-center py-12 space-y-4 animate-fade-in">
+                <div className="text-center py-10 space-y-5 animate-fade-in">
                   <div className="w-16 h-16 rounded-full bg-[#f26522]/20 border border-[#f26522] flex items-center justify-center text-[#f26522] mx-auto shadow-xl shadow-[#f26522]/30">
                     <CheckCircle2 className="w-8 h-8" />
                   </div>
-                  <h3 className="font-display text-2xl font-bold uppercase text-white">
-                    Message Received
-                  </h3>
-                  <p className="text-sm font-body text-white/70 max-w-md mx-auto">
-                    Thank you! I review every inquiry personally and will get back to you within 24 hours.
-                  </p>
-                  <button
-                    onClick={() => setIsSubmitted(false)}
-                    className="text-xs font-mono-meta text-[#f26522] hover:underline uppercase tracking-wider font-semibold"
-                  >
-                    Send Another Message
-                  </button>
+                  <div className="space-y-2">
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase text-white">
+                      Message Prepared!
+                    </h3>
+                    <p className="text-sm font-body text-white/75 max-w-md mx-auto">
+                      Thank you, <strong className="text-white">{formData.name}</strong>. Your message is ready to send.
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <a
+                      href={generateMailtoUrl()}
+                      className="px-6 py-2.5 rounded-full bg-[#f26522] text-white hover:bg-white hover:text-[#08080a] font-display text-xs uppercase tracking-wider font-bold transition-all flex items-center space-x-2"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Open in Email App</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyMessage}
+                      className="px-5 py-2.5 rounded-full bg-white/[0.05] border border-white/20 hover:border-[#f26522] text-white hover:text-[#f26522] font-mono-meta text-xs uppercase tracking-wider transition-all flex items-center space-x-2"
+                    >
+                      {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                      <span>{copied ? 'Copied Details!' : 'Copy Details'}</span>
+                    </button>
+                  </div>
+
+                  <div className="pt-3">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsSubmitted(false);
+                        setFormData({
+                          name: '',
+                          email: '',
+                          projectType: 'AI Website / Web App',
+                          message: '',
+                        });
+                      }}
+                      className="text-xs font-mono-meta text-white/50 hover:text-[#f26522] uppercase tracking-wider transition-colors"
+                    >
+                      Send Another Message
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4">

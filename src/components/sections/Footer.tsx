@@ -21,9 +21,7 @@ export default function Footer() {
     { label: 'Work', href: '#work' },
     { label: 'Services', href: '#services' },
     { label: 'Process', href: '#process' },
-    { label: 'AI + Creative', href: '#ai-creative' },
     { label: 'Playground', href: '#playground' },
-    { label: 'Tools', href: '#tools' },
     { label: 'Journey', href: '#journey' },
     { label: 'Contact', href: '#contact' },
   ];

@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { PLAYGROUND_EXPERIMENTS } from '@/data/content';
-import { Sparkles, ArrowUpRight, FlaskConical, Play, Layers } from 'lucide-react';
+import { PLAYGROUND_EXPERIMENTS, AI_CREATIVE_NODES } from '@/data/content';
+import { Sparkles, ArrowUpRight, Eye, Zap, Bot, Crosshair } from 'lucide-react';
 import RevealText from '../common/RevealText';
 
 export default function PlaygroundSection() {
@@ -15,6 +15,17 @@ export default function PlaygroundSection() {
       ? PLAYGROUND_EXPERIMENTS
       : PLAYGROUND_EXPERIMENTS.filter((exp) => exp.category === activeCategory);
 
+  const getIcon = (iconName: string) => {
+    switch (iconName) {
+      case 'Eye':
+        return <Eye className="w-5 h-5" />;
+      case 'Zap':
+        return <Zap className="w-5 h-5" />;
+      default:
+        return <Sparkles className="w-5 h-5" />;
+    }
+  };
+
   return (
     <section
       id="playground"
@@ -26,22 +37,100 @@ export default function PlaygroundSection() {
           <div>
             <div className="flex items-center space-x-3 mb-2">
               <span className="font-mono-meta text-xs text-[#f26522] font-semibold tracking-widest">
-                07 // DIGITAL LABORATORY
+                06 // DIGITAL LABORATORY & AI
               </span>
               <span className="text-white/20 text-xs">/</span>
               <span className="font-mono-meta text-xs tracking-widest uppercase text-white/50">
-                CURIOSITY & PROTOTYPES
+                PROTOTYPES & EXPERIMENTS
               </span>
             </div>
             <RevealText
               as="h2"
               className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white"
             >
-              Creative Playground
+              Creative & AI Playground
             </RevealText>
           </div>
 
-          {/* Category Filter Pills */}
+          <div className="flex items-center space-x-2 text-xs font-mono-meta text-white/60 uppercase tracking-widest">
+            <span className="w-2 h-2 rounded-full bg-[#f26522] animate-ping" />
+            <span>HUMAN INTUITION × AI VELOCITY</span>
+          </div>
+        </div>
+
+        {/* AI Philosophy & 3-Stage Pipeline */}
+        <div className="mb-16 space-y-8">
+          <div className="p-8 sm:p-10 rounded-3xl bg-[#13131a] border border-[#f26522]/30 shadow-2xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-96 h-96 bg-[#f26522]/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-0 right-0 w-3 h-3 bg-[#f26522]" />
+
+            <div className="max-w-3xl space-y-3 relative z-10">
+              <span className="text-[11px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold flex items-center space-x-2">
+                <Crosshair className="w-3.5 h-3.5" />
+                <span>AI CREATIVE PHILOSOPHY</span>
+              </span>
+              <h3 className="font-display text-xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+                AI is a precision brush in the hands of a designer.
+              </h3>
+              <p className="text-xs sm:text-sm font-body text-white/80 leading-relaxed">
+                I leverage cutting-edge AI not to replace creative taste, but to explore expansive design variations, accelerate architectural scaffolding, and test interactive prototypes at record velocity.
+              </p>
+            </div>
+          </div>
+
+          {/* 3-Node Architecture Pipeline */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {AI_CREATIVE_NODES.map((node, idx) => (
+              <div
+                key={node.id}
+                data-cursor-text="PIPELINE"
+                className="p-6 sm:p-7 rounded-2xl bg-[#13131a] border border-white/10 hover:border-[#f26522]/50 transition-all duration-300 space-y-4 relative group overflow-hidden"
+              >
+                <div className="absolute top-0 right-0 w-2 h-2 bg-[#f26522]" />
+
+                <div className="flex items-center justify-between">
+                  <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#f26522]">
+                    {getIcon(node.icon)}
+                  </div>
+                  <span className="font-mono-meta text-[11px] tracking-widest uppercase text-white/40 font-medium">
+                    PHASE 0{idx + 1}
+                  </span>
+                </div>
+
+                <div>
+                  <span className="text-[10px] font-mono-meta tracking-widest uppercase block text-[#f26522] font-semibold">
+                    {node.category}
+                  </span>
+                  <h4 className="font-display text-base sm:text-lg font-bold uppercase text-white tracking-tight mt-0.5">
+                    {node.title}
+                  </h4>
+                </div>
+
+                <p className="text-xs font-body text-white/70 leading-relaxed">
+                  {node.description}
+                </p>
+
+                <div className="pt-2 border-t border-white/5 flex flex-wrap gap-1.5">
+                  {node.tools.map((tool, tIdx) => (
+                    <span
+                      key={tIdx}
+                      className="px-2.5 py-0.5 rounded-md bg-white/[0.04] text-[10px] font-mono-meta text-white/75"
+                    >
+                      {tool}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Experiments Filter Bar */}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 mb-8 border-b border-white/10">
+          <span className="font-mono-meta text-xs uppercase tracking-widest text-white/60 font-semibold">
+            EXPLORE ACTIVE LAB EXPERIMENTS
+          </span>
+
           <div className="flex flex-wrap gap-2">
             {categories.map((cat) => (
               <button
@@ -134,3 +223,4 @@ export default function PlaygroundSection() {
     </section>
   );
 }
+

@@ -1,136 +1,232 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
+import { Volume2, VolumeX, Sparkles } from 'lucide-react';
 
 export default function AudioAmbience() {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioCtxRef = useRef<AudioContext | null>(null);
-  const gainNodeRef = useRef<GainNode | null>(null);
-  const oscillatorsRef = useRef<OscillatorNode[]>([]);
-  const isSetupRef = useRef(false);
+  const masterGainRef = useRef<GainNode | null>(null);
+  const compressorRef = useRef<DynamicsCompressorNode | null>(null);
+  const oscNodesRef = useRef<{ osc: OscillatorNode; gain: GainNode }[]>([]);
+  const chimeIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  const initAudio = () => {
-    if (isSetupRef.current) return;
+  // Play a soft, beautiful crystal chime note
+  const playChimeNote = (ctx: AudioContext, freq: number, startTime: number, volume = 0.3) => {
+    try {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const filter = ctx.createBiquadFilter();
 
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, startTime);
+
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(freq, startTime);
+      filter.Q.setValueAtTime(3.0, startTime);
+
+      gain.gain.setValueAtTime(0.0001, startTime);
+      gain.gain.linearRampToValueAtTime(volume, startTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + 1.6);
+
+      osc.connect(filter);
+      filter.connect(gain);
+
+      if (masterGainRef.current) {
+        gain.connect(masterGainRef.current);
+      } else {
+        gain.connect(ctx.destination);
+      }
+
+      osc.start(startTime);
+      osc.stop(startTime + 1.8);
+    } catch (e) {
+      console.warn('Chime note error:', e);
+    }
+  };
+
+  // Play ascending intro chord arpeggio on start
+  const playIntroArpeggio = (ctx: AudioContext) => {
+    const notes = [440, 554.37, 659.25, 880, 1108.73]; // A4, C#5, E5, A5, C#6
+    const now = ctx.currentTime;
+    notes.forEach((freq, idx) => {
+      playChimeNote(ctx, freq, now + idx * 0.12, 0.35);
+    });
+  };
+
+  const startAmbience = async () => {
     try {
       const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
-      const ctx = new AudioCtx();
-      audioCtxRef.current = ctx;
+      if (!audioCtxRef.current || audioCtxRef.current.state === 'closed') {
+        audioCtxRef.current = new AudioCtx();
+      }
 
-      const masterGain = ctx.createGain();
-      masterGain.gain.setValueAtTime(0, ctx.currentTime);
-      masterGain.connect(ctx.destination);
-      gainNodeRef.current = masterGain;
+      const ctx = audioCtxRef.current;
+      if (ctx.state === 'suspended') {
+        await ctx.resume();
+      }
 
-      // Create rich ambient chord frequencies (A=432Hz harmonic base: 108Hz, 216Hz, 324Hz, 432Hz, 648Hz)
-      const freqs = [108, 216, 324, 432, 648];
-      const oscs: OscillatorNode[] = [];
+      // Dynamics Compressor to prevent distortion & enhance loudness
+      const compressor = ctx.createDynamicsCompressor();
+      compressor.threshold.setValueAtTime(-14, ctx.currentTime);
+      compressor.knee.setValueAtTime(24, ctx.currentTime);
+      compressor.ratio.setValueAtTime(8, ctx.currentTime);
+      compressor.attack.setValueAtTime(0.003, ctx.currentTime);
+      compressor.release.setValueAtTime(0.25, ctx.currentTime);
+      compressor.connect(ctx.destination);
+      compressorRef.current = compressor;
 
-      freqs.forEach((freq, idx) => {
+      // Master Gain
+      const master = ctx.createGain();
+      master.gain.setValueAtTime(0.0001, ctx.currentTime);
+      master.gain.linearRampToValueAtTime(0.48, ctx.currentTime + 1.0);
+      master.connect(compressor);
+      masterGainRef.current = master;
+
+      // Play immediate crisp intro arpeggio
+      playIntroArpeggio(ctx);
+
+      // Lush 5-voice ambient drone chord (A2, E3, A3, C#4, E4, A4)
+      const chordFrequencies = [110, 164.81, 220, 277.18, 329.63, 440];
+      const nodes: { osc: OscillatorNode; gain: GainNode }[] = [];
+
+      chordFrequencies.forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const oscGain = ctx.createGain();
         const filter = ctx.createBiquadFilter();
 
         osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
         osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        // Stereo chorus detuning
+        osc.detune.setValueAtTime((idx - 2.5) * 6, ctx.currentTime);
 
-        // Subtle detune for lush chorus effect
-        osc.detune.setValueAtTime((idx - 2) * 4, ctx.currentTime);
-
-        // Lowpass warm cinematic filter
         filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(450 + idx * 80, ctx.currentTime);
-        filter.Q.setValueAtTime(1.2, ctx.currentTime);
+        filter.frequency.setValueAtTime(600 + idx * 120, ctx.currentTime);
+        filter.Q.setValueAtTime(1.8, ctx.currentTime);
 
-        // Individual gains
-        oscGain.gain.setValueAtTime(0.04 / (idx + 1), ctx.currentTime);
+        // Substantial audible gain
+        const voiceGain = idx === 0 ? 0.22 : 0.16;
+        oscGain.gain.setValueAtTime(voiceGain, ctx.currentTime);
 
         osc.connect(filter);
         filter.connect(oscGain);
-        oscGain.connect(masterGain);
+        oscGain.connect(master);
 
         osc.start();
-        oscs.push(osc);
+        nodes.push({ osc, gain: oscGain });
       });
 
-      oscillatorsRef.current = oscs;
-      isSetupRef.current = true;
+      oscNodesRef.current = nodes;
+      setIsPlaying(true);
+
+      // Random harmonic crystal chimes every 3.5 seconds
+      const pentatonicChimes = [523.25, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51];
+      chimeIntervalRef.current = setInterval(() => {
+        if (audioCtxRef.current && audioCtxRef.current.state === 'running') {
+          const randomFreq = pentatonicChimes[Math.floor(Math.random() * pentatonicChimes.length)];
+          playChimeNote(audioCtxRef.current, randomFreq, audioCtxRef.current.currentTime + 0.05, 0.25);
+        }
+      }, 3400);
     } catch (e) {
-      console.warn('Web Audio API not supported or blocked:', e);
+      console.error('Failed to start audio ambience:', e);
+      setIsPlaying(false);
     }
   };
 
-  const toggleSound = () => {
-    if (!isSetupRef.current) {
-      initAudio();
-    }
+  const stopAmbience = () => {
+    try {
+      if (chimeIntervalRef.current) {
+        clearInterval(chimeIntervalRef.current);
+        chimeIntervalRef.current = null;
+      }
 
-    if (!audioCtxRef.current || !gainNodeRef.current) return;
+      if (masterGainRef.current && audioCtxRef.current) {
+        const ctx = audioCtxRef.current;
+        masterGainRef.current.gain.cancelScheduledValues(ctx.currentTime);
+        masterGainRef.current.gain.setValueAtTime(masterGainRef.current.gain.value, ctx.currentTime);
+        masterGainRef.current.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.35);
 
-    if (audioCtxRef.current.state === 'suspended') {
-      audioCtxRef.current.resume();
-    }
-
-    const ctx = audioCtxRef.current;
-    const gain = gainNodeRef.current;
-
-    if (!isPlaying) {
-      // Fade in smoothly over 1.8 seconds
-      gain.gain.cancelScheduledValues(ctx.currentTime);
-      gain.gain.setValueAtTime(gain.gain.value, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.12, ctx.currentTime + 1.8);
-      setIsPlaying(true);
-    } else {
-      // Fade out smoothly over 0.8 seconds
-      gain.gain.cancelScheduledValues(ctx.currentTime);
-      gain.gain.setValueAtTime(gain.gain.value, ctx.currentTime);
-      gain.gain.linearRampToValueAtTime(0.0001, ctx.currentTime + 0.8);
+        setTimeout(() => {
+          oscNodesRef.current.forEach(({ osc }) => {
+            try {
+              osc.stop();
+              osc.disconnect();
+            } catch (err) {}
+          });
+          oscNodesRef.current = [];
+          if (ctx.state !== 'closed') {
+            ctx.suspend();
+          }
+        }, 400);
+      }
       setIsPlaying(false);
+    } catch (e) {
+      console.error('Failed to stop audio ambience:', e);
+      setIsPlaying(false);
+    }
+  };
+
+  const toggleSound = async () => {
+    if (!isPlaying) {
+      await startAmbience();
+    } else {
+      stopAmbience();
     }
   };
 
   useEffect(() => {
     return () => {
+      if (chimeIntervalRef.current) {
+        clearInterval(chimeIntervalRef.current);
+      }
       if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
-        audioCtxRef.current.close();
+        try {
+          audioCtxRef.current.close();
+        } catch (e) {}
       }
     };
   }, []);
 
   return (
     <button
+      type="button"
       onClick={toggleSound}
       data-cursor-text={isPlaying ? 'MUTE' : 'SOUND'}
-      className="group relative flex items-center space-x-2 px-3 py-1.5 rounded-full border border-white/10 bg-[#13131a]/80 backdrop-blur-md text-white/70 hover:text-[#f26522] hover:border-[#f26522]/40 transition-all duration-300 select-none text-xs"
+      className={`group relative flex items-center space-x-2 px-3 py-1 rounded-full border transition-all duration-300 select-none cursor-pointer ${
+        isPlaying
+          ? 'bg-[#f26522] border-[#f26522] text-white font-bold shadow-[0_0_16px_rgba(242,101,34,0.35)]'
+          : 'bg-[#0f0f14]/75 backdrop-blur-md border-white/[0.08] text-white/60 hover:text-white hover:border-white/20 shadow-sm'
+      }`}
       aria-label={isPlaying ? 'Mute ambient sound' : 'Enable ambient sound'}
     >
-      <div className="flex items-end space-x-0.5 h-3 w-3.5">
+      <div className="flex items-end space-x-0.5 h-3 w-3">
         <span
-          className={`w-0.5 bg-current rounded-full transition-all ${
-            isPlaying ? 'h-full animate-[pulse_0.8s_ease-in-out_infinite]' : 'h-1'
+          className={`w-0.5 bg-current rounded-full transition-all duration-200 ${
+            isPlaying ? 'h-full animate-[pulse_0.6s_ease-in-out_infinite]' : 'h-1.5'
           }`}
         />
         <span
-          className={`w-0.5 bg-current rounded-full transition-all ${
-            isPlaying ? 'h-2/3 animate-[pulse_1.1s_ease-in-out_infinite_0.2s]' : 'h-2'
+          className={`w-0.5 bg-current rounded-full transition-all duration-200 ${
+            isPlaying ? 'h-2/3 animate-[pulse_0.9s_ease-in-out_infinite_0.15s]' : 'h-2.5'
           }`}
         />
         <span
-          className={`w-0.5 bg-current rounded-full transition-all ${
-            isPlaying ? 'h-full animate-[pulse_0.9s_ease-in-out_infinite_0.4s]' : 'h-1'
+          className={`w-0.5 bg-current rounded-full transition-all duration-200 ${
+            isPlaying ? 'h-full animate-[pulse_0.75s_ease-in-out_infinite_0.3s]' : 'h-1'
           }`}
         />
         <span
-          className={`w-0.5 bg-current rounded-full transition-all ${
-            isPlaying ? 'h-1/2 animate-[pulse_1.3s_ease-in-out_infinite_0.1s]' : 'h-1.5'
+          className={`w-0.5 bg-current rounded-full transition-all duration-200 ${
+            isPlaying ? 'h-1/2 animate-[pulse_1.1s_ease-in-out_infinite_0.1s]' : 'h-2'
           }`}
         />
       </div>
 
-      <span className="font-mono-meta tracking-wider text-[10px] uppercase font-medium">
-        {isPlaying ? 'ATMOSPHERE ON' : 'SOUND'}
+      <span className="font-mono-meta tracking-[0.12em] text-[9.5px] sm:text-[10px] uppercase font-semibold">
+        {isPlaying ? 'ATMOSPHERE' : 'SOUND'}
       </span>
     </button>
   );
 }
+
+

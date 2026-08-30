@@ -15,9 +15,7 @@ import SkillsSection from '@/components/sections/SkillsSection';
 import FeaturedWorks from '@/components/sections/FeaturedWorks';
 import ServicesShowcase from '@/components/sections/ServicesShowcase';
 import ProcessSection from '@/components/sections/ProcessSection';
-import AICreativeSection from '@/components/sections/AICreativeSection';
 import PlaygroundSection from '@/components/sections/PlaygroundSection';
-import ToolsSection from '@/components/sections/ToolsSection';
 import LearningJourneySection from '@/components/sections/LearningJourneySection';
 import CinematicStatement from '@/components/sections/CinematicStatement';
 import FinalCTA from '@/components/sections/FinalCTA';
@@ -45,7 +43,7 @@ export default function Home() {
       {/* Custom Physics Cursor for Desktop */}
       <CustomCursor />
 
-      {/* Branded Preloader Experience */}
+      {/* Branded Preloader Experience with Authentic Logo */}
       {isLoading && <Preloader onComplete={handlePreloaderComplete} />}
 
       {/* Main Page Content */}
@@ -53,7 +51,7 @@ export default function Home() {
         {/* Floating Minimal Navigation Bar */}
         <Navbar onOpenInquiry={() => setIsInquiryOpen(true)} />
 
-        {/* 1. Hero Section (Signature 1: Interactive Floating Creative Canvas) */}
+        {/* 1. Hero Section (Interactive Floating Creative Canvas & Authentic Monogram) */}
         <Hero onOpenInquiry={() => setIsInquiryOpen(true)} />
 
         {/* 2. Introduction & About ("More Than One Skill. One Creative Mind.") */}
@@ -62,10 +60,10 @@ export default function Home() {
         {/* Infinite Dynamic Marquee */}
         <InfiniteMarquee />
 
-        {/* 3. Dynamic Skills System & Capabilities Matrix */}
+        {/* 3. Dynamic Skills & Toolchain Matrix */}
         <SkillsSection />
 
-        {/* 4. Selected Work / Featured Projects (Signature 2: Parallax & Case Studies) */}
+        {/* 4. Selected Work / Featured Projects (Case Studies) */}
         <FeaturedWorks onSelectProject={(proj) => setSelectedProject(proj)} />
 
         {/* 5. Core Services Showcase */}
@@ -74,25 +72,19 @@ export default function Home() {
         {/* 6. Creative Process (01 Discover → 06 Launch) */}
         <ProcessSection />
 
-        {/* 7. Where Creativity Meets AI Hub */}
-        <AICreativeSection />
-
-        {/* 8. Creative Playground (UI, AI & Motion Studies) */}
+        {/* 7. Creative & AI Playground (Prototypes, Experiments & AI Synergy) */}
         <PlaygroundSection />
 
-        {/* 9. Tools & Technology Matrix */}
-        <ToolsSection />
-
-        {/* 10. Learning Journey Roadmap ("Still Learning. Still Building.") */}
+        {/* 8. Learning Journey Roadmap ("Still Learning. Still Building.") */}
         <LearningJourneySection />
 
-        {/* 11. Signature 3: Cinematic Typography Brand Statement */}
+        {/* 9. Cinematic Typography Brand Statement */}
         <CinematicStatement />
 
-        {/* 12. Final CTA & Interactive Contact Form */}
+        {/* 10. Final CTA & Interactive Contact Form */}
         <FinalCTA onOpenInquiry={() => setIsInquiryOpen(true)} />
 
-        {/* 13. Minimal Architectural Footer */}
+        {/* 11. Minimal Architectural Footer */}
         <Footer />
       </main>
 

@@ -223,6 +223,16 @@ html.lenis, html.lenis body {
   animation: beaconPulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
+/* Subtle float for hero system card */
+@keyframes floatSubtle {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
 /* Precision Vector Guide Line Utility */
 .precision-guide {
   position: relative;
@@ -236,18 +246,20 @@ html.lenis, html.lenis body {
   background: linear-gradient(180deg, transparent, rgba(242, 101, 34, 0.3), transparent);
 }
 
-/* Custom Cursor Hide Native on Desktop */
+/* Custom Cursor Behavior */
 @media (hover: hover) and (pointer: fine) {
   body.has-custom-cursor {
-    cursor: none !important;
+    cursor: default;
   }
   body.has-custom-cursor a,
   body.has-custom-cursor button,
-  body.has-custom-cursor input,
-  body.has-custom-cursor select,
-  body.has-custom-cursor textarea,
   body.has-custom-cursor [role="button"] {
-    cursor: none !important;
+    cursor: pointer;
+  }
+  body.has-custom-cursor input,
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor select {
+    cursor: text !important;
   }
 }
 

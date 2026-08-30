@@ -1,11 +1,9 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
-import { X, Check, Sparkles, Send, ArrowRight } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, Check, Sparkles, Send, Copy, Mail, MessageSquare, ArrowRight, ExternalLink } from 'lucide-react';
 import confetti from 'canvas-confetti';
-import MagneticButton from '../common/MagneticButton';
 import { SITE_SETTINGS } from '@/data/content';
-import gsap from 'gsap';
 
 interface ProjectInquiryModalProps {
   isOpen: boolean;
@@ -13,23 +11,22 @@ interface ProjectInquiryModalProps {
 }
 
 export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryModalProps) {
-  const modalRef = useRef<HTMLDivElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-
   const [selectedServices, setSelectedServices] = useState<string[]>([
     'AI-Driven Website Building',
   ]);
   const [selectedBudget, setSelectedBudget] = useState<string>('$800 – $2,000');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
   const [projectBrief, setProjectBrief] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   const servicesList = [
     'Graphic Design & Branding',
     'AI-Driven Website Building',
-    'Website Design & UI',
+    'Next.js Web Development',
     'App Concepts & Prototyping',
     'UI/UX Design Systems',
     'Creative Digital Experiences & Motion',
@@ -51,29 +48,67 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
   };
 
   useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && isOpen) {
+        onClose();
+      }
+    };
+
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      gsap.to(modalRef.current, { opacity: 1, duration: 0.3 });
-      gsap.fromTo(
-        panelRef.current,
-        { x: '100%' },
-        { x: '0%', duration: 0.5, ease: 'power4.out' }
-      );
+      window.addEventListener('keydown', handleKeyDown);
     } else {
       document.body.style.overflow = '';
-      if (panelRef.current && modalRef.current) {
-        gsap.to(panelRef.current, {
-          x: '100%',
-          duration: 0.35,
-          ease: 'power3.in',
-          onComplete: () => {
-            setIsSuccess(false);
-          },
-        });
-        gsap.to(modalRef.current, { opacity: 0, duration: 0.35 });
-      }
     }
-  }, [isOpen]);
+
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isOpen, onClose]);
+
+  const generateMailtoLink = () => {
+    const subject = encodeURIComponent(`Project Inquiry from ${name || 'Prospective Client'} — SAKIB'S CREATION`);
+    const body = encodeURIComponent(
+      `Hi Sakib,\n\nI would like to discuss a project with SAKIB'S CREATION.\n\n` +
+      `CLIENT DETAILS:\n` +
+      `Name: ${name || 'N/A'}\n` +
+      `Email: ${email || 'N/A'}\n` +
+      `Phone/WhatsApp: ${phone || 'N/A'}\n\n` +
+      `PROJECT SCOPE:\n` +
+      `Services: ${selectedServices.join(', ') || 'General Inquiry'}\n` +
+      `Estimated Budget: ${selectedBudget}\n\n` +
+      `PROJECT BRIEF & GOALS:\n` +
+      `${projectBrief || 'N/A'}\n\n` +
+      `Looking forward to collaborating!`
+    );
+    return `mailto:${SITE_SETTINGS.email}?subject=${subject}&body=${body}`;
+  };
+
+  const generateWhatsAppLink = () => {
+    const text = encodeURIComponent(
+      `Hello Sakib! I'm interested in collaborating with SAKIB'S CREATION.\n\n` +
+      `Name: ${name || 'Client'}\n` +
+      `Services: ${selectedServices.join(', ')}\n` +
+      `Budget: ${selectedBudget}\n` +
+      `Brief: ${projectBrief || 'Let\'s discuss requirements'}`
+    );
+    return `https://wa.me/?text=${text}`;
+  };
+
+  const handleCopyBrief = () => {
+    const briefText = 
+      `PROJECT INQUIRY FOR SAKIB'S CREATION\n` +
+      `Client: ${name || 'N/A'} (${email || 'N/A'})\n` +
+      `Phone: ${phone || 'N/A'}\n` +
+      `Services: ${selectedServices.join(', ')}\n` +
+      `Budget: ${selectedBudget}\n` +
+      `Brief: ${projectBrief || 'N/A'}`;
+
+    navigator.clipboard.writeText(briefText);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2500);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -86,27 +121,31 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
       setIsSuccess(true);
 
       // Gold celebratory particles
-      confetti({
-        particleCount: 70,
-        spread: 60,
-        origin: { y: 0.6 },
-        colors: ['#f26522', '#64d2ff', '#ffffff', '#a78bfa'],
-      });
-    }, 900);
+      try {
+        confetti({
+          particleCount: 80,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#f26522', '#ffffff', '#ff7d3b', '#64d2ff'],
+        });
+      } catch (err) {}
+
+      // Automatically attempt to open email client
+      const mailtoUrl = generateMailtoLink();
+      window.open(mailtoUrl, '_blank');
+    }, 600);
   };
 
   if (!isOpen) return null;
 
   return (
     <div
-      ref={modalRef}
-      className="fixed inset-0 z-[100000] bg-black/85 backdrop-blur-xl flex justify-end opacity-0 select-none"
+      className="fixed inset-0 z-[100000] bg-black/85 backdrop-blur-md flex justify-end animate-fade-in"
       onClick={onClose}
     >
       <div
-        ref={panelRef}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl h-full bg-[#0d0d12] border-l border-white/15 p-6 sm:p-10 lg:p-12 overflow-y-auto flex flex-col justify-between shadow-2xl shadow-black"
+        className="w-full max-w-2xl h-full bg-[#0d0d12] border-l border-white/15 p-6 sm:p-10 lg:p-12 overflow-y-auto flex flex-col justify-between shadow-2xl shadow-black animate-slide-in-right"
       >
         {/* Top Bar */}
         <div>
@@ -119,9 +158,10 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
             </div>
 
             <button
+              type="button"
               onClick={onClose}
               data-cursor-text="CLOSE"
-              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-[#f26522] transition-colors bg-[#13131a]"
+              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-[#f26522] transition-colors bg-[#13131a] cursor-pointer"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
@@ -129,46 +169,88 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
           </div>
 
           {/* Form Content */}
-          <div className="py-8">
+          <div className="py-6 sm:py-8">
             {isSuccess ? (
-              <div className="py-16 text-center space-y-6 animate-fade-in">
-                <div className="w-16 h-16 rounded-full bg-[#f26522]/15 border border-[#f26522] flex items-center justify-center mx-auto text-[#f26522]">
+              <div className="py-8 text-center space-y-6 animate-fade-in">
+                <div className="w-16 h-16 rounded-full bg-[#f26522]/20 border border-[#f26522] flex items-center justify-center mx-auto text-[#f26522] shadow-xl shadow-[#f26522]/25">
                   <Check className="w-8 h-8" />
                 </div>
 
                 <div className="space-y-2">
                   <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
-                    Inquiry Transmitted!
+                    Inquiry Created Successfully!
                   </h3>
-                  <p className="text-sm font-body text-white/70 max-w-md mx-auto">
-                    Thank you, {name}. Your creative inquiry has been received. I will review your requirements and reach out via email shortly.
+                  <p className="text-xs sm:text-sm font-body text-white/75 max-w-md mx-auto leading-relaxed">
+                    Thank you, <strong className="text-white">{name}</strong>. Your project brief has been compiled. You can send it directly via email or copy the brief details below.
                   </p>
                 </div>
 
-                <div className="pt-4">
-                  <MagneticButton
-                    onClick={onClose}
-                    cursorText="CLOSE"
-                    className="px-8 py-3 rounded-full bg-[#f26522] text-[#08080a] font-display text-xs uppercase tracking-widest font-bold hover:bg-white transition-colors"
+                {/* Quick Action Hub */}
+                <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3 text-left max-w-md mx-auto">
+                  <span className="text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
+                    DIRECT TRANSMISSION OPTIONS
+                  </span>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <a
+                      href={generateMailtoLink()}
+                      className="p-3 rounded-xl bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-wider font-bold transition-all flex items-center justify-center space-x-2 text-center shadow-md shadow-[#f26522]/20"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Open in Email</span>
+                    </a>
+
+                    <button
+                      type="button"
+                      onClick={handleCopyBrief}
+                      className="p-3 rounded-xl bg-white/[0.05] border border-white/15 hover:border-[#f26522] text-white hover:text-[#f26522] font-mono-meta text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2"
+                    >
+                      {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                      <span>{copied ? 'Copied Brief!' : 'Copy Brief'}</span>
+                    </button>
+                  </div>
+
+                  <a
+                    href={generateWhatsAppLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full p-3 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 hover:bg-[#25D366]/25 text-[#25D366] font-mono-meta text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2"
                   >
-                    Return to Portfolio
-                  </MagneticButton>
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Send on WhatsApp</span>
+                  </a>
+                </div>
+
+                <div className="pt-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setIsSuccess(false);
+                      setName('');
+                      setEmail('');
+                      setPhone('');
+                      setProjectBrief('');
+                    }}
+                    className="text-xs font-mono-meta text-white/50 hover:text-[#f26522] uppercase tracking-wider transition-colors"
+                  >
+                    Start Another Inquiry
+                  </button>
                 </div>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-8">
+              <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-8">
                 <div className="space-y-2">
                   <h2 className="font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight text-white">
                     Let&apos;s Build What&apos;s Next
                   </h2>
-                  <p className="text-xs sm:text-sm font-body text-white/60">
-                    Select your project scope and tell me about the vision you want to bring to life.
+                  <p className="text-xs sm:text-sm font-body text-white/70">
+                    Select your project requirements and share details about your vision.
                   </p>
                 </div>
 
                 {/* Service Selection Chips */}
                 <div className="space-y-3">
-                  <span className="text-[10px] font-mono-meta tracking-widest uppercase text-white/40 block">
+                  <span className="text-[10px] font-mono-meta tracking-widest uppercase text-[#f26522] block font-semibold">
                     01 // REQUIRED SERVICES
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -180,10 +262,10 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
                           type="button"
                           onClick={() => toggleService(service)}
                           data-cursor-text="SELECT"
-                          className={`px-3.5 py-2 rounded-xl text-xs font-mono-meta tracking-wider transition-all duration-300 flex items-center space-x-1.5 ${
+                          className={`px-3.5 py-2 rounded-xl text-xs font-mono-meta tracking-wider transition-all duration-200 flex items-center space-x-1.5 cursor-pointer ${
                             isSelected
-                              ? 'bg-[#f26522] text-[#08080a] font-bold shadow-md shadow-[#f26522]/20'
-                              : 'bg-white/[0.03] border border-white/10 text-white/70 hover:border-white/30'
+                              ? 'bg-[#f26522] text-white font-bold shadow-md shadow-[#f26522]/20'
+                              : 'bg-white/[0.04] border border-white/10 text-white/80 hover:border-white/30 hover:bg-white/[0.08]'
                           }`}
                         >
                           {isSelected && <Check className="w-3.5 h-3.5" />}
@@ -196,7 +278,7 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
 
                 {/* Budget Selection */}
                 <div className="space-y-3">
-                  <span className="text-[10px] font-mono-meta tracking-widest uppercase text-white/40 block">
+                  <span className="text-[10px] font-mono-meta tracking-widest uppercase text-[#f26522] block font-semibold">
                     02 // ESTIMATED BUDGET SCOPE
                   </span>
                   <div className="grid grid-cols-2 gap-2">
@@ -208,10 +290,10 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
                           type="button"
                           onClick={() => setSelectedBudget(tier)}
                           data-cursor-text="TIER"
-                          className={`p-3 rounded-xl border text-xs font-mono-meta text-center transition-all ${
+                          className={`p-3 rounded-xl border text-xs font-mono-meta text-center transition-all cursor-pointer ${
                             isSelected
-                              ? 'border-[#f26522] bg-[#f26522]/15 text-[#f26522] font-bold'
-                              : 'border-white/10 bg-white/[0.02] text-white/70 hover:border-white/20'
+                              ? 'border-[#f26522] bg-[#f26522]/20 text-[#f26522] font-bold shadow-sm shadow-[#f26522]/20'
+                              : 'border-white/10 bg-white/[0.02] text-white/70 hover:border-white/25 hover:bg-white/[0.05]'
                           }`}
                         >
                           {tier}
@@ -223,13 +305,13 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
 
                 {/* Contact Fields */}
                 <div className="space-y-4">
-                  <span className="text-[10px] font-mono-meta tracking-widest uppercase text-white/40 block">
+                  <span className="text-[10px] font-mono-meta tracking-widest uppercase text-[#f26522] block font-semibold">
                     03 // YOUR INFORMATION
                   </span>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="block text-[10px] font-mono-meta uppercase tracking-wider text-white/60">
+                      <label className="block text-[10px] font-mono-meta uppercase tracking-wider text-white/70">
                         Name *
                       </label>
                       <input
@@ -237,13 +319,13 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
                         required
                         value={name}
                         onChange={(e) => setName(e.target.value)}
-                        placeholder="e.g. Jordan Lee"
-                        className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white text-xs font-body focus:outline-none focus:border-[#f26522] transition-colors"
+                        placeholder="Your Name / Company"
+                        className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-xs font-body focus:outline-none focus:border-[#f26522] focus:ring-1 focus:ring-[#f26522] transition-colors"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="block text-[10px] font-mono-meta uppercase tracking-wider text-white/60">
+                      <label className="block text-[10px] font-mono-meta uppercase tracking-wider text-white/70">
                         Email Address *
                       </label>
                       <input
@@ -251,22 +333,35 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
                         required
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
-                        placeholder="jordan@domain.com"
-                        className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white text-xs font-body focus:outline-none focus:border-[#f26522] transition-colors"
+                        placeholder="you@domain.com"
+                        className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-xs font-body focus:outline-none focus:border-[#f26522] focus:ring-1 focus:ring-[#f26522] transition-colors"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="block text-[10px] font-mono-meta uppercase tracking-wider text-white/60">
+                    <label className="block text-[10px] font-mono-meta uppercase tracking-wider text-white/70">
+                      Phone / WhatsApp (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+880 / WhatsApp number"
+                      className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-xs font-body focus:outline-none focus:border-[#f26522] focus:ring-1 focus:ring-[#f26522] transition-colors"
+                    />
+                  </div>
+
+                  <div className="space-y-1.5">
+                    <label className="block text-[10px] font-mono-meta uppercase tracking-wider text-white/70">
                       Project Vision & Brief
                     </label>
                     <textarea
                       rows={4}
                       value={projectBrief}
                       onChange={(e) => setProjectBrief(e.target.value)}
-                      placeholder="Share any key goals, inspirations, timeline expectations..."
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/10 text-white text-xs font-body focus:outline-none focus:border-[#f26522] transition-colors resize-none"
+                      placeholder="Tell me about your goals, brand requirements, timeline expectations..."
+                      className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/15 text-white text-xs font-body focus:outline-none focus:border-[#f26522] focus:ring-1 focus:ring-[#f26522] transition-colors resize-none"
                     />
                   </div>
                 </div>
@@ -275,10 +370,10 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
                   type="submit"
                   disabled={isSubmitting}
                   data-cursor-text="SUBMIT"
-                  className="w-full py-4 rounded-xl bg-[#f26522] hover:bg-white text-[#08080a] font-display text-xs uppercase tracking-widest font-bold transition-all duration-300 flex items-center justify-center space-x-2 shadow-xl shadow-[#f26522]/20"
+                  className="w-full py-4 rounded-xl bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-widest font-bold transition-all duration-300 flex items-center justify-center space-x-2 shadow-xl shadow-[#f26522]/25 cursor-pointer"
                 >
                   {isSubmitting ? (
-                    <span>Submitting Brief...</span>
+                    <span>Processing Brief...</span>
                   ) : (
                     <>
                       <span>Transmit Project Inquiry</span>
@@ -292,11 +387,18 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
         </div>
 
         {/* Bottom Drawer Footer */}
-        <div className="pt-6 border-t border-white/10 flex items-center justify-between text-[11px] font-mono-meta text-white/40">
-          <span>{SITE_SETTINGS.location}</span>
-          <span className="text-[#f26522]">Direct Response &bull; 24-48 Hours</span>
+        <div className="pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono-meta text-white/50">
+          <a
+            href={`mailto:${SITE_SETTINGS.email}`}
+            className="text-white/70 hover:text-[#f26522] transition-colors flex items-center space-x-1.5"
+          >
+            <Mail className="w-3.5 h-3.5 text-[#f26522]" />
+            <span>{SITE_SETTINGS.email}</span>
+          </a>
+          <span className="text-[#f26522] font-semibold">Direct Response &bull; 24-48 Hours</span>
         </div>
       </div>
     </div>
   );
 }
+
