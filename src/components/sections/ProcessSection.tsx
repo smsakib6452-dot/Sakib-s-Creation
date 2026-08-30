@@ -1,0 +1,160 @@
+'use client';
+
+import React, { useState } from 'react';
+import { PROCESS_STEPS } from '@/data/content';
+import { Check, Sparkles, ArrowRight, Layers, Compass, Code, Rocket, Crosshair } from 'lucide-react';
+import RevealText from '../common/RevealText';
+
+export default function ProcessSection() {
+  const [activeStep, setActiveStep] = useState<number>(0);
+
+  return (
+    <section
+      id="process"
+      className="relative w-full py-24 sm:py-32 lg:py-40 px-5 sm:px-8 lg:px-16 bg-[#08080a] border-t border-white/5 select-none"
+    >
+      <div className="max-w-7xl mx-auto">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 mb-16 border-b border-white/10 gap-6">
+          <div>
+            <div className="flex items-center space-x-3 mb-2">
+              <span className="font-mono-meta text-xs text-[#f26522] font-semibold tracking-widest">
+                05 // CREATIVE WORKFLOW
+              </span>
+              <span className="text-white/20 text-xs">/</span>
+              <span className="font-mono-meta text-xs tracking-widest uppercase text-white/50">
+                HOW IDEAS BECOME REALITY
+              </span>
+            </div>
+            <RevealText
+              as="h2"
+              className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white"
+            >
+              Creative Process
+            </RevealText>
+          </div>
+
+          <p className="text-xs font-mono-meta text-white/50 uppercase tracking-widest">
+            A 6-PHASE PRECISION METHODOLOGY
+          </p>
+        </div>
+
+        {/* Process Step Selector Track */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3 mb-12">
+          {PROCESS_STEPS.map((step, idx) => {
+            const isActive = activeStep === idx;
+            return (
+              <button
+                key={step.number}
+                onClick={() => setActiveStep(idx)}
+                data-cursor-text="STEP"
+                className={`p-4 rounded-2xl border text-left transition-all duration-300 relative overflow-hidden ${
+                  isActive
+                    ? 'bg-[#13131a] border-[#f26522] shadow-lg shadow-[#f26522]/15'
+                    : 'bg-white/[0.02] border-white/10 hover:border-white/20 hover:bg-white/[0.04]'
+                }`}
+              >
+                {isActive && (
+                  <div className="absolute top-0 right-0 w-2 h-2 bg-[#f26522]" />
+                )}
+
+                <span
+                  className={`font-mono-meta text-xs font-bold block mb-1 ${
+                    isActive ? 'text-[#f26522]' : 'text-white/30'
+                  }`}
+                >
+                  {step.number}
+                </span>
+                <span
+                  className={`font-display text-xs sm:text-sm font-bold uppercase tracking-wider block ${
+                    isActive ? 'text-white' : 'text-white/60'
+                  }`}
+                >
+                  {step.phaseName}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Step Deep-Dive Showcase */}
+        {PROCESS_STEPS[activeStep] && (
+          <div className="p-8 sm:p-12 lg:p-16 rounded-3xl bg-[#13131a] border border-[#f26522]/30 shadow-2xl shadow-black/80 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center animate-fade-in relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-3 h-3 bg-[#f26522]" />
+
+            {/* Left Column: Narrative & Key Outcome */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="flex items-center space-x-3">
+                <span className="px-3 py-1 rounded-full bg-[#f26522]/15 border border-[#f26522]/30 text-[#f26522] text-[10px] font-mono-meta uppercase tracking-wider font-bold">
+                  PHASE {PROCESS_STEPS[activeStep].number} // {PROCESS_STEPS[activeStep].phaseName}
+                </span>
+              </div>
+
+              <h3 className="font-display text-2xl sm:text-4xl font-bold uppercase tracking-tight text-white">
+                {PROCESS_STEPS[activeStep].title}
+              </h3>
+
+              <p className="text-sm sm:text-base font-body text-white/80 leading-relaxed">
+                {PROCESS_STEPS[activeStep].description}
+              </p>
+
+              {/* Action activities */}
+              <div className="space-y-2.5 pt-2">
+                <span className="text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
+                  CORE ACTIVITIES IN THIS PHASE
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono-meta text-white/80">
+                  {PROCESS_STEPS[activeStep].activities.map((act, aIdx) => (
+                    <div key={aIdx} className="flex items-center space-x-2">
+                      <Check className="w-3.5 h-3.5 text-[#f26522] flex-shrink-0" />
+                      <span>{act}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Key Outcome & Tooling */}
+            <div className="lg:col-span-5 space-y-5 bg-white/[0.02] p-6 sm:p-8 rounded-2xl border border-white/10">
+              <div className="space-y-2">
+                <span className="text-[10px] font-mono-meta text-white/40 uppercase tracking-widest block font-medium">
+                  KEY DELIVERABLE OUTCOME
+                </span>
+                <div className="font-display text-base sm:text-lg font-bold text-[#f26522] uppercase">
+                  {PROCESS_STEPS[activeStep].keyOutcome}
+                </div>
+              </div>
+
+              <div className="space-y-2 pt-4 border-t border-white/10">
+                <span className="text-[10px] font-mono-meta text-white/40 uppercase tracking-widest block font-medium">
+                  TOOLCHAIN USED
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {PROCESS_STEPS[activeStep].tools.map((t, idx) => (
+                    <span
+                      key={idx}
+                      className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono-meta text-white/80"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="pt-2 flex justify-between items-center text-xs font-mono-meta text-white/40">
+                <span>PHASE {activeStep + 1} OF 6</span>
+                <button
+                  onClick={() => setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length)}
+                  className="text-[#f26522] hover:underline flex items-center space-x-1 font-semibold"
+                >
+                  <span>Next Phase</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}

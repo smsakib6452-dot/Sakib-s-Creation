@@ -1,0 +1,92 @@
+'use client';
+
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+interface RevealTextProps {
+  children: string;
+  as?: 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'span';
+  className?: string;
+  wordClassName?: string;
+  stagger?: number;
+  delay?: number;
+  direction?: 'up' | 'down';
+  accentWords?: string[];
+  accentClassName?: string;
+}
+
+export default function RevealText({
+  children,
+  as: Component = 'h2',
+  className = '',
+  wordClassName = '',
+  stagger = 0.04,
+  delay = 0,
+  direction = 'up',
+  accentWords = [],
+  accentClassName = 'text-[#f26522] font-serif-accent italic font-normal',
+}: RevealTextProps) {
+  const containerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const words = container.querySelectorAll('.reveal-word-inner');
+    if (!words || words.length === 0) return;
+
+    const yStart = direction === 'up' ? 120 : -120;
+
+    gsap.fromTo(
+      words,
+      { yPercent: yStart, opacity: 0 },
+      {
+        yPercent: 0,
+        opacity: 1,
+        duration: 0.9,
+        stagger,
+        delay,
+        ease: 'power4.out',
+        scrollTrigger: {
+          trigger: container,
+          start: 'top 85%',
+        },
+      }
+    );
+  }, [stagger, delay, direction]);
+
+  const words = children.split(' ');
+
+  return (
+    <Component
+      ref={containerRef as any}
+      className={`inline-block overflow-hidden ${className}`}
+    >
+      {words.map((word, i) => {
+        const isAccent = accentWords.some(
+          (acc) => word.toLowerCase().includes(acc.toLowerCase())
+        );
+
+        return (
+          <span
+            key={i}
+            className="inline-block overflow-hidden mr-[0.25em] align-top"
+          >
+            <span
+              className={`reveal-word-inner inline-block will-change-transform ${
+                isAccent ? accentClassName : ''
+              } ${wordClassName}`}
+            >
+              {word}
+            </span>
+          </span>
+        );
+      })}
+    </Component>
+  );
+}
