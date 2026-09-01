@@ -40,23 +40,32 @@ export default function ProcessSection() {
           </p>
         </div>
 
-        {/* Process Step Selector Track */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3">
+        {/* Process Step Selector Tabs */}
+        <div
+          role="tablist"
+          aria-label="Creative Process Phases"
+          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3"
+        >
           {PROCESS_STEPS.map((step, idx) => {
             const isActive = activeStep === idx;
             return (
               <button
                 key={step.number}
+                type="button"
+                role="tab"
+                id={`process-tab-${step.number}`}
+                aria-selected={isActive}
+                aria-controls={`process-panel-${step.number}`}
                 onClick={() => setActiveStep(idx)}
                 data-cursor-text="STEP"
-                className={`p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
+                className={`p-3 sm:p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
                   isActive
                     ? 'bg-[#13131a] border-[#f26522] shadow-lg shadow-[#f26522]/15 -translate-y-0.5'
                     : 'bg-white/[0.02] border-white/10 hover:border-white/20 hover:bg-white/[0.04]'
                 }`}
               >
                 {isActive && (
-                  <div className="absolute top-0 right-0 w-2 h-2 bg-[#f26522]" />
+                  <div className="absolute top-0 right-0 w-2 h-2 bg-[#f26522]" aria-hidden="true" />
                 )}
 
                 <span
@@ -78,10 +87,15 @@ export default function ProcessSection() {
           })}
         </div>
 
-        {/* Active Step Deep-Dive Card */}
+        {/* Active Step Deep-Dive Panel */}
         {PROCESS_STEPS[activeStep] && (
-          <div className="p-8 sm:p-12 lg:p-14 rounded-3xl bg-[#13131a] border border-[#f26522]/30 shadow-2xl shadow-black/80 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-3 h-3 bg-[#f26522]" />
+          <div
+            role="tabpanel"
+            id={`process-panel-${PROCESS_STEPS[activeStep].number}`}
+            aria-labelledby={`process-tab-${PROCESS_STEPS[activeStep].number}`}
+            className="p-5 sm:p-10 lg:p-14 rounded-3xl bg-[#13131a] border border-[#f26522]/30 shadow-2xl shadow-black/80 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative overflow-hidden"
+          >
+            <div className="absolute top-0 right-0 w-3 h-3 bg-[#f26522]" aria-hidden="true" />
 
             {/* Left Column: Narrative & Summary */}
             <div className="lg:col-span-7 space-y-5">
@@ -149,8 +163,9 @@ export default function ProcessSection() {
               <div className="pt-2 flex justify-between items-center text-xs font-mono-meta text-white/50">
                 <span>PHASE {activeStep + 1} OF 6</span>
                 <button
+                  type="button"
                   onClick={() => setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length)}
-                  className="text-[#f26522] hover:underline flex items-center space-x-1 font-semibold cursor-pointer"
+                  className="text-[#f26522] hover:underline flex items-center space-x-1 font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] rounded px-1"
                 >
                   <span>Next Phase</span>
                   <ArrowRight className="w-3.5 h-3.5" />

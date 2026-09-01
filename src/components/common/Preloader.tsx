@@ -114,9 +114,9 @@ export default function Preloader({ onComplete }: PreloaderProps) {
 
         {/* Brand Title */}
         <div className="overflow-hidden mb-1">
-          <h1 className="font-display tracking-[0.2em] text-sm sm:text-base uppercase text-white font-bold">
+          <div className="font-display tracking-[0.2em] text-sm sm:text-base uppercase text-white font-bold">
             {SITE_SETTINGS.brandName}
-          </h1>
+          </div>
         </div>
         <p className="text-[10px] font-mono-meta tracking-[0.2em] text-[#f26522] uppercase mb-5 font-medium">
           {SITE_SETTINGS.tagline}

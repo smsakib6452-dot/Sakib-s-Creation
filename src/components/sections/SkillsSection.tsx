@@ -56,22 +56,31 @@ export default function SkillsSection() {
         </div>
 
         {/* 4-Domain Selector Tabs */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div
+          role="tablist"
+          aria-label="Skill Domains"
+          className="grid grid-cols-2 sm:grid-cols-4 gap-3"
+        >
           {SKILL_GROUPS.map((group, idx) => {
             const isActive = activeTab === idx;
             return (
               <button
                 key={group.id}
+                type="button"
+                role="tab"
+                id={`skills-tab-${group.id}`}
+                aria-selected={isActive}
+                aria-controls={`skills-panel-${group.id}`}
                 onClick={() => setActiveTab(idx)}
                 data-cursor-text="DOMAIN"
-                className={`p-4 sm:p-5 rounded-2xl border text-left transition-all duration-250 cursor-pointer relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
+                className={`p-3 sm:p-5 rounded-2xl border text-left transition-all duration-250 cursor-pointer relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
                   isActive
                     ? 'bg-[#13131a] border-[#f26522] shadow-xl shadow-[#f26522]/15 -translate-y-0.5'
                     : 'bg-white/[0.02] border-white/10 hover:border-white/25 hover:bg-white/[0.04]'
                 }`}
               >
                 {isActive && (
-                  <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-[#f26522]" />
+                  <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-[#f26522]" aria-hidden="true" />
                 )}
 
                 <div className="flex items-center space-x-2 mb-2">
@@ -79,6 +88,7 @@ export default function SkillsSection() {
                     className={`w-7 h-7 rounded-lg flex items-center justify-center ${
                       isActive ? 'bg-[#f26522] text-white' : 'bg-white/[0.05] text-[#f26522]'
                     }`}
+                    aria-hidden="true"
                   >
                     {getGroupIcon(group.category)}
                   </div>
@@ -95,8 +105,13 @@ export default function SkillsSection() {
           })}
         </div>
 
-        {/* Active Domain Skills Grid */}
-        <div className="space-y-6">
+        {/* Active Domain Skills Grid Panel */}
+        <div
+          role="tabpanel"
+          id={`skills-panel-${currentGroup.id}`}
+          aria-labelledby={`skills-tab-${currentGroup.id}`}
+          className="space-y-6"
+        >
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono-meta text-[#f26522] uppercase tracking-widest font-semibold flex items-center space-x-2">
               <span>ACTIVE DOMAIN // {currentGroup.category}</span>

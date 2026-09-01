@@ -40,7 +40,7 @@ export default function LearningJourneySection() {
         </div>
 
         {/* Timeline Path */}
-        <div className="relative border-l border-white/10 ml-4 sm:ml-8 pl-6 sm:pl-10 space-y-10 sm:space-y-14">
+        <div className="relative border-l border-white/10 ml-3 sm:ml-8 pl-5 sm:pl-10 space-y-8 sm:space-y-14">
           {LEARNING_JOURNEY.map((milestone) => (
             <div
               key={milestone.id}
@@ -48,12 +48,12 @@ export default function LearningJourneySection() {
               className="relative group"
             >
               {/* Timeline Marker Dot */}
-              <div className="absolute -left-[31px] sm:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-[#08080a] border-2 border-[#f26522] flex items-center justify-center group-hover:scale-125 transition-transform duration-250">
+              <div className="absolute -left-[27px] sm:-left-[47px] top-1.5 w-4 h-4 rounded-full bg-[#08080a] border-2 border-[#f26522] flex items-center justify-center group-hover:scale-125 transition-transform duration-250">
                 <div className="w-1.5 h-1.5 rounded-full bg-[#f26522]" />
               </div>
 
               {/* Milestone Card */}
-              <div className="p-6 sm:p-8 rounded-3xl bg-[#13131a] border border-white/10 hover:border-[#f26522]/50 transition-all duration-300 space-y-3">
+              <div className="p-5 sm:p-8 rounded-3xl bg-[#13131a] border border-white/10 hover:border-[#f26522]/50 transition-all duration-300 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div className="flex items-center space-x-3">
                     <span className="text-xs font-mono-meta text-[#f26522] font-bold uppercase tracking-widest">

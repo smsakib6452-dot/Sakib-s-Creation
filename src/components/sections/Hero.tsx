@@ -381,11 +381,12 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
             const isSelected = activeTab === idx;
 
             return (
-              <div
+              <button
+                type="button"
                 key={cap.id}
                 onClick={() => setActiveTab(idx)}
                 data-cursor-text="INSPECT"
-                className={`p-4 rounded-2xl border transition-all duration-200 cursor-pointer relative overflow-hidden group ${
+                className={`p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
                   isSelected
                     ? 'bg-[#13131a] border-[#f26522] shadow-[0_6px_24px_rgba(242,101,34,0.18)] -translate-y-0.5'
                     : 'bg-white/[0.02] border-white/10 hover:border-white/25 hover:bg-white/[0.04]'
@@ -412,14 +413,14 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                   <span className="text-[9px] font-mono-meta uppercase tracking-wider text-[#f26522] block font-semibold">
                     {cap.tag}
                   </span>
-                  <h2 className="font-display text-xs sm:text-sm font-bold uppercase text-white tracking-tight">
+                  <h3 className="font-display text-xs sm:text-sm font-bold uppercase text-white tracking-tight">
                     {cap.title}
-                  </h2>
+                  </h3>
                 </div>
                 <p className="text-[11px] font-body text-white/70 mt-1.5 line-clamp-2 leading-relaxed">
                   {cap.desc}
                 </p>
-              </div>
+              </button>
             );
           })}
         </div>

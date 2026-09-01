@@ -15,23 +15,27 @@ export default function CinematicStatement() {
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const words = el.querySelectorAll('.scrub-word');
+    const ctx = gsap.context(() => {
+      const words = el.querySelectorAll('.scrub-word');
 
-    gsap.fromTo(
-      words,
-      { opacity: 0.15, y: 15 },
-      {
-        opacity: 1,
-        y: 0,
-        stagger: 0.05,
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top 75%',
-          end: 'bottom 40%',
-          scrub: 0.8,
-        },
-      }
-    );
+      gsap.fromTo(
+        words,
+        { opacity: 0.15, y: 15 },
+        {
+          opacity: 1,
+          y: 0,
+          stagger: 0.05,
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: 'top 75%',
+            end: 'bottom 40%',
+            scrub: 0.8,
+          },
+        }
+      );
+    }, containerRef);
+
+    return () => ctx.revert();
   }, []);
 
   const statement =

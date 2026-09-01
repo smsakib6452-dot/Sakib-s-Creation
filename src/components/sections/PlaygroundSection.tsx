@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Image from 'next/image';
 import { PLAYGROUND_EXPERIMENTS, AI_CREATIVE_NODES } from '@/data/content';
 import { Sparkles, ArrowUpRight, Eye, Zap, Crosshair } from 'lucide-react';
 import RevealText from '../common/RevealText';
@@ -61,7 +62,7 @@ export default function PlaygroundSection() {
         {/* AI Creative Philosophy Card */}
         <div className="space-y-6">
           <div className="p-7 sm:p-9 rounded-3xl bg-[#13131a] border border-[#f26522]/30 shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-3 h-3 bg-[#f26522]" />
+            <div className="absolute top-0 right-0 w-3 h-3 bg-[#f26522]" aria-hidden="true" />
 
             <div className="max-w-3xl space-y-2.5 relative z-10">
               <span className="text-[11px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold flex items-center space-x-2">
@@ -85,7 +86,7 @@ export default function PlaygroundSection() {
                 data-cursor-text="PIPELINE"
                 className="p-6 rounded-2xl bg-[#13131a] border border-white/10 hover:border-[#f26522]/40 transition-all duration-250 space-y-3 relative group"
               >
-                <div className="absolute top-0 right-0 w-2 h-2 bg-[#f26522]" />
+                <div className="absolute top-0 right-0 w-2 h-2 bg-[#f26522]" aria-hidden="true" />
 
                 <div className="flex items-center justify-between">
                   <div className="w-9 h-9 rounded-xl bg-white/[0.04] border border-white/10 flex items-center justify-center text-[#f26522]">
@@ -135,9 +136,10 @@ export default function PlaygroundSection() {
               {categories.map((cat) => (
                 <button
                   key={cat}
+                  type="button"
                   onClick={() => setActiveCategory(cat)}
                   data-cursor-text="FILTER"
-                  className={`px-3 py-1.5 rounded-full text-xs font-mono-meta tracking-wider uppercase transition-all duration-200 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-full text-xs font-mono-meta tracking-wider uppercase transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
                     activeCategory === cat
                       ? 'bg-[#f26522] text-white font-bold shadow-md shadow-[#f26522]/25'
                       : 'bg-white/[0.03] border border-white/10 text-white/60 hover:text-white hover:border-white/30'
@@ -156,25 +158,27 @@ export default function PlaygroundSection() {
                 data-cursor-text="EXP"
                 className="p-6 sm:p-7 rounded-3xl bg-[#13131a] border border-white/10 hover:border-[#f26522]/40 transition-all duration-300 group space-y-5 flex flex-col justify-between relative overflow-hidden"
               >
-                <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-[#f26522]" />
+                <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-[#f26522]" aria-hidden="true" />
 
                 {/* Media Stage */}
                 <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-black/50 border border-white/5">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={exp.image}
                     alt={exp.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 40vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                    loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent pointer-events-none" />
 
-                  <div className="absolute top-3.5 left-3.5">
+                  <div className="absolute top-3.5 left-3.5 z-10">
                     <span className="px-3 py-1 rounded-full bg-black/80 backdrop-blur-md border border-[#f26522]/40 text-[#f26522] text-[10px] font-mono-meta uppercase tracking-wider font-semibold">
                       {exp.category}
                     </span>
                   </div>
 
-                  <div className="absolute bottom-3.5 right-3.5 text-[10px] font-mono-meta text-white/50">
+                  <div className="absolute bottom-3.5 right-3.5 z-10 text-[10px] font-mono-meta text-white/50">
                     {exp.date}
                   </div>
                 </div>

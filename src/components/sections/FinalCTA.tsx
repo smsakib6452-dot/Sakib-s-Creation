@@ -193,7 +193,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
 
           {/* Right Column: Friendly Contact Form */}
           <div className="lg:col-span-7">
-            <div className="p-7 sm:p-9 rounded-3xl bg-[#13131a] border border-white/10 shadow-2xl space-y-6 relative overflow-hidden">
+            <div className="p-5 sm:p-9 rounded-3xl bg-[#13131a] border border-white/10 shadow-2xl space-y-6 relative overflow-hidden">
               <div className="absolute top-0 right-0 w-3 h-3 bg-[#f26522]" />
 
               {isSubmitted ? (

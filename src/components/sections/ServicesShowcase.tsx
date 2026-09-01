@@ -45,7 +45,7 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
           </p>
         </div>
 
-        {/* Services Accordion / Card List */}
+        {/* Services Accordion List */}
         <div className="space-y-4">
           {SERVICES.map((service, idx) => {
             const isActive = activeService === idx;
@@ -53,20 +53,26 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
             return (
               <div
                 key={service.id}
-                onClick={() => setActiveService(idx)}
-                data-cursor-text="SERVICE"
-                className={`rounded-2xl border p-6 sm:p-8 lg:p-9 transition-all duration-250 cursor-pointer relative overflow-hidden ${
+                className={`rounded-2xl border p-6 sm:p-8 lg:p-9 transition-all duration-250 relative overflow-hidden ${
                   isActive
                     ? 'border-[#f26522] bg-[#13131a] shadow-2xl shadow-[#f26522]/10'
                     : 'border-white/10 bg-white/[0.02] hover:border-white/30 hover:bg-white/[0.04]'
                 }`}
               >
                 {isActive && (
-                  <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-[#f26522]" />
+                  <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-[#f26522]" aria-hidden="true" />
                 )}
 
-                {/* Header Row */}
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                {/* Interactive Accordion Trigger Button */}
+                <button
+                  type="button"
+                  id={`service-header-${service.id}`}
+                  aria-expanded={isActive}
+                  aria-controls={`service-panel-${service.id}`}
+                  onClick={() => setActiveService(isActive ? -1 : idx)}
+                  data-cursor-text="SERVICE"
+                  className="w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4"
+                >
                   <div className="flex items-baseline space-x-5 sm:space-x-6">
                     <span
                       className={`font-mono-meta text-base sm:text-xl font-bold transition-colors ${
@@ -96,15 +102,21 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
                           ? 'border-[#f26522] bg-[#f26522] text-white rotate-90 shadow-md shadow-[#f26522]/30'
                           : 'border-white/20 text-white/80'
                       }`}
+                      aria-hidden="true"
                     >
                       <ArrowRight className="w-4 h-4" />
                     </div>
                   </div>
-                </div>
+                </button>
 
-                {/* Expanded Details */}
+                {/* Expanded Details Panel */}
                 {isActive && (
-                  <div className="mt-8 pt-8 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 animate-fade-in">
+                  <div
+                    id={`service-panel-${service.id}`}
+                    role="region"
+                    aria-labelledby={`service-header-${service.id}`}
+                    className="mt-8 pt-8 border-t border-white/10 grid grid-cols-1 lg:grid-cols-12 gap-8 animate-fade-in"
+                  >
                     <div className="lg:col-span-6 space-y-5">
                       <p className="text-white/85 text-xs sm:text-sm font-body leading-relaxed">
                         {service.description}
@@ -126,7 +138,7 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
                             onOpenInquiry();
                           }}
                           cursorText="INQUIRE"
-                          className="px-6 py-3 rounded-full bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-wider font-bold transition-all flex items-center space-x-2 shadow-lg shadow-[#f26522]/20"
+                          className="px-6 py-3 rounded-full bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-wider font-bold transition-all flex items-center space-x-2 shadow-lg shadow-[#f26522]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
                         >
                           <span>Request This Service</span>
                           <Send className="w-3.5 h-3.5" />

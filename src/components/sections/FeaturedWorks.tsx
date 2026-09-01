@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
 import gsap from 'gsap';
 import { FEATURED_PROJECTS } from '@/data/content';
 import { ArrowUpRight } from 'lucide-react';
@@ -25,23 +26,32 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
       : FEATURED_PROJECTS.filter((p) => p.category === activeCategory);
 
   useEffect(() => {
-    const cards = document.querySelectorAll('.featured-work-card');
-    cards.forEach((card) => {
-      gsap.fromTo(
-        card,
-        { y: 40, opacity: 0 },
-        {
-          y: 0,
-          opacity: 1,
-          duration: 0.7,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 85%',
-          },
-        }
-      );
-    });
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
+    }
+
+    const ctx = gsap.context(() => {
+      const cards = gsap.utils.toArray<HTMLElement>('.featured-work-card');
+      cards.forEach((card) => {
+        gsap.fromTo(
+          card,
+          { y: 30, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.6,
+            ease: 'power3.out',
+            scrollTrigger: {
+              trigger: card,
+              start: 'top 88%',
+              toggleActions: 'play none none none',
+            },
+          }
+        );
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, [filteredProjects]);
 
   const getStatusBadgeStyle = (status: Project['projectType']) => {
@@ -91,6 +101,7 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
             {categories.map((cat) => (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setActiveCategory(cat)}
                 data-cursor-text="FILTER"
                 className={`px-4 py-2 rounded-full text-xs font-mono-meta tracking-wider uppercase transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
@@ -129,18 +140,20 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
                   data-cursor-text="VIEW"
                 >
                   <div className="relative aspect-[16/10] sm:aspect-[16/9] overflow-hidden rounded-3xl bg-[#13131a] border border-white/10 shadow-2xl group-hover:border-[#f26522]/60 transition-all duration-400">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={project.image}
                       alt={project.title}
-                      className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500 will-change-transform"
+                      fill
+                      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 58vw"
+                      className="object-cover group-hover:scale-[1.03] transition-transform duration-500 will-change-transform"
+                      loading="lazy"
                     />
 
                     {/* Gradient Overlay */}
                     <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none" />
 
                     {/* Corner Anchor Node */}
-                    <div className="absolute top-0 right-0 w-3 h-3 bg-[#f26522] z-10" />
+                    <div className="absolute top-0 right-0 w-3 h-3 bg-[#f26522] z-10" aria-hidden="true" />
 
                     {/* Floating Corner Meta */}
                     <div className="absolute top-4 left-4 z-10 flex items-center space-x-2">
@@ -228,7 +241,7 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
                     <MagneticButton
                       onClick={() => onSelectProject(project)}
                       cursorText="CASE STUDY"
-                      className="px-6 py-3 rounded-full bg-[#13131a] hover:bg-[#f26522] text-white border border-[#f26522]/40 font-display text-xs uppercase tracking-wider font-bold transition-all duration-250 inline-flex items-center space-x-2 shadow-md shadow-black/40"
+                      className="px-6 py-3 rounded-full bg-[#13131a] hover:bg-[#f26522] text-white border border-[#f26522]/40 font-display text-xs uppercase tracking-wider font-bold transition-all duration-250 inline-flex items-center space-x-2 shadow-md shadow-black/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
                     >
                       <span>View Case Study</span>
                       <ArrowUpRight className="w-4 h-4" />

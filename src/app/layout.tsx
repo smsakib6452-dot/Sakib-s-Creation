@@ -100,8 +100,6 @@ const jsonLd = {
       image: 'https://sakib-s-creation.vercel.app/images/sakib-portrait.webp',
       sameAs: [
         'https://github.com/smsakib6452-dot',
-        'https://behance.net',
-        'https://instagram.com',
       ],
       knowsAbout: [
         'Graphic Design',

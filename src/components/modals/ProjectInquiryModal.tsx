@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { X, Check, Send, Copy, Mail, MessageSquare } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { SITE_SETTINGS } from '@/data/content';
@@ -11,6 +11,10 @@ interface ProjectInquiryModalProps {
 }
 
 export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryModalProps) {
+  const modalRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+
   const [selectedServices, setSelectedServices] = useState<string[]>([
     'Website Design',
   ]);
@@ -47,22 +51,59 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
   };
 
   useEffect(() => {
+    if (!isOpen) return;
+
+    // Capture triggering element to restore focus on modal dismiss
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    document.body.style.overflow = 'hidden';
+
+    // Move initial focus predictably to close button
+    const timer = setTimeout(() => {
+      closeButtonRef.current?.focus();
+    }, 50);
+
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && isOpen) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
         onClose();
+        return;
+      }
+
+      // Focus trapping inside dialog
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusableElements = modalRef.current.querySelectorAll<HTMLElement>(
+          'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusableElements.length === 0) return;
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement.focus();
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement.focus();
+          }
+        }
       }
     };
 
-    if (isOpen) {
-      document.body.style.overflow = 'hidden';
-      window.addEventListener('keydown', handleKeyDown);
-    } else {
-      document.body.style.overflow = '';
-    }
+    window.addEventListener('keydown', handleKeyDown);
 
     return () => {
+      clearTimeout(timer);
       document.body.style.overflow = '';
       window.removeEventListener('keydown', handleKeyDown);
+
+      // Restore focus to original trigger element
+      if (previousFocusRef.current && typeof previousFocusRef.current.focus === 'function') {
+        previousFocusRef.current.focus();
+      }
     };
   }, [isOpen, onClose]);
 
@@ -146,6 +187,7 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
       aria-labelledby="inquiry-title"
     >
       <div
+        ref={modalRef}
         onClick={(e) => e.stopPropagation()}
         className="w-full max-w-2xl h-full bg-[#0d0d12] border-l border-white/15 p-6 sm:p-10 lg:p-12 overflow-y-auto flex flex-col justify-between shadow-2xl shadow-black animate-slide-in-right"
       >
@@ -160,6 +202,7 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
             </div>
 
             <button
+              ref={closeButtonRef}
               type="button"
               onClick={onClose}
               data-cursor-text="CLOSE"
@@ -196,7 +239,7 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <a
                       href={generateMailtoLink()}
-                      className="p-3 rounded-xl bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-wider font-bold transition-all flex items-center justify-center space-x-2 text-center shadow-md shadow-[#f26522]/20"
+                      className="p-3 rounded-xl bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-wider font-bold transition-all flex items-center justify-center space-x-2 text-center shadow-md shadow-[#f26522]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     >
                       <Mail className="w-4 h-4" />
                       <span>Open in Email</span>
@@ -205,7 +248,7 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
                     <button
                       type="button"
                       onClick={handleCopyBrief}
-                      className="p-3 rounded-xl bg-white/[0.05] border border-white/15 hover:border-[#f26522] text-white hover:text-[#f26522] font-mono-meta text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 cursor-pointer"
+                      className="p-3 rounded-xl bg-white/[0.05] border border-white/15 hover:border-[#f26522] text-white hover:text-[#f26522] font-mono-meta text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
                     >
                       {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
                       <span>{copied ? 'Copied Details!' : 'Copy Details'}</span>
@@ -216,7 +259,7 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
                     href={generateWhatsAppLink()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full p-3 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 hover:bg-[#25D366]/25 text-[#25D366] font-mono-meta text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2"
+                    className="w-full p-3 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 hover:bg-[#25D366]/25 text-[#25D366] font-mono-meta text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>Send on WhatsApp</span>
@@ -233,7 +276,7 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
                       setPhone('');
                       setProjectBrief('');
                     }}
-                    className="text-xs font-mono-meta text-white/50 hover:text-[#f26522] uppercase tracking-wider transition-colors cursor-pointer"
+                    className="text-xs font-mono-meta text-white/50 hover:text-[#f26522] uppercase tracking-wider transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] rounded-md px-2 py-1"
                   >
                     Start Another Inquiry
                   </button>
@@ -372,7 +415,7 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
                   type="submit"
                   disabled={isSubmitting}
                   data-cursor-text="SUBMIT"
-                  className="w-full py-3.5 rounded-xl bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-widest font-bold transition-all duration-300 flex items-center justify-center space-x-2 shadow-xl shadow-[#f26522]/25 cursor-pointer"
+                  className="w-full py-3.5 rounded-xl bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-widest font-bold transition-all duration-300 flex items-center justify-center space-x-2 shadow-xl shadow-[#f26522]/25 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   {isSubmitting ? (
                     <span>Processing Details...</span>
@@ -392,7 +435,7 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
         <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono-meta text-white/50">
           <a
             href={`mailto:${SITE_SETTINGS.email}`}
-            className="text-white/70 hover:text-[#f26522] transition-colors flex items-center space-x-1.5"
+            className="text-white/70 hover:text-[#f26522] transition-colors flex items-center space-x-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#f26522] rounded px-1"
           >
             <Mail className="w-3.5 h-3.5 text-[#f26522]" />
             <span>{SITE_SETTINGS.email}</span>
