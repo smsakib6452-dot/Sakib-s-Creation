@@ -7,6 +7,12 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
+declare global {
+  interface Window {
+    __lenis?: Lenis;
+  }
+}
+
 interface SmoothScrollProviderProps {
   children: React.ReactNode;
 }
@@ -22,7 +28,7 @@ export default function SmoothScrollProvider({ children }: SmoothScrollProviderP
     }
 
     const lenis = new Lenis({
-      duration: 1.35,
+      duration: 1.2,
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
@@ -32,7 +38,7 @@ export default function SmoothScrollProvider({ children }: SmoothScrollProviderP
     });
 
     lenisRef.current = lenis;
-    (window as any).__lenis = lenis;
+    window.__lenis = lenis;
 
     // Sync Lenis scroll with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
@@ -48,7 +54,7 @@ export default function SmoothScrollProvider({ children }: SmoothScrollProviderP
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
       lenisRef.current = null;
-      delete (window as any).__lenis;
+      delete window.__lenis;
     };
   }, []);
 

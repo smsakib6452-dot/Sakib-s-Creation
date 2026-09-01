@@ -8,7 +8,7 @@ export interface SocialLink {
 export interface SiteSettings {
   brandName: string;
   tagline: string;
-  heroTitle: string;
+  heroHeadline: string;
   heroSubtitle: string;
   heroDescription: string;
   primaryCta: string;
@@ -19,26 +19,44 @@ export interface SiteSettings {
   socials: SocialLink[];
 }
 
+export interface SkillCategoryGroup {
+  id: string;
+  category: 'DESIGN' | 'WEB' | 'PRODUCT' | 'CREATIVE TECHNOLOGY';
+  tagline: string;
+  skills: {
+    name: string;
+    description: string;
+    tools: string[];
+    icon?: string;
+  }[];
+}
+
 export interface Skill {
   id: string;
   name: string;
-  category: 'Graphic Design' | 'AI Website Building' | 'Web Development' | 'App Building' | 'UI/UX Design' | 'Creative & Motion' | 'AI Tools';
+  category: 'DESIGN' | 'WEB' | 'PRODUCT' | 'CREATIVE TECHNOLOGY';
   description: string;
   icon: string;
-  level: 'Exploring' | 'Practicing' | 'Proficient' | 'Advanced';
   tools: string[];
   featured?: boolean;
   order: number;
 }
 
-export interface CaseStudySection {
-  number: string;
-  title: string;
-  subtitle?: string;
-  content: string;
-  bullets?: string[];
-  image?: string;
-  quote?: string;
+export type ProjectStatusType =
+  | 'Client Project'
+  | 'Personal Project'
+  | 'Concept Project'
+  | 'Experimental Project';
+
+export interface ProjectCaseStudy {
+  overview: string;
+  challenge: string;
+  approach: string;
+  design: string;
+  development: string;
+  result: string;
+  reflection?: string;
+  highlights?: string[];
 }
 
 export interface Project {
@@ -46,14 +64,13 @@ export interface Project {
   slug: string;
   title: string;
   clientOrContext: string;
-  category: 'Graphic Design' | 'AI Website' | 'Web & App' | 'UI/UX' | 'Experimental';
+  projectType: ProjectStatusType;
+  category: 'Brand Design' | 'Website' | 'UI/UX' | 'Experimental' | 'Graphic Design';
   year: string;
   tagline: string;
   description: string;
   image: string;
   gallery?: string[];
-  videoThumb?: string;
-  accentColor?: string;
   role: string;
   projectUrl?: string;
   liveDemoUrl?: string;
@@ -64,22 +81,12 @@ export interface Project {
   tools: string[];
   deliverables: string[];
   metrics?: { label: string; value: string }[];
-  caseStudy?: {
-    overview: string;
-    challenge: string;
-    concept: string;
-    designDirection: string;
-    process: string;
-    development: string;
-    result: string;
-    reflection: string;
-    highlights?: string[];
-    sections?: CaseStudySection[];
-  };
+  caseStudy?: ProjectCaseStudy;
 }
 
 export interface ServiceOffering {
   id: string;
+  number: string;
   title: string;
   category: string;
   tagline: string;
@@ -93,8 +100,9 @@ export interface ServiceOffering {
 
 export interface ProcessStep {
   number: string;
-  title: string;
   phaseName: string;
+  title: string;
+  shortSummary: string;
   description: string;
   activities: string[];
   keyOutcome: string;
@@ -114,7 +122,7 @@ export interface AICreativeNode {
 export interface Experiment {
   id: string;
   title: string;
-  category: 'UI Experiment' | 'AI Prototype' | 'Web Canvas' | 'App Concept' | 'Motion Study';
+  category: 'Motion Study' | 'AI Prototype' | 'UI Experiment' | 'App Concept';
   description: string;
   image: string;
   tools: string[];
@@ -124,25 +132,13 @@ export interface Experiment {
   interactiveNote?: string;
 }
 
-export interface ToolItem {
-  id: string;
-  name: string;
-  category: 'Design' | 'AI' | 'Web' | 'App & UI/UX';
-  proficiency: 'Learning' | 'Daily Driver' | 'Proficient' | 'Core Workflow';
-  icon: string;
-  role: string;
-  url?: string;
-  featured?: boolean;
-}
-
 export interface JourneyMilestone {
   id: string;
-  date: string;
+  year: string;
   title: string;
-  status: 'Learning' | 'Practicing' | 'Building' | 'Exploring' | 'Mastered';
   category: string;
   description: string;
-  relatedFocus: string;
+  focusArea: string;
 }
 
 export interface FocusPillar {
@@ -154,3 +150,4 @@ export interface FocusPillar {
   skills: string[];
   image: string;
 }
+

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useRef, useState, useEffect } from 'react';
+import React, { useRef } from 'react';
 import gsap from 'gsap';
 
 interface MagneticButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -10,6 +10,7 @@ interface MagneticButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEleme
   asLink?: boolean;
   href?: string;
   cursorText?: string;
+  onClick?: (e: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
 }
 
 export default function MagneticButton({
@@ -22,25 +23,28 @@ export default function MagneticButton({
   onClick,
   ...props
 }: MagneticButtonProps) {
-  const buttonRef = useRef<HTMLButtonElement & HTMLAnchorElement>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+  const anchorRef = useRef<HTMLAnchorElement | null>(null);
   const textRef = useRef<HTMLSpanElement>(null);
-  const [isTouch, setIsTouch] = useState(false);
 
-  useEffect(() => {
-    setIsTouch(window.matchMedia('(pointer: coarse)').matches);
-  }, []);
+  const isCoarsePointer = () => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia('(pointer: coarse)').matches;
+  };
 
-  const handleMouseMove = (e: React.MouseEvent) => {
-    if (isTouch || !buttonRef.current) return;
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (isCoarsePointer()) return;
+    const target = asLink ? anchorRef.current : buttonRef.current;
+    if (!target) return;
 
-    const rect = buttonRef.current.getBoundingClientRect();
+    const rect = target.getBoundingClientRect();
     const centerX = rect.left + rect.width / 2;
     const centerY = rect.top + rect.height / 2;
 
     const deltaX = (e.clientX - centerX) * strength;
     const deltaY = (e.clientY - centerY) * strength;
 
-    gsap.to(buttonRef.current, {
+    gsap.to(target, {
       x: deltaX,
       y: deltaY,
       duration: 0.3,
@@ -58,9 +62,11 @@ export default function MagneticButton({
   };
 
   const handleMouseLeave = () => {
-    if (isTouch || !buttonRef.current) return;
+    if (isCoarsePointer()) return;
+    const target = asLink ? anchorRef.current : buttonRef.current;
+    if (!target) return;
 
-    gsap.to(buttonRef.current, {
+    gsap.to(target, {
       x: 0,
       y: 0,
       duration: 0.7,
@@ -77,19 +83,17 @@ export default function MagneticButton({
     }
   };
 
-  const commonProps = {
-    ref: buttonRef as any,
-    onMouseMove: handleMouseMove,
-    onMouseLeave: handleMouseLeave,
-    className: `relative inline-flex items-center justify-center select-none overflow-hidden ${className}`,
-    'data-cursor-text': cursorText,
-    onClick,
-    ...props,
-  };
-
   if (asLink) {
     return (
-      <a href={href} {...(commonProps as any)}>
+      <a
+        ref={anchorRef}
+        href={href}
+        onMouseMove={handleMouseMove}
+        onMouseLeave={handleMouseLeave}
+        onClick={onClick}
+        className={`relative inline-flex items-center justify-center select-none overflow-hidden ${className}`}
+        data-cursor-text={cursorText}
+      >
         <span ref={textRef} className="relative z-10 flex items-center justify-center w-full h-full">
           {children}
         </span>
@@ -98,7 +102,15 @@ export default function MagneticButton({
   }
 
   return (
-    <button {...commonProps}>
+    <button
+      ref={buttonRef}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      onClick={onClick}
+      className={`relative inline-flex items-center justify-center select-none overflow-hidden ${className}`}
+      data-cursor-text={cursorText}
+      {...props}
+    >
       <span ref={textRef} className="relative z-10 flex items-center justify-center w-full h-full">
         {children}
       </span>

@@ -4,15 +4,12 @@ import React from 'react';
 
 export default function InfiniteMarquee() {
   const marqueeItems = [
-    'GRAPHIC DESIGN',
-    'AI WEBSITE BUILDING',
-    'BRAND IDENTITY',
-    'APP CONCEPTS',
+    'BRAND DESIGN',
+    'WEBSITE DESIGN',
+    'WEB DEVELOPMENT',
     'UI/UX DESIGN',
-    'INTERACTIVE EXPERIENCES',
-    'KINETIC MOTION',
-    'PRECISION ENGINEERING',
-    'CONTINUOUS BUILDING',
+    'DIGITAL EXPERIENCES',
+    'WHERE CREATIVITY MEETS PRECISION',
   ];
 
   return (

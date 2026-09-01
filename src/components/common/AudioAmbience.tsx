@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
-import { Volume2, VolumeX, Sparkles } from 'lucide-react';
 
 export default function AudioAmbience() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -11,7 +10,7 @@ export default function AudioAmbience() {
   const oscNodesRef = useRef<{ osc: OscillatorNode; gain: GainNode }[]>([]);
   const chimeIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // Play a soft, beautiful crystal chime note
+  // Play a soft crystal chime note
   const playChimeNote = (ctx: AudioContext, freq: number, startTime: number, volume = 0.3) => {
     try {
       const osc = ctx.createOscillator();
@@ -40,14 +39,14 @@ export default function AudioAmbience() {
 
       osc.start(startTime);
       osc.stop(startTime + 1.8);
-    } catch (e) {
-      console.warn('Chime note error:', e);
+    } catch {
+      // Audio context may be suspended
     }
   };
 
   // Play ascending intro chord arpeggio on start
   const playIntroArpeggio = (ctx: AudioContext) => {
-    const notes = [440, 554.37, 659.25, 880, 1108.73]; // A4, C#5, E5, A5, C#6
+    const notes = [440, 554.37, 659.25, 880, 1108.73];
     const now = ctx.currentTime;
     notes.forEach((freq, idx) => {
       playChimeNote(ctx, freq, now + idx * 0.12, 0.35);
@@ -56,7 +55,9 @@ export default function AudioAmbience() {
 
   const startAmbience = async () => {
     try {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
       if (!audioCtxRef.current || audioCtxRef.current.state === 'closed') {
         audioCtxRef.current = new AudioCtx();
       }
@@ -66,7 +67,7 @@ export default function AudioAmbience() {
         await ctx.resume();
       }
 
-      // Dynamics Compressor to prevent distortion & enhance loudness
+      // Dynamics Compressor to prevent distortion
       const compressor = ctx.createDynamicsCompressor();
       compressor.threshold.setValueAtTime(-14, ctx.currentTime);
       compressor.knee.setValueAtTime(24, ctx.currentTime);
@@ -79,14 +80,14 @@ export default function AudioAmbience() {
       // Master Gain
       const master = ctx.createGain();
       master.gain.setValueAtTime(0.0001, ctx.currentTime);
-      master.gain.linearRampToValueAtTime(0.48, ctx.currentTime + 1.0);
+      master.gain.linearRampToValueAtTime(0.45, ctx.currentTime + 1.0);
       master.connect(compressor);
       masterGainRef.current = master;
 
-      // Play immediate crisp intro arpeggio
+      // Play immediate intro arpeggio
       playIntroArpeggio(ctx);
 
-      // Lush 5-voice ambient drone chord (A2, E3, A3, C#4, E4, A4)
+      // Lush 5-voice ambient drone chord
       const chordFrequencies = [110, 164.81, 220, 277.18, 329.63, 440];
       const nodes: { osc: OscillatorNode; gain: GainNode }[] = [];
 
@@ -97,15 +98,13 @@ export default function AudioAmbience() {
 
         osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
         osc.frequency.setValueAtTime(freq, ctx.currentTime);
-        // Stereo chorus detuning
         osc.detune.setValueAtTime((idx - 2.5) * 6, ctx.currentTime);
 
         filter.type = 'lowpass';
         filter.frequency.setValueAtTime(600 + idx * 120, ctx.currentTime);
         filter.Q.setValueAtTime(1.8, ctx.currentTime);
 
-        // Substantial audible gain
-        const voiceGain = idx === 0 ? 0.22 : 0.16;
+        const voiceGain = idx === 0 ? 0.2 : 0.14;
         oscGain.gain.setValueAtTime(voiceGain, ctx.currentTime);
 
         osc.connect(filter);
@@ -119,16 +118,15 @@ export default function AudioAmbience() {
       oscNodesRef.current = nodes;
       setIsPlaying(true);
 
-      // Random harmonic crystal chimes every 3.5 seconds
+      // Harmonic crystal chimes every 3.5 seconds
       const pentatonicChimes = [523.25, 659.25, 783.99, 880, 1046.5, 1174.66, 1318.51];
       chimeIntervalRef.current = setInterval(() => {
         if (audioCtxRef.current && audioCtxRef.current.state === 'running') {
           const randomFreq = pentatonicChimes[Math.floor(Math.random() * pentatonicChimes.length)];
-          playChimeNote(audioCtxRef.current, randomFreq, audioCtxRef.current.currentTime + 0.05, 0.25);
+          playChimeNote(audioCtxRef.current, randomFreq, audioCtxRef.current.currentTime + 0.05, 0.22);
         }
       }, 3400);
-    } catch (e) {
-      console.error('Failed to start audio ambience:', e);
+    } catch {
       setIsPlaying(false);
     }
   };
@@ -151,7 +149,9 @@ export default function AudioAmbience() {
             try {
               osc.stop();
               osc.disconnect();
-            } catch (err) {}
+            } catch {
+              // Ignore already stopped
+            }
           });
           oscNodesRef.current = [];
           if (ctx.state !== 'closed') {
@@ -160,8 +160,7 @@ export default function AudioAmbience() {
         }, 400);
       }
       setIsPlaying(false);
-    } catch (e) {
-      console.error('Failed to stop audio ambience:', e);
+    } catch {
       setIsPlaying(false);
     }
   };
@@ -182,7 +181,9 @@ export default function AudioAmbience() {
       if (audioCtxRef.current && audioCtxRef.current.state !== 'closed') {
         try {
           audioCtxRef.current.close();
-        } catch (e) {}
+        } catch {
+          // Closed
+        }
       }
     };
   }, []);
@@ -192,14 +193,15 @@ export default function AudioAmbience() {
       type="button"
       onClick={toggleSound}
       data-cursor-text={isPlaying ? 'MUTE' : 'SOUND'}
-      className={`group relative flex items-center space-x-2 px-3 py-1 rounded-full border transition-all duration-300 select-none cursor-pointer ${
+      title={isPlaying ? 'Mute ambient sound' : 'Enable ambient sound'}
+      aria-label={isPlaying ? 'Mute ambient sound' : 'Enable ambient sound'}
+      className={`group relative flex items-center justify-center space-x-1.5 xs:space-x-2 px-2.5 py-2 min-h-[44px] min-w-[44px] xs:px-3 xs:py-1.5 rounded-full border transition-all duration-300 select-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
         isPlaying
           ? 'bg-[#f26522] border-[#f26522] text-white font-bold shadow-[0_0_16px_rgba(242,101,34,0.35)]'
           : 'bg-[#0f0f14]/75 backdrop-blur-md border-white/[0.08] text-white/60 hover:text-white hover:border-white/20 shadow-sm'
       }`}
-      aria-label={isPlaying ? 'Mute ambient sound' : 'Enable ambient sound'}
     >
-      <div className="flex items-end space-x-0.5 h-3 w-3">
+      <div className="flex items-end space-x-0.5 h-3 w-3 shrink-0" aria-hidden="true">
         <span
           className={`w-0.5 bg-current rounded-full transition-all duration-200 ${
             isPlaying ? 'h-full animate-[pulse_0.6s_ease-in-out_infinite]' : 'h-1.5'
@@ -222,11 +224,9 @@ export default function AudioAmbience() {
         />
       </div>
 
-      <span className="font-mono-meta tracking-[0.12em] text-[9.5px] sm:text-[10px] uppercase font-semibold">
+      <span className="hidden xs:inline-block font-mono-meta tracking-[0.12em] text-[9.5px] sm:text-[10px] uppercase font-semibold">
         {isPlaying ? 'ATMOSPHERE' : 'SOUND'}
       </span>
     </button>
   );
 }
-
-

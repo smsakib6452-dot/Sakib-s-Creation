@@ -32,44 +32,44 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "SAKIB'S CREATION — Where Creativity Meets Precision",
+  title: "Sakib's Creation — Graphic Designer, Web Developer & UI/UX Designer",
   description:
-    "Official portfolio of SAKIB'S CREATION. Where Creativity Meets Precision. Designing Ideas. Building Experiences. Creating What's Next. Specializing in Graphic Design, AI-Driven Website Building, App Building, UI/UX Design, and Interactive Digital Experiences.",
+    "Official portfolio of Sakib's Creation. Where Creativity Meets Precision. I design brands, modern websites, and digital experiences across graphic design, front-end web development, and UI/UX.",
   keywords: [
     "Sakib's Creation",
-    "SAKIB'S CREATION",
-    'Where Creativity Meets Precision',
-    'Design Build Experiment Create',
     'Graphic Designer',
-    'AI Website Builder',
-    'Web Designer',
-    'App Builder',
+    'Web Developer',
     'UI/UX Designer',
-    'Creative Digital Creator',
+    'Brand Identity Design',
+    'Next.js Web Developer',
+    'Frontend Developer',
+    'Where Creativity Meets Precision',
     'Interactive Portfolio',
-    'Next.js Animated Portfolio',
-    'GSAP Animation',
   ],
-  authors: [{ name: "SAKIB'S CREATION" }],
-  creator: "SAKIB'S CREATION",
-  publisher: "SAKIB'S CREATION",
+  authors: [{ name: "Sakib's Creation" }],
+  creator: "Sakib's Creation",
+  publisher: "Sakib's Creation",
+  metadataBase: new URL('https://sakib-s-creation.vercel.app'),
+  alternates: {
+    canonical: '/',
+  },
   formatDetection: {
     email: false,
     address: false,
     telephone: false,
   },
   openGraph: {
-    title: "SAKIB'S CREATION — Where Creativity Meets Precision",
+    title: "Sakib's Creation — Graphic Designer, Web Developer & UI/UX Designer",
     description:
-      "I don't just design. I create digital experiences. Where Creativity Meets Precision. Discover selected works, creative playground, services, tools, and the continuous learning journey.",
-    url: 'https://sakibscreation.com',
-    siteName: "SAKIB'S CREATION",
+      "I design brands, modern websites, and digital experiences. Discover selected works, core services, and creative case studies.",
+    url: 'https://sakib-s-creation.vercel.app',
+    siteName: "Sakib's Creation",
     images: [
       {
         url: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=85',
         width: 1600,
         height: 900,
-        alt: "SAKIB'S CREATION — Where Creativity Meets Precision",
+        alt: "Sakib's Creation — Graphic Designer, Web Developer & UI/UX Designer",
       },
     ],
     locale: 'en_US',
@@ -77,15 +77,54 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "SAKIB'S CREATION — Where Creativity Meets Precision",
+    title: "Sakib's Creation — Graphic Designer, Web Developer & UI/UX Designer",
     description:
-      "I don't just design. I create digital experiences. Graphic Design, AI Website Building, App Prototyping & UI/UX.",
+      "I design brands, modern websites, and digital experiences. Graphic Design, Web Development & UI/UX.",
     images: ['https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=85'],
   },
   robots: {
     index: true,
     follow: true,
   },
+};
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Person',
+      '@id': 'https://sakib-s-creation.vercel.app/#person',
+      name: "Sakib's Creation",
+      jobTitle: 'Graphic Designer & Web Developer',
+      url: 'https://sakib-s-creation.vercel.app',
+      image: 'https://sakib-s-creation.vercel.app/images/sakib-portrait.webp',
+      sameAs: [
+        'https://github.com/smsakib6452-dot',
+        'https://behance.net',
+        'https://instagram.com',
+      ],
+      knowsAbout: [
+        'Graphic Design',
+        'Brand Identity',
+        'Website Design',
+        'Web Development',
+        'UI/UX Design',
+        'Next.js',
+        'React',
+      ],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': 'https://sakib-s-creation.vercel.app/#website',
+      url: 'https://sakib-s-creation.vercel.app',
+      name: "Sakib's Creation",
+      description:
+        "Where Creativity Meets Precision. Graphic Design, Web Development & UI/UX Portfolio.",
+      publisher: {
+        '@id': 'https://sakib-s-creation.vercel.app/#person',
+      },
+    },
+  ],
 };
 
 export default function RootLayout({
@@ -103,6 +142,12 @@ export default function RootLayout({
         suppressHydrationWarning
         className="bg-[#08080a] text-[#f4f4f7] antialiased selection:bg-[#f26522] selection:text-white min-h-screen"
       >
+        {/* Deterministic Structured Data for Search Engines (Person + WebSite) */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+
         {/* Subtle Film Grain Noise Texture */}
         <div className="film-grain" aria-hidden="true" />
         {children}

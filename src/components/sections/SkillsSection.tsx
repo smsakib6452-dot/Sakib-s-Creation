@@ -1,242 +1,140 @@
 'use client';
 
 import React, { useState } from 'react';
-import { SKILLS } from '@/data/content';
-import {
-  Palette,
-  Bot,
-  Code2,
-  Layout,
-  Smartphone,
-  Sparkles,
-  Cpu,
-  Compass,
-  Crosshair,
-} from 'lucide-react';
+import { SKILL_GROUPS } from '@/data/content';
+import { Palette, Code2, Layout, Sparkles, Check } from 'lucide-react';
 import RevealText from '../common/RevealText';
-import { Skill } from '@/types';
 
 export default function SkillsSection() {
-  const [activeCategory, setActiveCategory] = useState<string>('All');
-  const [selectedSkill, setSelectedSkill] = useState<Skill>(SKILLS[0]);
+  const [activeTab, setActiveTab] = useState<number>(0);
 
-  const categories = [
-    'All',
-    'Graphic Design',
-    'AI Website Building',
-    'Web Development',
-    'UI/UX Design',
-    'App Building',
-    'Creative & Motion',
-    'AI Tools',
-  ];
-
-  const filteredSkills =
-    activeCategory === 'All'
-      ? SKILLS
-      : SKILLS.filter((s) => s.category === activeCategory);
-
-  const getIcon = (iconName: string) => {
-    switch (iconName) {
-      case 'Palette':
-        return <Palette className="w-5 h-5" />;
-      case 'Bot':
-        return <Bot className="w-5 h-5" />;
-      case 'Code2':
-        return <Code2 className="w-5 h-5" />;
-      case 'Layout':
-        return <Layout className="w-5 h-5" />;
-      case 'Smartphone':
-        return <Smartphone className="w-5 h-5" />;
-      case 'Sparkles':
-        return <Sparkles className="w-5 h-5" />;
-      case 'Cpu':
-        return <Cpu className="w-5 h-5" />;
+  const getGroupIcon = (category: string) => {
+    switch (category) {
+      case 'DESIGN':
+        return <Palette className="w-4 h-4" />;
+      case 'WEB':
+        return <Code2 className="w-4 h-4" />;
+      case 'PRODUCT':
+        return <Layout className="w-4 h-4" />;
       default:
-        return <Compass className="w-5 h-5" />;
+        return <Sparkles className="w-4 h-4" />;
     }
   };
 
-  const getLevelBadgeColor = (level: Skill['level']) => {
-    switch (level) {
-      case 'Advanced':
-        return 'bg-[#f26522]/15 text-[#f26522] border-[#f26522]/30';
-      case 'Proficient':
-        return 'bg-white/10 text-white border-white/20';
-      case 'Practicing':
-        return 'bg-[#ff7d3b]/15 text-[#ff7d3b] border-[#ff7d3b]/30';
-      default:
-        return 'bg-emerald-400/15 text-emerald-400 border-emerald-400/30';
-    }
-  };
+  const currentGroup = SKILL_GROUPS[activeTab] || SKILL_GROUPS[0];
 
   return (
     <section
       id="skills"
-      className="relative w-full py-24 sm:py-32 lg:py-40 px-5 sm:px-8 lg:px-16 bg-[#0d0d12] border-t border-white/5 select-none"
+      className="relative w-full py-24 sm:py-32 lg:py-36 px-5 sm:px-8 lg:px-16 bg-[#0d0d12] border-t border-white/5 select-none"
+      aria-label="What I Work With"
     >
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16">
         {/* Header Bar */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 mb-14 border-b border-white/10 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 border-b border-white/10 gap-6">
           <div>
             <div className="flex items-center space-x-3 mb-2">
               <span className="font-mono-meta text-xs text-[#f26522] font-semibold tracking-widest">
-                02 // SKILL MATRIX
+                02 // CAPABILITIES &amp; TOOLS
               </span>
               <span className="text-white/20 text-xs">/</span>
               <span className="font-mono-meta text-xs tracking-widest uppercase text-white/50">
-                DYNAMIC CAPABILITIES
+                WHAT I WORK WITH
               </span>
             </div>
             <RevealText
               as="h2"
               className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white"
             >
-              Skills & Capabilities
+              What I Work With
             </RevealText>
           </div>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap gap-2">
-            {categories.map((cat) => (
-              <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                data-cursor-text="FILTER"
-                className={`px-3.5 py-1.5 rounded-full text-xs font-mono-meta tracking-wider uppercase transition-all duration-300 ${
-                  activeCategory === cat
-                    ? 'bg-[#f26522] text-white font-bold shadow-md shadow-[#f26522]/25'
-                    : 'bg-white/[0.03] border border-white/10 text-white/60 hover:text-white hover:border-white/30'
-                }`}
-              >
-                {cat}
-              </button>
-            ))}
-          </div>
+          <p className="text-xs font-mono-meta text-white/60 uppercase tracking-wider max-w-xs">
+            Disciplines, design tools, and development frameworks I use daily.
+          </p>
         </div>
 
-        {/* Dynamic Interactive Grid & Detail Inspection Panel */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* Left Column: Skills Cards Grid */}
-          <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {filteredSkills.map((skill) => {
-              const isSelected = selectedSkill.id === skill.id;
-              return (
-                <div
-                  key={skill.id}
-                  onClick={() => setSelectedSkill(skill)}
-                  onMouseEnter={() => setSelectedSkill(skill)}
-                  data-cursor-text="INSPECT"
-                  className={`p-6 rounded-2xl border transition-all duration-300 cursor-pointer flex flex-col justify-between space-y-4 relative ${
-                    isSelected
-                      ? 'bg-[#13131a] border-[#f26522] shadow-xl shadow-[#f26522]/15 -translate-y-1'
-                      : 'bg-white/[0.02] border-white/10 hover:border-white/20 hover:bg-white/[0.04]'
-                  }`}
-                >
-                  {isSelected && (
-                    <div className="absolute top-0 right-0 w-2 h-2 bg-[#f26522]" />
-                  )}
+        {/* 4-Domain Selector Tabs */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          {SKILL_GROUPS.map((group, idx) => {
+            const isActive = activeTab === idx;
+            return (
+              <button
+                key={group.id}
+                onClick={() => setActiveTab(idx)}
+                data-cursor-text="DOMAIN"
+                className={`p-4 sm:p-5 rounded-2xl border text-left transition-all duration-250 cursor-pointer relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
+                  isActive
+                    ? 'bg-[#13131a] border-[#f26522] shadow-xl shadow-[#f26522]/15 -translate-y-0.5'
+                    : 'bg-white/[0.02] border-white/10 hover:border-white/25 hover:bg-white/[0.04]'
+                }`}
+              >
+                {isActive && (
+                  <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-[#f26522]" />
+                )}
 
-                  <div className="flex items-center justify-between">
-                    <div
-                      className={`w-10 h-10 rounded-xl flex items-center justify-center transition-colors ${
-                        isSelected
-                          ? 'bg-[#f26522] text-white'
-                          : 'bg-white/[0.05] text-[#f26522] border border-white/10'
-                      }`}
-                    >
-                      {getIcon(skill.icon)}
-                    </div>
-                    <span
-                      className={`px-2.5 py-1 rounded-full border text-[10px] font-mono-meta uppercase tracking-wider font-semibold ${getLevelBadgeColor(
-                        skill.level
-                      )}`}
-                    >
-                      {skill.level}
-                    </span>
+                <div className="flex items-center space-x-2 mb-2">
+                  <div
+                    className={`w-7 h-7 rounded-lg flex items-center justify-center ${
+                      isActive ? 'bg-[#f26522] text-white' : 'bg-white/[0.05] text-[#f26522]'
+                    }`}
+                  >
+                    {getGroupIcon(group.category)}
                   </div>
-
-                  <div>
-                    <span className="text-[10px] font-mono-meta uppercase tracking-widest text-[#f26522] block mb-1 font-semibold">
-                      {skill.category}
-                    </span>
-                    <h3 className="font-display text-lg font-bold text-white uppercase tracking-tight">
-                      {skill.name}
-                    </h3>
-                  </div>
-
-                  <p className="text-xs text-white/70 font-body line-clamp-2">
-                    {skill.description}
-                  </p>
-
-                  <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/5">
-                    {skill.tools.map((tool, tIdx) => (
-                      <span
-                        key={tIdx}
-                        className="px-2 py-0.5 rounded-md bg-white/[0.03] text-[10px] font-mono-meta text-white/60"
-                      >
-                        {tool}
-                      </span>
-                    ))}
-                  </div>
+                  <span className="font-mono-meta text-[10px] tracking-widest text-white/40 uppercase font-semibold">
+                    0{idx + 1}
+                  </span>
                 </div>
-              );
-            })}
+
+                <h3 className="font-display text-xs sm:text-sm font-bold uppercase tracking-tight text-white">
+                  {group.category}
+                </h3>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Active Domain Skills Grid */}
+        <div className="space-y-6">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-mono-meta text-[#f26522] uppercase tracking-widest font-semibold flex items-center space-x-2">
+              <span>ACTIVE DOMAIN // {currentGroup.category}</span>
+              <span className="text-white/30">•</span>
+              <span className="text-white/70 font-normal">{currentGroup.tagline}</span>
+            </span>
           </div>
 
-          {/* Right Column: Selected Skill Deep-Dive Inspector */}
-          <div className="lg:col-span-4 sticky top-28 space-y-6">
-            <div className="p-6 sm:p-8 rounded-2xl bg-[#13131a] border border-[#f26522]/40 shadow-2xl shadow-black/80 space-y-6 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-[#f26522]" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {currentGroup.skills.map((skill, sIdx) => (
+              <div
+                key={sIdx}
+                className="p-6 rounded-2xl bg-[#13131a] border border-white/10 hover:border-[#f26522]/50 transition-all duration-300 space-y-4 flex flex-col justify-between group"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center space-x-2">
+                    <Check className="w-4 h-4 text-[#f26522] flex-shrink-0" />
+                    <h4 className="font-display text-base font-bold text-white uppercase tracking-tight group-hover:text-[#f26522] transition-colors">
+                      {skill.name}
+                    </h4>
+                  </div>
+                  <p className="text-xs font-body text-white/70 leading-relaxed pl-6">
+                    {skill.description}
+                  </p>
+                </div>
 
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <span className="text-[10px] font-mono-meta uppercase tracking-widest text-[#f26522] font-semibold flex items-center space-x-1.5">
-                  <Crosshair className="w-3.5 h-3.5" />
-                  <span>SKILL INSPECTOR</span>
-                </span>
-                <span
-                  className={`px-2.5 py-0.5 rounded-full border text-[10px] font-mono-meta uppercase tracking-wider font-semibold ${getLevelBadgeColor(
-                    selectedSkill.level
-                  )}`}
-                >
-                  {selectedSkill.level}
-                </span>
-              </div>
-
-              <div className="space-y-2">
-                <span className="text-[10px] font-mono-meta text-white/40 uppercase tracking-widest block font-medium">
-                  CATEGORY // {selectedSkill.category}
-                </span>
-                <h4 className="font-display text-xl sm:text-2xl font-bold uppercase text-white">
-                  {selectedSkill.name}
-                </h4>
-              </div>
-
-              <p className="text-sm font-body text-white/80 leading-relaxed">
-                {selectedSkill.description}
-              </p>
-
-              <div className="space-y-2 pt-2">
-                <span className="text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
-                  PRIMARY TOOLCHAIN
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {selectedSkill.tools.map((t, idx) => (
+                <div className="pt-3 border-t border-white/5 pl-6 flex flex-wrap gap-1.5">
+                  {skill.tools.map((tool, tIdx) => (
                     <span
-                      key={idx}
-                      className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono-meta text-white/90"
+                      key={tIdx}
+                      className="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/8 text-[10px] font-mono-meta text-white/80"
                     >
-                      {t}
+                      {tool}
                     </span>
                   ))}
                 </div>
               </div>
-
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono-meta text-white/40">
-                <span>CMS DYNAMIC RECORD</span>
-                <span className="text-[#f26522] font-semibold">READY FOR PRODUCTION</span>
-              </div>
-            </div>
+            ))}
           </div>
         </div>
       </div>

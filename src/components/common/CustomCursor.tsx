@@ -1,24 +1,41 @@
 'use client';
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useState, useRef, useSyncExternalStore } from 'react';
+
+function subscribeToMedia(callback: () => void) {
+  if (typeof window === 'undefined') return () => {};
+  const m1 = window.matchMedia('(pointer: fine)');
+  const m2 = window.matchMedia('(prefers-reduced-motion: reduce)');
+  m1.addEventListener('change', callback);
+  m2.addEventListener('change', callback);
+  return () => {
+    m1.removeEventListener('change', callback);
+    m2.removeEventListener('change', callback);
+  };
+}
+
+function getCursorSnapshot() {
+  if (typeof window === 'undefined') return false;
+  const isFinePointer = window.matchMedia('(pointer: fine)').matches && !('ontouchstart' in window);
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  return isFinePointer && !prefersReducedMotion;
+}
+
+function getServerSnapshot() {
+  return false;
+}
 
 export default function CustomCursor() {
+  const isEnabled = useSyncExternalStore(subscribeToMedia, getCursorSnapshot, getServerSnapshot);
   const cursorRef = useRef<HTMLDivElement>(null);
   const dotRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
   const [cursorText, setCursorText] = useState('');
   const [isClicking, setIsClicking] = useState(false);
-  const [isTouchDevice, setIsTouchDevice] = useState(true);
 
   useEffect(() => {
-    // Detect touch device
-    const isTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
-    if (isTouch) {
-      setIsTouchDevice(true);
-      return;
-    }
-    setIsTouchDevice(false);
+    if (!isEnabled) return;
     document.body.classList.add('has-custom-cursor');
 
     let mouseX = window.innerWidth / 2;
@@ -31,9 +48,8 @@ export default function CustomCursor() {
     const onMouseMove = (e: MouseEvent) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
-      if (!isVisible) setIsVisible(true);
+      setIsVisible(true);
 
-      // Check if target or parent has interactive attributes
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
@@ -68,11 +84,9 @@ export default function CustomCursor() {
     let animationFrameId: number;
 
     const render = () => {
-      // Lerp for outer follower ring (spring damping)
       cursorX += (mouseX - cursorX) * 0.18;
       cursorY += (mouseY - cursorY) * 0.18;
 
-      // Faster lerp for inner dot
       dotX += (mouseX - dotX) * 0.65;
       dotY += (mouseY - dotY) * 0.65;
 
@@ -98,9 +112,9 @@ export default function CustomCursor() {
       cancelAnimationFrame(animationFrameId);
       document.body.classList.remove('has-custom-cursor');
     };
-  }, [isVisible]);
+  }, [isEnabled]);
 
-  if (isTouchDevice) return null;
+  if (!isEnabled) return null;
 
   return (
     <div
@@ -129,7 +143,7 @@ export default function CustomCursor() {
         )}
       </div>
 
-      {/* Center Precise Dot */}
+      {/* Center Dot */}
       <div
         ref={dotRef}
         className={`absolute -top-1 -left-1 w-2 h-2 rounded-full pointer-events-none transition-transform duration-200 ease-out will-change-transform ${

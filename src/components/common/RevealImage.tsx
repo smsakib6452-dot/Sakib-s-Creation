@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 interface RevealImageProps {
   src: string;
@@ -77,7 +76,7 @@ export default function RevealImage({
       { clipPath: initialClip },
       {
         clipPath: finalClip,
-        duration: 1.3,
+        duration: 1.1,
         ease: 'power3.inOut',
         scrollTrigger: {
           trigger: container,
@@ -88,10 +87,10 @@ export default function RevealImage({
 
     gsap.fromTo(
       img,
-      { scale: 1.16 },
+      { scale: 1.12 },
       {
         scale: 1,
-        duration: 1.6,
+        duration: 1.3,
         ease: 'power2.out',
         scrollTrigger: {
           trigger: container,
@@ -106,7 +105,7 @@ export default function RevealImage({
       ref={containerRef}
       onClick={onClick}
       data-cursor-text={cursorText}
-      className={`relative w-full ${aspectRatio} overflow-hidden rounded-sm bg-[#13131a] select-none ${className}`}
+      className={`relative w-full ${aspectRatio} overflow-hidden rounded-2xl bg-[#13131a] select-none ${className}`}
       style={{ willChange: 'clip-path' }}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}

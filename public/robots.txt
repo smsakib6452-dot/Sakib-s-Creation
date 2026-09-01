@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sakib-s-creation.vercel.app/sitemap.xml

@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 interface ParallaxImageProps {
   src: string;
@@ -39,7 +38,7 @@ export default function ParallaxImage({
     // Image scroll parallax
     gsap.fromTo(
       img,
-      { yPercent: -speed * 100, scale: 1.15 },
+      { yPercent: -speed * 100, scale: 1.12 },
       {
         yPercent: speed * 100,
         ease: 'none',
@@ -52,7 +51,7 @@ export default function ParallaxImage({
       }
     );
 
-    // Foreground badge moves at different speed (0.9x)
+    // Foreground badge moves at different speed
     if (badgeRef.current) {
       gsap.fromTo(
         badgeRef.current,
@@ -76,7 +75,7 @@ export default function ParallaxImage({
       ref={containerRef}
       onClick={onClick}
       data-cursor-text={cursorText}
-      className={`relative w-full ${aspectRatio} overflow-hidden rounded-sm bg-[#13131a] select-none ${className}`}
+      className={`relative w-full ${aspectRatio} overflow-hidden rounded-2xl bg-[#13131a] select-none ${className}`}
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img

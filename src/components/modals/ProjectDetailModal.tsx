@@ -1,15 +1,12 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import {
   X,
   Check,
-  ArrowRight,
   ExternalLink,
-  Layers,
   Sparkles,
   ChevronRight,
-  ChevronLeft,
 } from 'lucide-react';
 import { Project } from '@/types';
 import { FEATURED_PROJECTS } from '@/data/content';
@@ -28,8 +25,6 @@ export default function ProjectDetailModal({
   onOpenInquiry,
   onSelectNextProject,
 }: ProjectDetailModalProps) {
-  const [activeTab, setActiveTab] = useState<'case-study' | 'overview'>('case-study');
-
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -66,8 +61,11 @@ export default function ProjectDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-[100000] bg-black/92 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-6 lg:p-10 overflow-y-auto animate-fade-in select-none"
+      className="fixed inset-0 z-[100000] bg-black/90 backdrop-blur-xl flex items-center justify-center p-3 sm:p-6 lg:p-10 overflow-y-auto animate-fade-in select-none"
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="case-study-title"
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -77,16 +75,18 @@ export default function ProjectDetailModal({
         <div className="flex items-center justify-between p-5 sm:p-6 border-b border-white/10 bg-[#08080a]">
           <div className="flex items-center space-x-3">
             <span className="px-3 py-1 rounded-full bg-[#13131a] border border-[#f26522]/40 text-[#f26522] font-mono-meta text-[10px] uppercase tracking-wider font-bold">
-              {project.category}
+              {project.projectType}
             </span>
             <span className="text-white/30 text-xs">|</span>
-            <span className="font-mono-meta text-xs text-white/60">{project.year}</span>
+            <span className="font-mono-meta text-xs text-white/70">{project.category}</span>
+            <span className="text-white/30 text-xs">|</span>
+            <span className="font-mono-meta text-xs text-white/50">{project.year}</span>
           </div>
 
           <button
             onClick={onClose}
             data-cursor-text="CLOSE"
-            className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-[#f26522] transition-colors bg-[#13131a]"
+            className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-[#f26522] transition-colors bg-[#13131a] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
             aria-label="Close project modal"
           >
             <X className="w-5 h-5" />
@@ -95,7 +95,7 @@ export default function ProjectDetailModal({
 
         {/* Scrollable Body Content */}
         <div className="p-6 sm:p-10 overflow-y-auto space-y-10">
-          {/* Hero Visual Staging */}
+          {/* Visual Showcase */}
           <div className="relative aspect-[16/9] rounded-2xl overflow-hidden bg-[#13131a] border border-white/10 shadow-2xl">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -106,8 +106,8 @@ export default function ProjectDetailModal({
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent" />
             <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
               <div>
-                <span className="font-mono-meta text-[10px] text-[#f26522] uppercase tracking-widest block mb-1">
-                  CONTEXT & CLIENT
+                <span className="font-mono-meta text-[10px] text-[#f26522] uppercase tracking-widest block mb-1 font-semibold">
+                  CONTEXT
                 </span>
                 <span className="font-display text-lg sm:text-2xl font-bold text-white uppercase tracking-tight">
                   {project.clientOrContext}
@@ -129,93 +129,66 @@ export default function ProjectDetailModal({
           </div>
 
           {/* Title & Tagline */}
-          <div className="space-y-3">
-            <h2 className="font-display text-3xl sm:text-5xl font-bold uppercase tracking-tight text-white">
+          <div className="space-y-2">
+            <h2 id="case-study-title" className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-white">
               {project.title}
             </h2>
-            <p className="font-serif-accent italic text-xl sm:text-2xl text-[#f26522]">
+            <p className="font-serif-accent italic text-lg sm:text-xl text-[#f26522]">
               &ldquo;{project.tagline}&rdquo;
             </p>
           </div>
 
-          {/* 8-Part Case Study Chapters */}
+          {/* 5-Part Scannable Case Study Chapters */}
           {caseStudy && (
-            <div className="space-y-8 border-t border-white/10 pt-8">
-              <div className="flex items-center space-x-2 text-xs font-mono-meta text-[#f26522] uppercase tracking-widest">
+            <div className="space-y-6 border-t border-white/10 pt-8">
+              <div className="flex items-center space-x-2 text-xs font-mono-meta text-[#f26522] uppercase tracking-widest font-semibold">
                 <Sparkles className="w-4 h-4" />
-                <span>COMPREHENSIVE CASE STUDY // 8 STAGES</span>
+                <span>CASE STUDY BREAKDOWN</span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* 01 Overview */}
-                <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
-                  <span className="font-mono-meta text-xs text-[#f26522] font-bold">01 — OVERVIEW</span>
-                  <h4 className="font-display text-base font-bold text-white uppercase">Project Purpose</h4>
-                  <p className="text-xs sm:text-sm text-white/75 font-body leading-relaxed">
-                    {caseStudy.overview}
-                  </p>
-                </div>
-
-                {/* 02 The Challenge */}
-                <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
-                  <span className="font-mono-meta text-xs text-[#f26522] font-bold">02 — THE CHALLENGE</span>
-                  <h4 className="font-display text-base font-bold text-white uppercase">Friction & Goals</h4>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+                {/* 01 The Challenge */}
+                <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/8 space-y-2">
+                  <span className="font-mono-meta text-xs text-[#f26522] font-bold">01 — CHALLENGE</span>
+                  <h4 className="font-display text-sm font-bold text-white uppercase">The Problem</h4>
                   <p className="text-xs sm:text-sm text-white/75 font-body leading-relaxed">
                     {caseStudy.challenge}
                   </p>
                 </div>
 
-                {/* 03 Concept */}
-                <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
-                  <span className="font-mono-meta text-xs text-[#f26522] font-bold">03 — CONCEPT</span>
-                  <h4 className="font-display text-base font-bold text-white uppercase">Creative Idea</h4>
+                {/* 02 Approach */}
+                <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/8 space-y-2">
+                  <span className="font-mono-meta text-xs text-[#f26522] font-bold">02 — APPROACH</span>
+                  <h4 className="font-display text-sm font-bold text-white uppercase">Strategic Concept</h4>
                   <p className="text-xs sm:text-sm text-white/75 font-body leading-relaxed">
-                    {caseStudy.concept}
+                    {caseStudy.approach}
                   </p>
                 </div>
 
-                {/* 04 Design Direction */}
-                <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
-                  <span className="font-mono-meta text-xs text-[#f26522] font-bold">04 — DESIGN DIRECTION</span>
-                  <h4 className="font-display text-base font-bold text-white uppercase">Visual Language</h4>
+                {/* 03 Design */}
+                <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/8 space-y-2">
+                  <span className="font-mono-meta text-xs text-[#f26522] font-bold">03 — DESIGN</span>
+                  <h4 className="font-display text-sm font-bold text-white uppercase">Visual Execution</h4>
                   <p className="text-xs sm:text-sm text-white/75 font-body leading-relaxed">
-                    {caseStudy.designDirection}
+                    {caseStudy.design}
                   </p>
                 </div>
 
-                {/* 05 Process */}
-                <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
-                  <span className="font-mono-meta text-xs text-[#f26522] font-bold">05 — PROCESS</span>
-                  <h4 className="font-display text-base font-bold text-white uppercase">Iterative Execution</h4>
-                  <p className="text-xs sm:text-sm text-white/75 font-body leading-relaxed whitespace-pre-line">
-                    {caseStudy.process}
-                  </p>
-                </div>
-
-                {/* 06 Development */}
-                <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
-                  <span className="font-mono-meta text-xs text-[#f26522] font-bold">06 — DEVELOPMENT</span>
-                  <h4 className="font-display text-base font-bold text-white uppercase">Code & Technology</h4>
+                {/* 04 Development */}
+                <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/8 space-y-2">
+                  <span className="font-mono-meta text-xs text-[#f26522] font-bold">04 — DEVELOPMENT</span>
+                  <h4 className="font-display text-sm font-bold text-white uppercase">Code &amp; Technology</h4>
                   <p className="text-xs sm:text-sm text-white/75 font-body leading-relaxed">
                     {caseStudy.development}
                   </p>
                 </div>
 
-                {/* 07 Final Result */}
-                <div className="p-6 rounded-2xl bg-white/[0.02] border border-white/10 space-y-2">
-                  <span className="font-mono-meta text-xs text-[#f26522] font-bold">07 — FINAL RESULT</span>
-                  <h4 className="font-display text-base font-bold text-white uppercase">Impact & Delivery</h4>
-                  <p className="text-xs sm:text-sm text-white/75 font-body leading-relaxed">
+                {/* 05 Result */}
+                <div className="p-6 rounded-2xl bg-white/[0.02] border border-[#f26522]/40 md:col-span-2 space-y-2">
+                  <span className="font-mono-meta text-xs text-[#f26522] font-bold">05 — RESULT &amp; IMPACT</span>
+                  <h4 className="font-display text-sm font-bold text-white uppercase">Deliverables &amp; Outcome</h4>
+                  <p className="text-xs sm:text-sm text-white/85 font-body leading-relaxed">
                     {caseStudy.result}
-                  </p>
-                </div>
-
-                {/* 08 Reflection */}
-                <div className="p-6 rounded-2xl bg-white/[0.02] border border-[#f26522]/40 space-y-2">
-                  <span className="font-mono-meta text-xs text-[#f26522] font-bold">08 — REFLECTION</span>
-                  <h4 className="font-display text-base font-bold text-white uppercase">Key Learnings</h4>
-                  <p className="text-xs sm:text-sm text-white/75 font-body leading-relaxed">
-                    {caseStudy.reflection}
                   </p>
                 </div>
               </div>
@@ -225,13 +198,13 @@ export default function ProjectDetailModal({
           {/* Tools & Deliverables */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-white/10 pt-6">
             <div className="space-y-3">
-              <span className="font-mono-meta text-[10px] text-white/40 uppercase tracking-widest block">
-                DELIVERABLES EXECUTED
+              <span className="font-mono-meta text-[10px] text-white/50 uppercase tracking-widest block font-semibold">
+                DELIVERABLES PRODUCED
               </span>
-              <div className="space-y-1.5 text-xs font-mono-meta text-white/80">
+              <div className="space-y-1.5 text-xs font-mono-meta text-white/85">
                 {project.deliverables.map((del, dIdx) => (
                   <div key={dIdx} className="flex items-center space-x-2">
-                    <Check className="w-3.5 h-3.5 text-[#f26522]" />
+                    <Check className="w-3.5 h-3.5 text-[#f26522] shrink-0" />
                     <span>{del}</span>
                   </div>
                 ))}
@@ -239,14 +212,14 @@ export default function ProjectDetailModal({
             </div>
 
             <div className="space-y-3">
-              <span className="font-mono-meta text-[10px] text-white/40 uppercase tracking-widest block">
-                TOOLCHAIN & STACK
+              <span className="font-mono-meta text-[10px] text-white/50 uppercase tracking-widest block font-semibold">
+                TOOLS &amp; TECHNOLOGIES
               </span>
               <div className="flex flex-wrap gap-1.5">
                 {project.tools.map((t, idx) => (
                   <span
                     key={idx}
-                    className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono-meta text-white/80"
+                    className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono-meta text-white/85"
                   >
                     {t}
                   </span>
@@ -260,7 +233,7 @@ export default function ProjectDetailModal({
             <button
               onClick={handleNextClick}
               data-cursor-text="NEXT"
-              className="group flex items-center space-x-3 text-left hover:text-[#f26522] transition-colors"
+              className="group flex items-center space-x-3 text-left hover:text-[#f26522] transition-colors cursor-pointer"
             >
               <div className="w-10 h-10 rounded-full border border-white/20 group-hover:border-[#f26522] flex items-center justify-center transition-colors">
                 <ChevronRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
@@ -269,7 +242,7 @@ export default function ProjectDetailModal({
                 <span className="text-[10px] font-mono-meta text-white/40 uppercase tracking-widest block">
                   EXPLORE NEXT PROJECT
                 </span>
-                <span className="font-display text-base sm:text-lg font-bold text-white uppercase group-hover:text-[#f26522]">
+                <span className="font-display text-base font-bold text-white uppercase group-hover:text-[#f26522]">
                   {nextProject.title} &rarr;
                 </span>
               </div>
@@ -281,7 +254,7 @@ export default function ProjectDetailModal({
                 onOpenInquiry();
               }}
               cursorText="CREATE"
-              className="px-6 py-2.5 rounded-full bg-[#f26522] text-[#08080a] font-display text-xs uppercase tracking-widest font-bold hover:bg-white transition-colors"
+              className="px-6 py-2.5 rounded-full bg-[#f26522] text-[#08080a] font-display text-xs uppercase tracking-widest font-bold hover:bg-white transition-colors cursor-pointer"
             >
               Start a Project Like This
             </MagneticButton>

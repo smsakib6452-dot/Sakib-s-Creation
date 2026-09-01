@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 interface RevealTextProps {
   children: string;
@@ -27,7 +26,7 @@ export default function RevealText({
   accentWords = [],
   accentClassName = 'text-[#f26522] font-serif-accent italic font-normal',
 }: RevealTextProps) {
-  const containerRef = useRef<HTMLElement>(null);
+  const containerRef = useRef<HTMLHeadingElement | HTMLParagraphElement | HTMLSpanElement | null>(null);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -48,13 +47,13 @@ export default function RevealText({
       {
         yPercent: 0,
         opacity: 1,
-        duration: 0.9,
+        duration: 0.8,
         stagger,
         delay,
-        ease: 'power4.out',
+        ease: 'power3.out',
         scrollTrigger: {
           trigger: container,
-          start: 'top 85%',
+          start: 'top 88%',
         },
       }
     );
@@ -64,7 +63,7 @@ export default function RevealText({
 
   return (
     <Component
-      ref={containerRef as any}
+      ref={containerRef as React.Ref<HTMLHeadingElement & HTMLParagraphElement & HTMLSpanElement>}
       className={`inline-block overflow-hidden ${className}`}
     >
       {words.map((word, i) => {

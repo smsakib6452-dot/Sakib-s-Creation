@@ -2,8 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Sparkles, Crosshair } from 'lucide-react';
+import { Crosshair } from 'lucide-react';
 import BrandSymbol from '../common/BrandSymbol';
 
 export default function CinematicStatement() {
@@ -13,6 +12,8 @@ export default function CinematicStatement() {
   useEffect(() => {
     const el = textRef.current;
     if (!el) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
     const words = el.querySelectorAll('.scrub-word');
 
@@ -34,16 +35,17 @@ export default function CinematicStatement() {
   }, []);
 
   const statement =
-    'I TURN IDEAS INTO VISUALS, WEBSITES, INTERFACES AND DIGITAL EXPERIENCES.';
+    'I TURN IDEAS INTO CLEAR, USEFUL AND BEAUTIFULLY CRAFTED DIGITAL EXPERIENCES.';
 
   return (
     <section
       ref={containerRef}
-      className="relative w-full py-32 sm:py-44 lg:py-56 px-5 sm:px-8 lg:px-16 bg-[#0d0d12] border-t border-white/5 flex items-center justify-center text-center overflow-hidden select-none"
+      className="relative w-full py-28 sm:py-36 lg:py-44 px-5 sm:px-8 lg:px-16 bg-[#0d0d12] border-t border-white/5 flex items-center justify-center text-center overflow-hidden select-none"
+      aria-label="Brand Statement"
     >
-      <div className="max-w-5xl mx-auto space-y-8 relative z-10">
+      <div className="max-w-5xl mx-auto space-y-7 relative z-10">
         {/* Monogram Emblem */}
-        <div className="flex justify-center mb-4">
+        <div className="flex justify-center mb-2">
           <div className="p-3 rounded-2xl bg-[#13131a] border border-[#f26522]/40 shadow-xl shadow-[#f26522]/15">
             <BrandSymbol size={40} />
           </div>
@@ -51,18 +53,18 @@ export default function CinematicStatement() {
 
         <div className="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full border border-[#f26522]/30 bg-[#f26522]/10 text-xs font-mono-meta text-[#f26522] uppercase font-semibold">
           <Crosshair className="w-3.5 h-3.5" />
-          <span>SIGNATURE CREATIVE STATEMENT</span>
+          <span>BRAND STATEMENT</span>
         </div>
 
         <h2
           ref={textRef}
-          className="font-display text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold uppercase tracking-tight text-white leading-[1.15]"
+          className="font-display text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white leading-[1.18]"
         >
           {statement.split(' ').map((word, i) => {
             const isHighlight =
-              word === 'VISUALS,' ||
-              word === 'WEBSITES,' ||
-              word === 'INTERFACES' ||
+              word === 'CLEAR,' ||
+              word === 'USEFUL' ||
+              word === 'BEAUTIFULLY' ||
               word === 'EXPERIENCES.';
 
             return (
@@ -78,8 +80,8 @@ export default function CinematicStatement() {
           })}
         </h2>
 
-        <p className="font-mono-meta text-xs sm:text-sm text-white/50 uppercase tracking-[0.2em]">
-          SAKIB&apos;S CREATION // WHERE CREATIVITY MEETS PRECISION
+        <p className="font-mono-meta text-xs sm:text-sm text-[#f26522] uppercase tracking-[0.2em] font-semibold">
+          SAKIB&apos;S CREATION &bull; WHERE CREATIVITY MEETS PRECISION
         </p>
       </div>
     </section>

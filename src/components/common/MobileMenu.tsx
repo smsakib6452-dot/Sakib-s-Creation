@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
-import { X, ArrowUpRight, Mail, Sparkles, Send } from 'lucide-react';
+import { X, ArrowUpRight, Mail, Send } from 'lucide-react';
 import { SITE_SETTINGS } from '@/data/content';
 import BrandLogo from './BrandLogo';
 import MagneticButton from './MagneticButton';
@@ -25,65 +25,64 @@ export default function MobileMenu({ isOpen, onClose, onOpenInquiry }: MobileMen
 
       tl.to(overlayRef.current, {
         clipPath: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)',
-        duration: 0.65,
-        ease: 'power4.inOut',
+        duration: 0.5,
+        ease: 'power3.inOut',
       });
 
       tl.fromTo(
         linksRef.current?.children || [],
-        { y: 45, opacity: 0 },
+        { y: 30, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.45,
-          stagger: 0.04,
+          duration: 0.35,
+          stagger: 0.05,
           ease: 'power3.out',
         },
-        '-=0.25'
+        '-=0.2'
       );
 
       tl.fromTo(
         infoRef.current,
-        { opacity: 0, y: 20 },
-        { opacity: 1, y: 0, duration: 0.4, ease: 'power2.out' },
-        '-=0.2'
+        { opacity: 0, y: 15 },
+        { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' },
+        '-=0.15'
       );
     } else {
       document.body.style.overflow = '';
       gsap.to(overlayRef.current, {
         clipPath: 'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)',
-        duration: 0.45,
-        ease: 'power4.inOut',
+        duration: 0.35,
+        ease: 'power3.inOut',
       });
     }
+
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [isOpen]);
 
   const navLinks = [
-    { label: 'About & Philosophy', href: '#about', num: '01' },
-    { label: 'Skills & Capabilities', href: '#skills', num: '02' },
+    { label: 'Home', href: '#', num: '01' },
+    { label: 'About', href: '#about', num: '02' },
     { label: 'Selected Work', href: '#work', num: '03' },
     { label: 'Services', href: '#services', num: '04' },
     { label: 'Creative Process', href: '#process', num: '05' },
-    { label: 'Creative & AI Playground', href: '#playground', num: '06' },
-    { label: 'Learning Roadmap', href: '#journey', num: '07' },
-    { label: 'Contact & Inquire', href: '#contact', num: '08' },
+    { label: 'Contact', href: '#contact', num: '06' },
   ];
 
   const handleLinkClick = (href: string) => {
     onClose();
-    const lenis = (window as any).__lenis;
-    if (lenis) {
-      setTimeout(() => {
-        lenis.scrollTo(href, { duration: 1.4 });
-      }, 250);
-    } else {
+    setTimeout(() => {
+      if (href === '#') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        return;
+      }
       const el = document.querySelector(href);
       if (el) {
-        setTimeout(() => {
-          el.scrollIntoView({ behavior: 'smooth' });
-        }, 250);
+        el.scrollIntoView({ behavior: 'smooth' });
       }
-    }
+    }, 250);
   };
 
   return (
@@ -91,6 +90,9 @@ export default function MobileMenu({ isOpen, onClose, onOpenInquiry }: MobileMen
       ref={overlayRef}
       style={{ clipPath: 'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)' }}
       className="fixed inset-0 z-[9999] bg-[#08080a] text-white flex flex-col justify-between p-6 sm:p-10 overflow-y-auto"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile Navigation Menu"
     >
       {/* Top Bar */}
       <div className="flex items-center justify-between border-b border-white/10 pb-5">
@@ -99,8 +101,8 @@ export default function MobileMenu({ isOpen, onClose, onOpenInquiry }: MobileMen
         <button
           onClick={onClose}
           data-cursor-text="CLOSE"
-          className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-[#f26522] transition-colors bg-[#13131a]"
-          aria-label="Close mobile menu"
+          className="w-11 h-11 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-[#f26522] transition-colors bg-[#13131a] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
+          aria-label="Close mobile navigation menu"
         >
           <X className="w-5 h-5" />
         </button>
@@ -108,22 +110,22 @@ export default function MobileMenu({ isOpen, onClose, onOpenInquiry }: MobileMen
 
       {/* Main Navigation Links */}
       <div className="my-auto py-6">
-        <nav ref={linksRef} className="space-y-3 sm:space-y-4">
+        <nav ref={linksRef} className="space-y-3 sm:space-y-4" aria-label="Mobile Menu Links">
           {navLinks.map((item) => (
             <div key={item.num} className="overflow-hidden group">
               <button
                 onClick={() => handleLinkClick(item.href)}
-                className="w-full flex items-baseline justify-between text-left group-hover:text-[#f26522] transition-colors duration-300"
+                className="w-full min-h-[48px] py-2 flex items-center justify-between text-left group-hover:text-[#f26522] transition-colors duration-250 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] rounded-lg px-2"
               >
                 <div className="flex items-baseline space-x-3">
-                  <span className="font-mono-meta text-xs tracking-widest text-white/30 group-hover:text-[#f26522]">
+                  <span className="font-mono-meta text-xs tracking-widest text-white/35 group-hover:text-[#f26522]">
                     {item.num}
                   </span>
-                  <span className="font-display text-xl sm:text-3xl font-bold tracking-tight uppercase">
+                  <span className="font-display text-xl sm:text-2xl font-bold tracking-tight uppercase">
                     {item.label}
                   </span>
                 </div>
-                <ArrowUpRight className="w-4 h-4 text-white/20 group-hover:text-[#f26522] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />
+                <ArrowUpRight className="w-4 h-4 text-white/30 group-hover:text-[#f26522] group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-250" />
               </button>
             </div>
           ))}
@@ -163,7 +165,7 @@ export default function MobileMenu({ isOpen, onClose, onOpenInquiry }: MobileMen
               onOpenInquiry();
             }}
             cursorText="START"
-            className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#f26522] text-white font-display text-xs uppercase tracking-widest font-bold hover:bg-white hover:text-[#08080a] transition-colors duration-300 flex items-center justify-center space-x-2"
+            className="w-full sm:w-auto px-6 py-3 rounded-full bg-[#f26522] text-white font-display text-xs uppercase tracking-widest font-bold hover:bg-white hover:text-[#08080a] transition-colors duration-300 flex items-center justify-center space-x-2 shadow-lg shadow-[#f26522]/25"
           >
             <span>Let&apos;s Work Together</span>
             <Send className="w-3.5 h-3.5" />
