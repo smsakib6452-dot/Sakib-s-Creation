@@ -87,7 +87,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
           <div>
             <div className="flex items-center space-x-3 mb-2">
               <span className="font-mono-meta text-xs text-[#f26522] font-semibold tracking-widest">
-                08 // GET IN TOUCH
+                06 // GET IN TOUCH
               </span>
               <span className="text-white/20 text-xs">/</span>
               <span className="font-mono-meta text-xs tracking-widest uppercase text-white/50">

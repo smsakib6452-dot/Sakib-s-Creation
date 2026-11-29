@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from 'react';
 import MagneticButton from './MagneticButton';
-import AudioAmbience from './AudioAmbience';
 import MobileMenu from './MobileMenu';
 import BrandLogo from './BrandLogo';
 import { Menu, ArrowUpRight } from 'lucide-react';
@@ -95,15 +94,13 @@ export default function Navbar({ onOpenInquiry }: NavbarProps) {
             ))}
           </nav>
 
-          {/* Right Action Elements (Desktop): Ambient Sound & Primary CTA */}
+          {/* Right Action Elements (Desktop): Primary CTA */}
           <div className="hidden lg:flex items-center space-x-3 flex-shrink-0">
-            <AudioAmbience />
-
             <MagneticButton
               onClick={onOpenInquiry}
               cursorText="HIRE"
               strength={0.2}
-              className="group px-4 py-2 rounded-full border border-[#f26522]/60 hover:border-[#f26522] bg-[#f26522]/[0.1] hover:bg-[#f26522] text-[#f26522] hover:text-white font-display text-xs uppercase tracking-[0.08em] font-bold transition-all duration-250 shadow-[0_0_14px_rgba(242,101,34,0.12)] hover:shadow-[0_0_24px_rgba(242,101,34,0.35)] flex items-center space-x-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
+              className="group px-4 py-2 rounded-full border border-[#f26522]/60 hover:border-[#f26522] bg-[#f26522]/[0.1] hover:bg-[#f26522] text-[#f26522] hover:text-white font-display text-xs uppercase tracking-[0.08em] font-bold transition-[color,background-color,border-color,box-shadow] duration-250 shadow-[0_0_14px_rgba(242,101,34,0.12)] hover:shadow-[0_0_24px_rgba(242,101,34,0.35)] flex items-center space-x-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
             >
               <span>Let&apos;s Work Together</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-[2px] group-hover:-translate-y-[1px] transition-transform duration-200 shrink-0" />
@@ -112,7 +109,6 @@ export default function Navbar({ onOpenInquiry }: NavbarProps) {
 
           {/* Mobile & Tablet Action Bar (Optimized for 320px–414px) */}
           <div className="flex items-center space-x-2 xs:space-x-3 lg:hidden shrink-0">
-            <AudioAmbience />
             <button
               onClick={() => setIsMobileMenuOpen(true)}
               data-cursor-text="MENU"

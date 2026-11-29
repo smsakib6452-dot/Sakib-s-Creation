@@ -84,77 +84,81 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
           subtitleRef.current,
           descRef.current,
           ctaGroupRef.current,
+          ...(ctaGroupRef.current ? Array.from(ctaGroupRef.current.children) : []),
           visualStageRef.current,
           metricCardsRef.current,
+          ...(metricCardsRef.current ? Array.from(metricCardsRef.current.children) : []),
           bottomBarRef.current,
         ],
-        { opacity: 1, y: 0, scale: 1 }
+        { opacity: 1, y: 0, scale: 1, clearProps: 'opacity,transform' }
       );
       return;
     }
 
-    const tl = gsap.timeline({ delay: 0.1 });
+    const tl = gsap.timeline();
 
     tl.fromTo(
       brandTagRef.current,
-      { y: 16, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.45, ease: 'power2.out' }
+      { y: 12, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out', clearProps: 'opacity,transform' },
+      0
     );
 
     tl.fromTo(
       headlineRef.current,
-      { y: 24, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.6, ease: 'power3.out' },
-      '-=0.25'
+      { y: 14 },
+      { y: 0, duration: 0.35, ease: 'power3.out', clearProps: 'opacity,transform' },
+      0
     );
 
     tl.fromTo(
       subtitleRef.current,
-      { y: 16, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' },
-      '-=0.35'
+      { y: 12, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out', clearProps: 'opacity,transform' },
+      0.1
     );
 
     tl.fromTo(
       descRef.current,
-      { y: 14, opacity: 0 },
-      { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' },
-      '-=0.3'
+      { y: 10, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.3, ease: 'power2.out', clearProps: 'opacity,transform' },
+      0.15
     );
 
     tl.fromTo(
       ctaGroupRef.current?.children || [],
-      { y: 12, opacity: 0, scale: 0.98 },
+      { y: 10, scale: 0.98 },
       {
         y: 0,
-        opacity: 1,
         scale: 1,
-        duration: 0.4,
-        stagger: 0.06,
+        duration: 0.3,
+        stagger: 0.04,
         ease: 'power2.out',
+        clearProps: 'opacity,transform',
       },
-      '-=0.25'
+      0.15
     );
 
     tl.fromTo(
       visualStageRef.current,
-      { opacity: 0, y: 20, scale: 0.97 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: 'power3.out' },
-      '-=0.4'
+      { opacity: 0, y: 14, scale: 0.98 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: 'power3.out', clearProps: 'opacity,transform' },
+      0.15
     );
 
     if (metricCardsRef.current) {
       tl.fromTo(
         metricCardsRef.current.children,
-        { y: 16, opacity: 0 },
+        { y: 12, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.45,
-          stagger: 0.06,
+          duration: 0.32,
+          stagger: 0.04,
           ease: 'power3.out',
+          clearProps: 'opacity,transform',
         },
-        '-=0.2'
+        0.32
       );
     }
 
@@ -162,8 +166,8 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
       tl.fromTo(
         bottomBarRef.current,
         { opacity: 0 },
-        { opacity: 1, duration: 0.4, ease: 'power2.out' },
-        '-=0.2'
+        { opacity: 1, duration: 0.3, ease: 'power2.out', clearProps: 'opacity,transform' },
+        0.48
       );
     }
 
@@ -278,7 +282,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                 onClick={() => scrollToSection('work')}
                 cursorText="WORK"
                 strength={0.2}
-                className="group px-6 sm:px-7 py-3.5 rounded-full bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-wider font-bold transition-all duration-300 shadow-[0_4px_20px_rgba(242,101,34,0.3)] hover:shadow-[0_6px_28px_rgba(242,101,34,0.45)] hover:-translate-y-0.5 flex items-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
+                className="group px-6 sm:px-7 py-3.5 rounded-full bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-wider font-bold transition-[color,background-color,border-color,box-shadow] duration-300 shadow-[0_4px_20px_rgba(242,101,34,0.3)] hover:shadow-[0_6px_28px_rgba(242,101,34,0.45)] hover:-translate-y-0.5 flex items-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
               >
                 <span>{SITE_SETTINGS.primaryCta}</span>
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
@@ -289,7 +293,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                 onClick={onOpenInquiry}
                 cursorText="START"
                 strength={0.2}
-                className="group px-6 sm:px-7 py-3.5 rounded-full border border-white/20 hover:border-[#f26522] bg-white/[0.03] hover:bg-[#f26522]/10 text-white hover:text-[#f26522] font-display text-xs uppercase tracking-wider font-bold backdrop-blur-md transition-all duration-300 hover:-translate-y-0.5 flex items-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
+                className="group px-6 sm:px-7 py-3.5 rounded-full border border-white/20 hover:border-[#f26522] bg-white/[0.03] hover:bg-[#f26522]/10 text-white hover:text-[#f26522] font-display text-xs uppercase tracking-wider font-bold backdrop-blur-md transition-[color,background-color,border-color,box-shadow] duration-300 hover:-translate-y-0.5 flex items-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
               >
                 <span>{SITE_SETTINGS.secondaryCta}</span>
                 <Send className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
@@ -300,7 +304,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                 type="button"
                 onClick={handleCopyEmail}
                 data-cursor-text="COPY"
-                className="px-4 py-2.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-[#f26522]/50 text-[11px] font-mono-meta text-white/70 hover:text-white transition-all duration-200 flex items-center space-x-2 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
+                className="px-4 py-2.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-[#f26522]/50 text-[11px] font-mono-meta text-white/70 hover:text-white transition-[color,background-color,border-color,box-shadow] duration-200 flex items-center space-x-2 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
                 title="Click to copy email address"
               >
                 <Mail className="w-3.5 h-3.5 text-[#f26522] group-hover:scale-110 transition-transform duration-200" />
@@ -386,7 +390,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                 key={cap.id}
                 onClick={() => setActiveTab(idx)}
                 data-cursor-text="INSPECT"
-                className={`p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
+                className={`p-4 rounded-2xl border text-left transition-[color,background-color,border-color,box-shadow] duration-200 cursor-pointer relative overflow-hidden group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
                   isSelected
                     ? 'bg-[#13131a] border-[#f26522] shadow-[0_6px_24px_rgba(242,101,34,0.18)] -translate-y-0.5'
                     : 'bg-white/[0.02] border-white/10 hover:border-white/25 hover:bg-white/[0.04]'
