@@ -14,10 +14,10 @@ import {
 export const SITE_SETTINGS: SiteSettings = {
   brandName: "SAKIB'S CREATION",
   tagline: 'Where Creativity Meets Precision',
-  heroHeadline: 'I Design Brands, Websites & Digital Experiences.',
-  heroSubtitle: 'Graphic Design • Web Development • UI/UX • Digital Experiences',
+  heroHeadline: 'I design brands and build websites for growing businesses.',
+  heroSubtitle: 'Brand design • Social media design • Web design & development',
   heroDescription:
-    'I turn ideas into clear, useful and visually engaging digital experiences — from brand identity and websites to UI/UX and creative digital products.',
+    'Logos, social media posts and fast, mobile-friendly websites, designed and built by one person. Based in Chattogram, working with clients anywhere.',
   primaryCta: 'View My Work',
   secondaryCta: "Let's Work Together",
   email: 'sa.sakib360@gmail.com',
@@ -35,28 +35,23 @@ export const SITE_SETTINGS: SiteSettings = {
 
 export const ABOUT_ME = {
   greeting: "Hi, I'm Sakib.",
-  title: 'Designer • Developer • Creative Technologist',
+  title: 'Designer & web developer · Chattogram, Bangladesh',
   bio: [
-    'I design visual identities, build responsive websites, and craft user interfaces with a focus on simplicity, purpose, and visual polish.',
-    'My journey started with a strong foundation in graphic design and visual storytelling. Over time, I expanded into modern front-end web development, AI-assisted design workflows, and UI/UX design systems.',
-    'I bridge the gap between creative design and code — ensuring every project looks distinctive, works reliably on all devices, and is easy for everyone to use.',
+    'I started as a graphic designer, making logos, posters and social media posts. I still design regularly for Infinity Bangladesh, a youth-led volunteer organisation in Chattogram.',
+    "Then I learned to build websites, so my designs don't lose their quality when they go online. Now I do both, and you work with one person from the first sketch to the live site.",
   ],
   values: [
     {
-      title: 'Clear Design',
-      description: 'Clean visual hierarchy and typography that visitors understand within seconds.',
+      title: 'Clear at first glance',
+      description: 'Visitors should understand what you offer within a few seconds.',
     },
     {
-      title: 'Useful Experiences',
-      description: 'Digital interfaces built for real human needs, not just visual decoration.',
+      title: 'Made for phones first',
+      description: 'Most of your customers will see your brand on a phone, so I design for that screen first.',
     },
     {
-      title: 'Attention to Detail',
-      description: 'Meticulous care in color contrast, responsive scaling, and smooth motion.',
-    },
-    {
-      title: 'Continuous Learning',
-      description: 'Constantly exploring modern web frameworks, UI patterns, and emerging tools.',
+      title: 'You always know where things stand',
+      description: 'I share progress as I go and give honest timelines, not surprises.',
     },
   ],
 };

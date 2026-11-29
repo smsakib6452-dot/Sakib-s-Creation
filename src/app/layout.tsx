@@ -32,9 +32,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Sakib's Creation — Graphic Designer, Web Developer & UI/UX Designer",
+  title: "Sakib's Creation — Graphic Designer & Web Developer in Chattogram",
   description:
-    "Official portfolio of Sakib's Creation. Where Creativity Meets Precision. I design brands, modern websites, and digital experiences across graphic design, front-end web development, and UI/UX.",
+    'Sakib — graphic designer and web developer in Chattogram, Bangladesh. Brand design, social media design and fast, mobile-friendly websites for growing businesses.',
   keywords: [
     "Sakib's Creation",
     'Graphic Designer',
@@ -59,7 +59,7 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: "Sakib's Creation — Graphic Designer, Web Developer & UI/UX Designer",
+    title: "Sakib's Creation — Graphic Designer & Web Developer in Chattogram",
     description:
       "I design brands, modern websites, and digital experiences. Discover selected works, core services, and creative case studies.",
     url: 'https://sakibscreation.vercel.app',
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
         url: '/brand/sakib-logo-full-dark.png',
         width: 1024,
         height: 1024,
-        alt: "Sakib's Creation — Graphic Designer, Web Developer & UI/UX Designer",
+        alt: "Sakib's Creation — Graphic Designer & Web Developer in Chattogram",
       },
     ],
     locale: 'en_US',
@@ -77,7 +77,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary',
-    title: "Sakib's Creation — Graphic Designer, Web Developer & UI/UX Designer",
+    title: "Sakib's Creation — Graphic Designer & Web Developer in Chattogram",
     description:
       "I design brands, modern websites, and digital experiences. Graphic Design, Web Development & UI/UX.",
     images: ['/brand/sakib-logo-full-dark.png'],
@@ -107,9 +107,9 @@ const jsonLd = {
       knowsAbout: [
         'Graphic Design',
         'Brand Identity',
+        'Social Media Design',
         'Website Design',
         'Web Development',
-        'UI/UX Design',
         'Next.js',
         'React',
       ],
@@ -120,7 +120,7 @@ const jsonLd = {
       url: 'https://sakibscreation.vercel.app',
       name: "Sakib's Creation",
       description:
-        "Where Creativity Meets Precision. Graphic Design, Web Development & UI/UX Portfolio.",
+        "Where Creativity Meets Precision. Graphic Designer & Web Developer in Chattogram.",
       publisher: {
         '@id': 'https://sakibscreation.vercel.app/#person',
       },

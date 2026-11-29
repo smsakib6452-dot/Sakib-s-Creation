@@ -22,13 +22,13 @@ export default function Introduction() {
             </span>
             <span className="text-white/20 text-xs hidden xs:inline">/</span>
             <span className="font-mono-meta text-[11px] sm:text-xs tracking-widest uppercase text-white/50">
-              WHO I AM &amp; WHAT I CARE ABOUT
+              WHO I AM &amp; WHAT YOU CAN EXPECT
             </span>
           </div>
 
           <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-[#13131a] border border-[#f26522]/30 text-[10px] sm:text-[11px] font-mono-meta text-[#f26522] uppercase font-semibold shrink-0">
             <span className="w-1.5 h-1.5 rounded-full bg-[#f26522]" />
-            <span>DESIGN &bull; CODE &bull; UI/UX</span>
+            <span>DESIGN &bull; SOCIAL MEDIA &bull; WEB</span>
           </div>
         </div>
 
@@ -63,25 +63,25 @@ export default function Introduction() {
               ))}
             </div>
 
-            {/* What I Care About Grid */}
+            {/* What You Can Expect Grid */}
             <div className="pt-2 sm:pt-3 border-t border-white/10 space-y-4">
               <span className="text-[11px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
-                WHAT I CARE ABOUT
+                WHAT YOU CAN EXPECT
               </span>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-3.5">
                 {ABOUT_ME.values.map((val, vIdx) => (
                   <div
                     key={vIdx}
-                    className="p-4 sm:p-4.5 rounded-2xl bg-white/[0.02] border border-white/8 space-y-1.5 hover:border-[#f26522]/40 transition-colors"
+                    className="p-4 sm:p-4.5 rounded-2xl bg-white/[0.02] border border-white/8 space-y-1.5 lg:space-y-0 lg:flex lg:items-center lg:gap-6 hover:border-[#f26522]/40 transition-colors"
                   >
-                    <div className="flex items-center space-x-2">
+                    <div className="flex items-center space-x-2 lg:w-[42%] lg:shrink-0">
                       <CheckCircle2 className="w-3.5 h-3.5 text-[#f26522] flex-shrink-0" />
                       <h3 className="font-display text-xs sm:text-sm font-bold uppercase text-white tracking-wide">
                         {val.title}
                       </h3>
                     </div>
-                    <p className="text-[13px] sm:text-sm font-body text-white/75 leading-[1.6] pl-5.5">
+                    <p className="text-[13px] sm:text-sm font-body text-white/75 leading-[1.6] pl-5.5 lg:pl-0 lg:flex-1">
                       {val.description}
                     </p>
                   </div>

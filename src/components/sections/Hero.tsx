@@ -252,7 +252,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                 ref={headlineRef}
                 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[2.65rem] xl:text-[3.2rem] font-bold uppercase tracking-tight text-[#f4f4f7] leading-[1.12]"
               >
-                I Design Brands, Websites &amp; Digital Experiences.
+                {SITE_SETTINGS.heroHeadline}
               </h1>
             </div>
 
