@@ -14,6 +14,7 @@ export interface SiteSettings {
   primaryCta: string;
   secondaryCta: string;
   email: string;
+  whatsapp: string;
   location: string;
   availability: string;
   socials: SocialLink[];

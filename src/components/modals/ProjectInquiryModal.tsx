@@ -133,7 +133,7 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
       `Budget: ${selectedBudget}\n` +
       `Brief: ${projectBrief || 'Let\'s discuss requirements'}`
     );
-    return `https://wa.me/?text=${text}`;
+    return `https://wa.me/${SITE_SETTINGS.whatsapp}?text=${text}`;
   };
 
   const handleCopyBrief = () => {

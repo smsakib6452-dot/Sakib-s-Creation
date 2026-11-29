@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Sakib's Creation" }],
   creator: "Sakib's Creation",
   publisher: "Sakib's Creation",
-  metadataBase: new URL('https://sakib-s-creation.vercel.app'),
+  metadataBase: new URL('https://sakibscreation.vercel.app'),
   alternates: {
     canonical: '/',
   },
@@ -62,13 +62,13 @@ export const metadata: Metadata = {
     title: "Sakib's Creation — Graphic Designer, Web Developer & UI/UX Designer",
     description:
       "I design brands, modern websites, and digital experiences. Discover selected works, core services, and creative case studies.",
-    url: 'https://sakib-s-creation.vercel.app',
+    url: 'https://sakibscreation.vercel.app',
     siteName: "Sakib's Creation",
     images: [
       {
-        url: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=85',
-        width: 1600,
-        height: 900,
+        url: '/brand/sakib-logo-full-dark.png',
+        width: 1024,
+        height: 1024,
         alt: "Sakib's Creation — Graphic Designer, Web Developer & UI/UX Designer",
       },
     ],
@@ -76,11 +76,11 @@ export const metadata: Metadata = {
     type: 'website',
   },
   twitter: {
-    card: 'summary_large_image',
+    card: 'summary',
     title: "Sakib's Creation — Graphic Designer, Web Developer & UI/UX Designer",
     description:
       "I design brands, modern websites, and digital experiences. Graphic Design, Web Development & UI/UX.",
-    images: ['https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=85'],
+    images: ['/brand/sakib-logo-full-dark.png'],
   },
   robots: {
     index: true,
@@ -93,13 +93,16 @@ const jsonLd = {
   '@graph': [
     {
       '@type': 'Person',
-      '@id': 'https://sakib-s-creation.vercel.app/#person',
+      '@id': 'https://sakibscreation.vercel.app/#person',
       name: "Sakib's Creation",
       jobTitle: 'Graphic Designer & Web Developer',
-      url: 'https://sakib-s-creation.vercel.app',
-      image: 'https://sakib-s-creation.vercel.app/images/sakib-portrait.webp',
+      url: 'https://sakibscreation.vercel.app',
+      image: 'https://sakibscreation.vercel.app/images/sakib-portrait.webp',
       sameAs: [
         'https://github.com/smsakib6452-dot',
+        'https://www.facebook.com/createsbysakib',
+        'https://www.behance.net/sakibs_creation',
+        'https://www.instagram.com/sakibs_creation360/',
       ],
       knowsAbout: [
         'Graphic Design',
@@ -113,13 +116,13 @@ const jsonLd = {
     },
     {
       '@type': 'WebSite',
-      '@id': 'https://sakib-s-creation.vercel.app/#website',
-      url: 'https://sakib-s-creation.vercel.app',
+      '@id': 'https://sakibscreation.vercel.app/#website',
+      url: 'https://sakibscreation.vercel.app',
       name: "Sakib's Creation",
       description:
         "Where Creativity Meets Precision. Graphic Design, Web Development & UI/UX Portfolio.",
       publisher: {
-        '@id': 'https://sakib-s-creation.vercel.app/#person',
+        '@id': 'https://sakibscreation.vercel.app/#person',
       },
     },
   ],

@@ -40,7 +40,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
       `Service: ${formData.serviceNeed}\n` +
       `Project Details: ${formData.message}`
     );
-    return `https://wa.me/?text=${text}`;
+    return `https://wa.me/${SITE_SETTINGS.whatsapp}?text=${text}`;
   };
 
   const handleCopyMessage = () => {
@@ -158,21 +158,23 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                 SOCIAL &amp; PORTFOLIO LINKS
               </span>
               <div className="grid grid-cols-2 gap-2.5">
-                {SITE_SETTINGS.socials.map((s) => (
-                  <a
-                    key={s.name}
-                    href={s.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    data-cursor-text="OPEN"
-                    className="p-3 rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#f26522]/50 hover:bg-white/[0.04] transition-all flex items-center justify-between group"
-                  >
-                    <span className="text-xs font-mono-meta text-white/75 group-hover:text-white">
-                      {s.name}
-                    </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-white/30 group-hover:text-[#f26522] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-                  </a>
-                ))}
+                {SITE_SETTINGS.socials.map((s) => {
+                  const isExternal = s.url.startsWith('https://');
+                  return (
+                    <a
+                      key={s.name}
+                      href={s.url}
+                      {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                      data-cursor-text="OPEN"
+                      className="p-3 rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#f26522]/50 hover:bg-white/[0.04] transition-all flex items-center justify-between group"
+                    >
+                      <span className="text-xs font-mono-meta text-white/75 group-hover:text-white">
+                        {s.name}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-white/30 group-hover:text-[#f26522] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                    </a>
+                  );
+                })}
               </div>
             </div>
 

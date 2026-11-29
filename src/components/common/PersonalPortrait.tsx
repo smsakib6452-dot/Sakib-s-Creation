@@ -95,7 +95,7 @@ export default function PersonalPortrait({
           </span>
         </div>
         <span className="text-[9px] sm:text-[10px] font-mono-meta text-white/60 uppercase tracking-widest">
-          Dhaka &bull; Worldwide
+          Chattogram &bull; Worldwide
         </span>
       </div>
     </div>
