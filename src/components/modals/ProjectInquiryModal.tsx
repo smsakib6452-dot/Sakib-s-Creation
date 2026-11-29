@@ -34,7 +34,6 @@ export default function ProjectInquiryModal({
       ? initialService
       : DEFAULT_SERVICE,
   ]);
-  const [selectedBudget, setSelectedBudget] = useState<string>('$500 – $1,500');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
@@ -44,13 +43,6 @@ export default function ProjectInquiryModal({
   const [copied, setCopied] = useState(false);
 
   const servicesList = SERVICES_LIST;
-
-  const budgetTiers = [
-    'Under $500',
-    '$500 – $1,500',
-    '$1,500 – $3,000+',
-    'Flexible / Open Discussion',
-  ];
 
   const toggleService = (service: string) => {
     if (selectedServices.includes(service)) {
@@ -126,8 +118,7 @@ export default function ProjectInquiryModal({
       `Email: ${email || 'N/A'}\n` +
       `Phone/WhatsApp: ${phone || 'N/A'}\n\n` +
       `PROJECT SCOPE:\n` +
-      `Services: ${selectedServices.join(', ') || 'General Inquiry'}\n` +
-      `Estimated Budget: ${selectedBudget}\n\n` +
+      `Services: ${selectedServices.join(', ') || 'General Inquiry'}\n\n` +
       `PROJECT BRIEF & GOALS:\n` +
       `${projectBrief || 'N/A'}\n\n` +
       `Looking forward to collaborating!`
@@ -139,8 +130,8 @@ export default function ProjectInquiryModal({
     const text = encodeURIComponent(
       `Hello Sakib! I'm interested in collaborating with SAKIB'S CREATION.\n\n` +
       `Name: ${name || 'Client'}\n` +
+      `Contact: ${email || phone || 'N/A'}\n` +
       `Services: ${selectedServices.join(', ')}\n` +
-      `Budget: ${selectedBudget}\n` +
       `Brief: ${projectBrief || 'Let\'s discuss requirements'}`
     );
     return `https://wa.me/${SITE_SETTINGS.whatsapp}?text=${text}`;
@@ -152,7 +143,6 @@ export default function ProjectInquiryModal({
       `Client: ${name || 'N/A'} (${email || 'N/A'})\n` +
       `Phone: ${phone || 'N/A'}\n` +
       `Services: ${selectedServices.join(', ')}\n` +
-      `Budget: ${selectedBudget}\n` +
       `Brief: ${projectBrief || 'N/A'}`;
 
     navigator.clipboard.writeText(briefText);
@@ -228,15 +218,15 @@ export default function ProjectInquiryModal({
             {isSuccess ? (
               <div className="py-8 text-center space-y-6 animate-fade-in">
                 <div className="w-14 h-14 rounded-full bg-[#f26522]/20 border border-[#f26522] flex items-center justify-center mx-auto text-[#f26522] shadow-xl shadow-[#f26522]/25">
-                  <Check className="w-7 h-7" />
+                  <Send className="w-6 h-6" />
                 </div>
 
                 <div className="space-y-1.5">
                   <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
-                    Inquiry Prepared!
+                    ONE LAST STEP
                   </h3>
                   <p className="text-xs sm:text-sm font-body text-white/75 max-w-md mx-auto leading-relaxed">
-                    Thank you, <strong className="text-white">{name}</strong>. Your project details are ready to send directly.
+                    Thanks, <strong className="text-white">{name}</strong>. Your message isn&apos;t sent yet &mdash; tap WhatsApp or Email below to send it to me.
                   </p>
                 </div>
 
@@ -246,10 +236,20 @@ export default function ProjectInquiryModal({
                     TRANSMISSION OPTIONS
                   </span>
 
+                  <a
+                    href={generateWhatsAppLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full p-3 rounded-xl bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-wider font-bold transition-all flex items-center justify-center space-x-2 text-center shadow-md shadow-[#f26522]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <MessageSquare className="w-4 h-4" />
+                    <span>Send on WhatsApp</span>
+                  </a>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <a
                       href={generateMailtoLink()}
-                      className="p-3 rounded-xl bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-wider font-bold transition-all flex items-center justify-center space-x-2 text-center shadow-md shadow-[#f26522]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                      className="p-3 rounded-xl bg-white/[0.05] border border-white/15 hover:border-[#f26522] text-white hover:text-[#f26522] font-mono-meta text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
                     >
                       <Mail className="w-4 h-4" />
                       <span>Open in Email</span>
@@ -264,16 +264,6 @@ export default function ProjectInquiryModal({
                       <span>{copied ? 'Copied Details!' : 'Copy Details'}</span>
                     </button>
                   </div>
-
-                  <a
-                    href={generateWhatsAppLink()}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full p-3 rounded-xl bg-[#25D366]/15 border border-[#25D366]/40 hover:bg-[#25D366]/25 text-[#25D366] font-mono-meta text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#25D366]"
-                  >
-                    <MessageSquare className="w-4 h-4" />
-                    <span>Send on WhatsApp</span>
-                  </a>
                 </div>
 
                 <div className="pt-2">
@@ -299,7 +289,7 @@ export default function ProjectInquiryModal({
                     Let&apos;s Work Together
                   </h2>
                   <p className="text-xs sm:text-sm font-body text-white/70">
-                    Select your project requirements and share details about your vision.
+                    Tell me a little about your project and I&apos;ll get back to you on WhatsApp or email.
                   </p>
                 </div>
 
@@ -331,37 +321,10 @@ export default function ProjectInquiryModal({
                   </div>
                 </div>
 
-                {/* Budget Selection */}
-                <div className="space-y-2.5">
-                  <span className="text-[10px] font-mono-meta tracking-widest uppercase text-[#f26522] block font-semibold">
-                    02 // ESTIMATED BUDGET SCOPE
-                  </span>
-                  <div className="grid grid-cols-2 gap-2">
-                    {budgetTiers.map((tier) => {
-                      const isSelected = selectedBudget === tier;
-                      return (
-                        <button
-                          key={tier}
-                          type="button"
-                          onClick={() => setSelectedBudget(tier)}
-                          data-cursor-text="TIER"
-                          className={`p-3 rounded-xl border text-xs font-mono-meta text-center transition-all cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
-                            isSelected
-                              ? 'border-[#f26522] bg-[#f26522]/20 text-[#f26522] font-bold shadow-sm shadow-[#f26522]/20'
-                              : 'border-white/10 bg-white/[0.02] text-white/70 hover:border-white/25 hover:bg-white/[0.05]'
-                          }`}
-                        >
-                          {tier}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
                 {/* Contact Fields */}
                 <div className="space-y-3.5">
                   <span className="text-[10px] font-mono-meta tracking-widest uppercase text-[#f26522] block font-semibold">
-                    03 // YOUR INFORMATION
+                    02 // YOUR INFORMATION
                   </span>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
