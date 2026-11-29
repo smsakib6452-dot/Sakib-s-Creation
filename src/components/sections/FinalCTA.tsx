@@ -300,11 +300,10 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                       onChange={(e) => setFormData({ ...formData, serviceNeed: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-[#13131a] border border-white/12 focus:border-[#f26522] focus:outline-none text-white text-sm font-body transition-colors focus-visible:ring-1 focus-visible:ring-[#f26522]"
                     >
-                      <option value="Brand Design & Visual Identity">Brand Design & Visual Identity</option>
-                      <option value="Website Design & Development">Website Design & Development</option>
-                      <option value="UI/UX Prototyping & Flow">UI/UX Prototyping & Flow</option>
-                      <option value="Creative Digital Experience">Creative Digital Experience</option>
-                      <option value="General Collaboration / Question">General Collaboration / Question</option>
+                      <option value="Brand & Logo Design">Brand &amp; Logo Design</option>
+                      <option value="Social Media Design">Social Media Design</option>
+                      <option value="Website Design & Development">Website Design &amp; Development</option>
+                      <option value="Something else / General question">Something else / General question</option>
                     </select>
                   </div>
 

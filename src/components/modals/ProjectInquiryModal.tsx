@@ -5,18 +5,34 @@ import { X, Check, Send, Copy, Mail, MessageSquare } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import { SITE_SETTINGS } from '@/data/content';
 
+const SERVICES_LIST = [
+  'Brand & Logo Design',
+  'Social Media Design',
+  'Website Design & Development',
+  'Something else / General question',
+];
+
+const DEFAULT_SERVICE = 'Website Design & Development';
+
 interface ProjectInquiryModalProps {
   isOpen: boolean;
   onClose: () => void;
+  initialService?: string;
 }
 
-export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryModalProps) {
+export default function ProjectInquiryModal({
+  isOpen,
+  onClose,
+  initialService,
+}: ProjectInquiryModalProps) {
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  const [selectedServices, setSelectedServices] = useState<string[]>([
-    'Website Design',
+  const [selectedServices, setSelectedServices] = useState<string[]>(() => [
+    initialService && SERVICES_LIST.includes(initialService)
+      ? initialService
+      : DEFAULT_SERVICE,
   ]);
   const [selectedBudget, setSelectedBudget] = useState<string>('$500 – $1,500');
   const [name, setName] = useState('');
@@ -27,13 +43,7 @@ export default function ProjectInquiryModal({ isOpen, onClose }: ProjectInquiryM
   const [isSuccess, setIsSuccess] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const servicesList = [
-    'Brand Design',
-    'Website Design',
-    'Web Development',
-    'UI/UX Design',
-    'Creative Digital Experience',
-  ];
+  const servicesList = SERVICES_LIST;
 
   const budgetTiers = [
     'Under $500',

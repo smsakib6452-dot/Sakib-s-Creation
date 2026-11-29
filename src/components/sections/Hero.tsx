@@ -8,7 +8,7 @@ import {
   Palette,
   Layout,
   Code2,
-  Smartphone,
+  Image as ImageIcon,
   ArrowUpRight,
   Check,
   Copy,
@@ -42,34 +42,34 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
     {
       id: 'cap-1',
       num: '01',
-      title: 'Brand Design',
-      tag: 'Visual Identity',
+      title: 'Brand & Logo Design',
+      tag: 'Brand Identity',
       icon: Palette,
-      desc: 'Logo marks, brand colors, typography and social media visuals.',
+      desc: 'Logos, colours and fonts that make your business easy to recognise.',
     },
     {
       id: 'cap-2',
       num: '02',
-      title: 'Website Design',
-      tag: 'UI & Layouts',
-      icon: Layout,
-      desc: 'Modern, responsive and user-friendly web layouts designed in Figma.',
+      title: 'Social Media Design',
+      tag: 'Social Media',
+      icon: ImageIcon,
+      desc: 'Posts, stories and campaign graphics that match your brand.',
     },
     {
       id: 'cap-3',
       num: '03',
-      title: 'Web Development',
-      tag: 'Next.js & Code',
-      icon: Code2,
-      desc: 'Fast, functional and responsive websites built with clean code.',
+      title: 'Website Design',
+      tag: 'Design',
+      icon: Layout,
+      desc: 'Clear, mobile-first layouts that make visitors want to contact you.',
     },
     {
       id: 'cap-4',
       num: '04',
-      title: 'UI/UX Design',
-      tag: 'Digital Products',
-      icon: Smartphone,
-      desc: 'User flows, wireframes, interfaces and interactive prototypes.',
+      title: 'Web Development',
+      tag: 'Next.js & Code',
+      icon: Code2,
+      desc: 'Fast, reliable websites built and published by me.',
     },
   ];
 
@@ -356,7 +356,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                       01 // DESIGN
                     </span>
                     <span className="text-xs font-display font-bold text-white block">
-                      Brand &amp; UI/UX
+                      Brand &amp; Social Media
                     </span>
                   </div>
                   <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5 space-y-0.5">

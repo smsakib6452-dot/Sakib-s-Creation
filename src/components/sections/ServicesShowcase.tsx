@@ -7,7 +7,7 @@ import MagneticButton from '../common/MagneticButton';
 import RevealText from '../common/RevealText';
 
 interface ServicesShowcaseProps {
-  onOpenInquiry: () => void;
+  onOpenInquiry: (serviceTitle?: string) => void;
 }
 
 export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProps) {
@@ -36,12 +36,12 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
               as="h2"
               className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white"
             >
-              Services &amp; Solutions
+              Services
             </RevealText>
           </div>
 
           <p className="text-xs font-mono-meta text-white/60 uppercase tracking-wider">
-            Select a service to inspect scope &amp; deliverables
+            Tap a service to see what&apos;s included.
           </p>
         </div>
 
@@ -135,7 +135,7 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
                         <MagneticButton
                           onClick={(e) => {
                             e.stopPropagation();
-                            onOpenInquiry();
+                            onOpenInquiry(service.title);
                           }}
                           cursorText="INQUIRE"
                           className="px-6 py-3 rounded-full bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-wider font-bold transition-all flex items-center space-x-2 shadow-lg shadow-[#f26522]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
@@ -148,7 +148,7 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
 
                     <div className="lg:col-span-6 space-y-3 bg-white/[0.02] p-6 rounded-2xl border border-white/8">
                       <span className="font-mono-meta text-[10px] text-[#f26522] tracking-widest uppercase block mb-1 font-semibold">
-                        KEY DELIVERABLES INCLUDED
+                        WHAT YOU GET
                       </span>
                       <div className="grid grid-cols-1 gap-2.5 text-xs font-mono-meta text-white/85">
                         {service.deliverables.map((del, dIdx) => (

@@ -38,8 +38,9 @@ export const metadata: Metadata = {
   keywords: [
     "Sakib's Creation",
     'Graphic Designer',
+    'Social Media Designer',
     'Web Developer',
-    'UI/UX Designer',
+    'Web Developer Chattogram',
     'Brand Identity Design',
     'Next.js Web Developer',
     'Frontend Developer',

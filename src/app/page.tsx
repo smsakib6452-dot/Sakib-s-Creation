@@ -25,7 +25,18 @@ import { Project } from '@/types';
 
 export default function Home() {
   const [isInquiryOpen, setIsInquiryOpen] = useState(false);
+  const [preselectedService, setPreselectedService] = useState<string | undefined>(undefined);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  const openInquiry = (serviceTitle?: string) => {
+    setPreselectedService(serviceTitle);
+    setIsInquiryOpen(true);
+  };
+
+  const closeInquiry = () => {
+    setIsInquiryOpen(false);
+    setPreselectedService(undefined);
+  };
 
   return (
     <SmoothScrollProvider>
@@ -38,10 +49,10 @@ export default function Home() {
       {/* Main Page Content */}
       <main className="relative min-h-screen bg-[#08080a] text-[#f4f4f7] overflow-hidden">
         {/* Floating Minimal Navigation Bar */}
-        <Navbar onOpenInquiry={() => setIsInquiryOpen(true)} />
+        <Navbar onOpenInquiry={() => openInquiry()} />
 
         {/* 1. Hero Section (Interactive Floating Creative Canvas & Authentic Monogram) */}
-        <Hero onOpenInquiry={() => setIsInquiryOpen(true)} />
+        <Hero onOpenInquiry={() => openInquiry()} />
 
         {/* 2. Introduction & About ("More Than One Skill. One Creative Mind.") */}
         <Introduction />
@@ -56,7 +67,7 @@ export default function Home() {
         <FeaturedWorks onSelectProject={(proj) => setSelectedProject(proj)} />
 
         {/* 5. Core Services Showcase */}
-        <ServicesShowcase onOpenInquiry={() => setIsInquiryOpen(true)} />
+        <ServicesShowcase onOpenInquiry={openInquiry} />
 
         {/* 6. Creative Process (01 Discover → 06 Launch) */}
         <ProcessSection />
@@ -65,7 +76,7 @@ export default function Home() {
         <CinematicStatement />
 
         {/* 10. Final CTA & Interactive Contact Form */}
-        <FinalCTA onOpenInquiry={() => setIsInquiryOpen(true)} />
+        <FinalCTA onOpenInquiry={() => openInquiry()} />
 
         {/* 11. Minimal Architectural Footer */}
         <Footer />
@@ -73,14 +84,16 @@ export default function Home() {
 
       {/* Modals & Drawers */}
       <ProjectInquiryModal
+        key={isInquiryOpen ? (preselectedService ?? 'default') : 'closed'}
         isOpen={isInquiryOpen}
-        onClose={() => setIsInquiryOpen(false)}
+        onClose={closeInquiry}
+        initialService={preselectedService}
       />
 
       <ProjectDetailModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
-        onOpenInquiry={() => setIsInquiryOpen(true)}
+        onOpenInquiry={() => openInquiry()}
         onSelectNextProject={(nextProj) => setSelectedProject(nextProj)}
       />
     </SmoothScrollProvider>
