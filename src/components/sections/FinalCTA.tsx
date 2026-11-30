@@ -127,7 +127,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-medium">
+                    <span className="text-[11px] sm:text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-medium">
                       EMAIL INBOX
                     </span>
                     <span className="font-display text-sm sm:text-base font-bold text-white group-hover:text-[#f26522]">
@@ -141,7 +141,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-medium">
+                    <span className="text-[11px] sm:text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-medium">
                       LOCATION
                     </span>
                     <span className="font-display text-xs sm:text-sm font-semibold text-white">
@@ -154,7 +154,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
 
             {/* Social Channels */}
             <div className="space-y-3 pt-4 border-t border-white/10">
-              <span className="text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
+              <span className="text-[11px] sm:text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
                 SOCIAL &amp; PORTFOLIO LINKS
               </span>
               <div className="grid grid-cols-2 gap-2.5">
@@ -166,7 +166,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                       href={s.url}
                       {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       data-cursor-text="OPEN"
-                      className="p-3 rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#f26522]/50 hover:bg-white/[0.04] transition-all flex items-center justify-between group"
+                      className="min-h-[44px] p-3 rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#f26522]/50 hover:bg-white/[0.04] transition-all flex items-center justify-between group"
                     >
                       <span className="text-xs font-mono-meta text-white/75 group-hover:text-white">
                         {s.name}
@@ -263,7 +263,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-[10px] font-mono-meta uppercase tracking-widest text-white/60">
+                      <label className="text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-widest text-white/60">
                         Your Name *
                       </label>
                       <input
@@ -277,7 +277,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[10px] font-mono-meta uppercase tracking-widest text-white/60">
+                      <label className="text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-widest text-white/60">
                         Email or WhatsApp *
                       </label>
                       <input
@@ -292,7 +292,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-mono-meta uppercase tracking-widest text-white/60">
+                    <label className="text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-widest text-white/60">
                       What do you need?
                     </label>
                     <select
@@ -308,7 +308,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-mono-meta uppercase tracking-widest text-white/60">
+                    <label className="text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-widest text-white/60">
                       Tell me about your project
                     </label>
                     <textarea

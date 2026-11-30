@@ -100,7 +100,7 @@ export default function ProcessSection() {
             {/* Left Column: Narrative & Summary */}
             <div className="lg:col-span-7 space-y-5">
               <div className="flex items-center space-x-2">
-                <span className="px-3 py-1 rounded-full bg-[#f26522]/15 border border-[#f26522]/30 text-[#f26522] text-[10px] font-mono-meta uppercase tracking-wider font-bold">
+                <span className="px-3 py-1 rounded-full bg-[#f26522]/15 border border-[#f26522]/30 text-[#f26522] text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-wider font-bold">
                   PHASE {PROCESS_STEPS[activeStep].number} &bull; {PROCESS_STEPS[activeStep].phaseName}
                 </span>
               </div>
@@ -119,7 +119,7 @@ export default function ProcessSection() {
 
               {/* Core activities */}
               <div className="space-y-2.5 pt-2">
-                <span className="text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
+                <span className="text-[11px] sm:text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
                   WHAT HAPPENS
                 </span>
                 <div className="grid grid-cols-1 gap-2 text-xs font-mono-meta text-white/85">
@@ -136,7 +136,7 @@ export default function ProcessSection() {
             {/* Right Column: Deliverable & Tooling */}
             <div className="lg:col-span-5 space-y-5 bg-white/[0.02] p-6 sm:p-8 rounded-2xl border border-white/8">
               <div className="space-y-1.5">
-                <span className="text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-medium">
+                <span className="text-[11px] sm:text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-medium">
                   RESULT
                 </span>
                 <div className="font-display text-base sm:text-lg font-bold text-[#f26522] uppercase">

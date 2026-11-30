@@ -304,7 +304,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                 type="button"
                 onClick={handleCopyEmail}
                 data-cursor-text="COPY"
-                className="px-4 py-2.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-[#f26522]/50 text-[11px] font-mono-meta text-white/70 hover:text-white transition-[color,background-color,border-color,box-shadow] duration-200 flex items-center space-x-2 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
+                className="min-h-[44px] px-4 py-2.5 rounded-full bg-white/[0.03] border border-white/10 hover:border-[#f26522]/50 text-[11px] font-mono-meta text-white/70 hover:text-white transition-[color,background-color,border-color,box-shadow] duration-200 flex items-center space-x-2 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
                 title="Click to copy email address"
               >
                 <Mail className="w-3.5 h-3.5 text-[#f26522] group-hover:scale-110 transition-transform duration-200" />
@@ -338,13 +338,13 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
 
                 {/* Brand Statement Lockup */}
                 <div className="space-y-1">
-                  <div className="inline-flex items-center space-x-1.5 px-3 py-0.5 rounded-full bg-[#f26522]/10 border border-[#f26522]/30 text-[9px] font-mono-meta text-[#f26522] tracking-wider uppercase font-semibold">
+                  <div className="inline-flex items-center space-x-1.5 px-3 py-0.5 rounded-full bg-[#f26522]/10 border border-[#f26522]/30 text-[11px] sm:text-[9px] font-mono-meta text-[#f26522] tracking-wider uppercase font-semibold">
                     <span>✦ OFFICIAL EMBLEM</span>
                   </div>
                   <div className="font-display font-bold text-base sm:text-lg tracking-[0.14em] uppercase text-white">
                     {SITE_SETTINGS.brandName}
                   </div>
-                  <div className="text-[10px] font-mono-meta tracking-[0.16em] text-[#f26522] uppercase font-semibold">
+                  <div className="text-[11px] sm:text-[10px] font-mono-meta tracking-[0.16em] text-[#f26522] uppercase font-semibold">
                     {SITE_SETTINGS.tagline}
                   </div>
                 </div>
@@ -352,7 +352,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                 {/* Two Capability Badges */}
                 <div className="w-full pt-3 border-t border-white/10 grid grid-cols-2 gap-2 text-left">
                   <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5 space-y-0.5">
-                    <span className="text-[9px] font-mono-meta text-[#f26522] uppercase tracking-wider block font-semibold">
+                    <span className="text-[11px] sm:text-[9px] font-mono-meta text-[#f26522] uppercase tracking-wider block font-semibold">
                       01 // DESIGN
                     </span>
                     <span className="text-xs font-display font-bold text-white block">
@@ -360,7 +360,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                     </span>
                   </div>
                   <div className="p-2.5 rounded-xl bg-white/[0.02] border border-white/5 space-y-0.5">
-                    <span className="text-[9px] font-mono-meta text-white/50 uppercase tracking-wider block font-semibold">
+                    <span className="text-[11px] sm:text-[9px] font-mono-meta text-white/50 uppercase tracking-wider block font-semibold">
                       02 // CODE
                     </span>
                     <span className="text-xs font-display font-bold text-white block">
@@ -414,7 +414,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                   </span>
                 </div>
                 <div className="space-y-0.5">
-                  <span className="text-[9px] font-mono-meta uppercase tracking-wider text-[#f26522] block font-semibold">
+                  <span className="text-[11px] sm:text-[9px] font-mono-meta uppercase tracking-wider text-[#f26522] block font-semibold">
                     {cap.tag}
                   </span>
                   <h3 className="font-display text-xs sm:text-sm font-bold uppercase text-white tracking-tight">
@@ -439,11 +439,11 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
             <div className="w-6 h-6 rounded-full border border-white/20 group-hover:border-[#f26522] flex items-center justify-center transition-colors">
               <ArrowDown className="w-3 h-3 animate-bounce text-[#f26522]" />
             </div>
-            <span className="text-[9px] sm:text-[10px] tracking-widest uppercase font-semibold">ABOUT SAKIB</span>
+            <span className="text-[11px] sm:text-[10px] tracking-widest uppercase font-semibold">ABOUT SAKIB</span>
           </button>
           <div className="flex items-center space-x-2 text-[#f26522]">
             <Sparkles className="w-3 h-3" />
-            <span className="text-[9px] sm:text-[10px] tracking-widest uppercase font-semibold">WHERE CREATIVITY MEETS PRECISION</span>
+            <span className="text-[11px] sm:text-[10px] tracking-widest uppercase font-semibold">WHERE CREATIVITY MEETS PRECISION</span>
           </div>
         </div>
       </div>

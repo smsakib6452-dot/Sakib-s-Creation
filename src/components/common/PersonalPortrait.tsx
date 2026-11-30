@@ -60,7 +60,7 @@ export default function PersonalPortrait({
       ) : (
         /* Graceful Fallback Frame */
         <div className="w-full h-full flex flex-col items-center justify-between p-6 sm:p-8 text-center bg-gradient-to-b from-[#13131a] via-[#0d0d12] to-[#08080a] relative z-10">
-          <div className="w-full flex items-center justify-between text-[9px] font-mono-meta tracking-widest text-white/40 uppercase">
+          <div className="w-full flex items-center justify-between text-[11px] sm:text-[10px] font-mono-meta tracking-widest text-white/40 uppercase">
             <span>EDITORIAL PORTRAIT</span>
             <span className="text-[#f26522] font-semibold">SAKIB&apos;S CREATION</span>
           </div>
@@ -79,7 +79,7 @@ export default function PersonalPortrait({
             </div>
           </div>
 
-          <div className="w-full p-2.5 rounded-xl bg-white/[0.02] border border-white/10 text-[10px] font-mono-meta text-white/50 leading-relaxed">
+          <div className="w-full p-2.5 rounded-xl bg-white/[0.02] border border-white/10 text-[11px] sm:text-[10px] font-mono-meta text-white/50 leading-relaxed">
             <span>Ready for portrait image: </span>
             <span className="text-white/80 font-mono">/public/images/sakib-portrait.webp</span>
           </div>
@@ -94,7 +94,7 @@ export default function PersonalPortrait({
             Sakib
           </span>
         </div>
-        <span className="text-[9px] sm:text-[10px] font-mono-meta text-white/60 uppercase tracking-widest">
+        <span className="text-[11px] sm:text-[10px] font-mono-meta text-white/60 uppercase tracking-widest">
           Chattogram &bull; Worldwide
         </span>
       </div>

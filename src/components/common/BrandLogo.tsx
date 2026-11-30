@@ -30,7 +30,7 @@ export default function BrandLogo({
           </span>
         </div>
         {showTagline && (
-          <span className="w-full text-left text-[7.5px] xs:text-[8.5px] sm:text-[9px] font-mono-meta tracking-[0.16em] text-white/50 group-hover:text-[#f26522] uppercase mt-1 leading-none font-medium transition-colors whitespace-nowrap">
+          <span className="hidden sm:block w-full text-left sm:text-[9px] font-mono-meta tracking-[0.16em] text-white/50 group-hover:text-[#f26522] uppercase mt-1 leading-none font-medium transition-colors whitespace-nowrap">
             Where Creativity Meets Precision
           </span>
         )}

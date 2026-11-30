@@ -83,7 +83,7 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
                     </span>
 
                     <div className="space-y-1">
-                      <span className="text-[10px] font-mono-meta tracking-widest uppercase text-[#f26522] block font-semibold">
+                      <span className="text-[11px] sm:text-[10px] font-mono-meta tracking-widest uppercase text-[#f26522] block font-semibold">
                         {service.category}
                       </span>
                       <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold uppercase tracking-tight text-white">
@@ -123,7 +123,7 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
                       </p>
 
                       <div className="p-4 rounded-xl bg-white/[0.02] border border-white/8 space-y-1">
-                        <span className="text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
+                        <span className="text-[11px] sm:text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
                           TYPICAL WORKFLOW
                         </span>
                         <p className="text-xs font-mono-meta text-white/80">
@@ -147,7 +147,7 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
                     </div>
 
                     <div className="lg:col-span-6 space-y-3 bg-white/[0.02] p-6 rounded-2xl border border-white/8">
-                      <span className="font-mono-meta text-[10px] text-[#f26522] tracking-widest uppercase block mb-1 font-semibold">
+                      <span className="font-mono-meta text-[11px] sm:text-[10px] text-[#f26522] tracking-widest uppercase block mb-1 font-semibold">
                         WHAT YOU GET
                       </span>
                       <div className="grid grid-cols-1 gap-2.5 text-xs font-mono-meta text-white/85">

@@ -105,7 +105,7 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
                 type="button"
                 onClick={() => setActiveCategory(cat)}
                 data-cursor-text="FILTER"
-                className={`px-4 py-2 rounded-full text-xs font-mono-meta tracking-wider uppercase transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
+                className={`min-h-[44px] inline-flex items-center px-4 py-2 rounded-full text-xs font-mono-meta tracking-wider uppercase transition-all duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
                   activeCategory === cat
                     ? 'bg-[#f26522] text-white font-bold shadow-md shadow-[#f26522]/25'
                     : 'bg-white/[0.03] border border-white/10 text-white/70 hover:text-white hover:border-white/30'
@@ -158,11 +158,11 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
 
                     {/* Floating Corner Meta */}
                     <div className="absolute top-4 left-4 z-10 flex items-center space-x-2">
-                      <span className={`px-3 py-1 rounded-full border text-[10px] font-mono-meta tracking-wider uppercase font-semibold backdrop-blur-md inline-flex items-center space-x-1.5 ${getStatusBadgeStyle(project.projectType)}`}>
+                      <span className={`px-3 py-1 rounded-full border text-[11px] sm:text-[10px] font-mono-meta tracking-wider uppercase font-semibold backdrop-blur-md inline-flex items-center space-x-1.5 ${getStatusBadgeStyle(project.projectType)}`}>
                         <span className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
                         <span>{project.projectType}</span>
                       </span>
-                      <span className="px-2.5 py-1 rounded-full bg-[#08080a]/85 backdrop-blur-md border border-white/10 text-[10px] font-mono-meta text-white/85 font-medium">
+                      <span className="px-2.5 py-1 rounded-full bg-[#08080a]/85 backdrop-blur-md border border-white/10 text-[11px] sm:text-[10px] font-mono-meta text-white/85 font-medium">
                         {project.category}
                       </span>
                     </div>
@@ -204,7 +204,7 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
 
                   {/* My Role / Contribution */}
                   <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/8 space-y-1">
-                    <span className="text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
+                    <span className="text-[11px] sm:text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
                       MY CONTRIBUTION &amp; ROLE
                     </span>
                     <p className="text-xs font-mono-meta text-white/90">
@@ -215,14 +215,14 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
                   {/* Tools Used */}
                   {project.tools.length > 0 && (
                     <div className="space-y-2">
-                      <span className="text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-semibold">
+                      <span className="text-[11px] sm:text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-semibold">
                         RELEVANT TOOLS
                       </span>
                       <div className="flex flex-wrap gap-1.5">
                         {project.tools.map((tool, tIdx) => (
                           <span
                             key={tIdx}
-                            className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-mono-meta text-white/85"
+                            className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[11px] sm:text-[10px] font-mono-meta text-white/85"
                           >
                             {tool}
                           </span>

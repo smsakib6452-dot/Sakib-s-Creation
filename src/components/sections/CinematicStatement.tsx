@@ -62,28 +62,34 @@ export default function CinematicStatement() {
         <h2
           ref={textRef}
           aria-label={statement}
-          className="font-display text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white leading-[1.18]"
+          className="font-display text-[clamp(1.25rem,5.5vw,1.75rem)] sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white leading-[1.18]"
         >
-          {statement.split(' ').map((word, i, arr) => {
-            const isHighlight =
-              word === 'DESIGN.' ||
-              word === 'WEBSITES.' ||
-              word === 'WORK.';
+          {['CLEAR DESIGN.', 'FAST WEBSITES.', 'HONEST WORK.'].map((sentence, sIdx, sArr) => (
+            <React.Fragment key={sIdx}>
+              <span aria-hidden="true" className="inline-block whitespace-nowrap">
+                {sentence.split(' ').map((word, wIdx, wArr) => {
+                  const isHighlight =
+                    word === 'DESIGN.' ||
+                    word === 'WEBSITES.' ||
+                    word === 'WORK.';
 
-            return (
-              <React.Fragment key={i}>
-                <span
-                  aria-hidden="true"
-                  className={`scrub-word inline-block mr-[0.05em] ${
-                    isHighlight ? 'text-[#f26522]' : 'text-white'
-                  }`}
-                >
-                  {word}
-                </span>
-                {i < arr.length - 1 ? ' ' : ''}
-              </React.Fragment>
-            );
-          })}
+                  return (
+                    <React.Fragment key={wIdx}>
+                      <span
+                        className={`scrub-word inline-block mr-[0.05em] ${
+                          isHighlight ? 'text-[#f26522]' : 'text-white'
+                        }`}
+                      >
+                        {word}
+                      </span>
+                      {wIdx < wArr.length - 1 ? ' ' : ''}
+                    </React.Fragment>
+                  );
+                })}
+              </span>
+              {sIdx < sArr.length - 1 ? ' ' : ''}
+            </React.Fragment>
+          ))}
         </h2>
 
         <p className="font-mono-meta text-xs sm:text-sm text-[#f26522] uppercase tracking-[0.2em] font-semibold">

@@ -120,7 +120,7 @@ export default function ProjectDetailModal({
         {/* Header Bar */}
         <div className="flex items-center justify-between p-5 sm:p-6 border-b border-white/10 bg-[#08080a]">
           <div className="flex items-center space-x-3">
-            <span className="px-3 py-1 rounded-full bg-[#13131a] border border-[#f26522]/40 text-[#f26522] font-mono-meta text-[10px] uppercase tracking-wider font-bold">
+            <span className="px-3 py-1 rounded-full bg-[#13131a] border border-[#f26522]/40 text-[#f26522] font-mono-meta text-[11px] sm:text-[10px] uppercase tracking-wider font-bold">
               {project.projectType}
             </span>
             <span className="text-white/30 text-xs">|</span>
@@ -241,7 +241,7 @@ export default function ProjectDetailModal({
           {/* Tools & Deliverables */}
           <div className={`grid grid-cols-1 ${project.tools.length > 0 ? 'sm:grid-cols-2' : ''} gap-6 border-t border-white/10 pt-6`}>
             <div className="space-y-3">
-              <span className="font-mono-meta text-[10px] text-white/50 uppercase tracking-widest block font-semibold">
+              <span className="font-mono-meta text-[11px] sm:text-[10px] text-white/50 uppercase tracking-widest block font-semibold">
                 KEY FEATURES
               </span>
               <div className="space-y-1.5 text-xs font-mono-meta text-white/85">
@@ -256,7 +256,7 @@ export default function ProjectDetailModal({
 
             {project.tools.length > 0 && (
               <div className="space-y-3">
-                <span className="font-mono-meta text-[10px] text-white/50 uppercase tracking-widest block font-semibold">
+                <span className="font-mono-meta text-[11px] sm:text-[10px] text-white/50 uppercase tracking-widest block font-semibold">
                   TOOLS &amp; TECHNOLOGIES
                 </span>
                 <div className="flex flex-wrap gap-1.5">
@@ -285,7 +285,7 @@ export default function ProjectDetailModal({
                 <ChevronRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
               </div>
               <div>
-                <span className="text-[10px] font-mono-meta text-white/40 uppercase tracking-widest block">
+                <span className="text-[11px] sm:text-[10px] font-mono-meta text-white/40 uppercase tracking-widest block">
                   EXPLORE NEXT PROJECT
                 </span>
                 <span className="font-display text-base font-bold text-white uppercase group-hover:text-[#f26522]">

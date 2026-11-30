@@ -143,7 +143,7 @@ export default function MobileMenu({ isOpen, onClose, onOpenInquiry }: MobileMen
                 key={social.name}
                 href={social.url}
                 {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="px-3 py-1 rounded-full bg-white/[0.03] border border-white/10 text-[11px] font-mono-meta text-white/70 hover:text-[#f26522] hover:border-[#f26522]/40 transition-colors"
+                className="min-h-[44px] inline-flex items-center px-3.5 py-2 rounded-full bg-white/[0.03] border border-white/10 text-[11px] font-mono-meta text-white/70 hover:text-[#f26522] hover:border-[#f26522]/40 transition-colors"
               >
                 {social.name}
               </a>

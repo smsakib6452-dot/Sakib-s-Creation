@@ -26,7 +26,7 @@ export default function Introduction() {
             </span>
           </div>
 
-          <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-[#13131a] border border-[#f26522]/30 text-[10px] sm:text-[11px] font-mono-meta text-[#f26522] uppercase font-semibold shrink-0">
+          <div className="inline-flex items-center space-x-2 px-3 py-1.5 rounded-full bg-[#13131a] border border-[#f26522]/30 text-[11px] font-mono-meta text-[#f26522] uppercase font-semibold shrink-0">
             <span className="w-1.5 h-1.5 rounded-full bg-[#f26522]" />
             <span>DESIGN &bull; SOCIAL MEDIA &bull; WEB</span>
           </div>

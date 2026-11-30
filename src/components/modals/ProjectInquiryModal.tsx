@@ -232,7 +232,7 @@ export default function ProjectInquiryModal({
 
                 {/* Direct Actions */}
                 <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3 text-left max-w-md mx-auto">
-                  <span className="text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
+                  <span className="text-[11px] sm:text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
                     TRANSMISSION OPTIONS
                   </span>
 
@@ -295,7 +295,7 @@ export default function ProjectInquiryModal({
 
                 {/* Service Selection Chips */}
                 <div className="space-y-2.5">
-                  <span className="text-[10px] font-mono-meta tracking-widest uppercase text-[#f26522] block font-semibold">
+                  <span className="text-[11px] sm:text-[10px] font-mono-meta tracking-widest uppercase text-[#f26522] block font-semibold">
                     01 // REQUIRED SERVICES
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -323,13 +323,13 @@ export default function ProjectInquiryModal({
 
                 {/* Contact Fields */}
                 <div className="space-y-3.5">
-                  <span className="text-[10px] font-mono-meta tracking-widest uppercase text-[#f26522] block font-semibold">
+                  <span className="text-[11px] sm:text-[10px] font-mono-meta tracking-widest uppercase text-[#f26522] block font-semibold">
                     02 // YOUR INFORMATION
                   </span>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div className="space-y-1">
-                      <label className="block text-[10px] font-mono-meta uppercase tracking-wider text-white/70">
+                      <label className="block text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-wider text-white/70">
                         Name *
                       </label>
                       <input
@@ -343,7 +343,7 @@ export default function ProjectInquiryModal({
                     </div>
 
                     <div className="space-y-1">
-                      <label className="block text-[10px] font-mono-meta uppercase tracking-wider text-white/70">
+                      <label className="block text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-wider text-white/70">
                         Email Address *
                       </label>
                       <input

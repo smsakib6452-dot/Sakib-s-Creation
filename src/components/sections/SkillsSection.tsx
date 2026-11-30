@@ -92,7 +92,7 @@ export default function SkillsSection() {
                   >
                     {getGroupIcon(group.category)}
                   </div>
-                  <span className="font-mono-meta text-[10px] tracking-widest text-white/40 uppercase font-semibold">
+                  <span className="font-mono-meta text-[11px] sm:text-[10px] tracking-widest text-white/40 uppercase font-semibold">
                     0{idx + 1}
                   </span>
                 </div>
@@ -138,7 +138,7 @@ export default function SkillsSection() {
                   {skill.tools.map((tool, tIdx) => (
                     <span
                       key={tIdx}
-                      className="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/8 text-[10px] font-mono-meta text-white/80"
+                      className="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/8 text-[11px] sm:text-[10px] font-mono-meta text-white/80"
                     >
                       {tool}
                     </span>
