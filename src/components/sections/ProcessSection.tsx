@@ -31,12 +31,12 @@ export default function ProcessSection() {
               as="h2"
               className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white"
             >
-              Creative Process
+              How it works
             </RevealText>
           </div>
 
           <p className="text-xs font-mono-meta text-white/60 uppercase tracking-wider">
-            A simple 6-step collaborative methodology
+            Four simple steps from first message to final files.
           </p>
         </div>
 
@@ -44,7 +44,7 @@ export default function ProcessSection() {
         <div
           role="tablist"
           aria-label="Creative Process Phases"
-          className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 sm:gap-3"
+          className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"
         >
           {PROCESS_STEPS.map((step, idx) => {
             const isActive = activeStep === idx;
@@ -120,9 +120,9 @@ export default function ProcessSection() {
               {/* Core activities */}
               <div className="space-y-2.5 pt-2">
                 <span className="text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
-                  KEY ACTIVITIES IN THIS PHASE
+                  WHAT HAPPENS
                 </span>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-mono-meta text-white/85">
+                <div className="grid grid-cols-1 gap-2 text-xs font-mono-meta text-white/85">
                   {PROCESS_STEPS[activeStep].activities.map((act, aIdx) => (
                     <div key={aIdx} className="flex items-center space-x-2">
                       <Check className="w-3.5 h-3.5 text-[#f26522] flex-shrink-0" />
@@ -137,31 +137,33 @@ export default function ProcessSection() {
             <div className="lg:col-span-5 space-y-5 bg-white/[0.02] p-6 sm:p-8 rounded-2xl border border-white/8">
               <div className="space-y-1.5">
                 <span className="text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-medium">
-                  KEY OUTCOME
+                  RESULT
                 </span>
                 <div className="font-display text-base sm:text-lg font-bold text-[#f26522] uppercase">
                   {PROCESS_STEPS[activeStep].keyOutcome}
                 </div>
               </div>
 
-              <div className="space-y-2 pt-3 border-t border-white/10">
-                <span className="text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-medium">
-                  TOOLS USED
-                </span>
-                <div className="flex flex-wrap gap-1.5">
-                  {PROCESS_STEPS[activeStep].tools.map((t, idx) => (
-                    <span
-                      key={idx}
-                      className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono-meta text-white/85"
-                    >
-                      {t}
-                    </span>
-                  ))}
+              {PROCESS_STEPS[activeStep].tools.length > 0 && (
+                <div className="space-y-2 pt-3 border-t border-white/10">
+                  <span className="text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-medium">
+                    TOOLS USED
+                  </span>
+                  <div className="flex flex-wrap gap-1.5">
+                    {PROCESS_STEPS[activeStep].tools.map((t, idx) => (
+                      <span
+                        key={idx}
+                        className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono-meta text-white/85"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
+              )}
 
               <div className="pt-2 flex justify-between items-center text-xs font-mono-meta text-white/50">
-                <span>PHASE {activeStep + 1} OF 6</span>
+                <span>PHASE {activeStep + 1} OF {PROCESS_STEPS.length}</span>
                 <button
                   type="button"
                   onClick={() => setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length)}
