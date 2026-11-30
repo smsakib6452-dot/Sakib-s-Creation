@@ -51,15 +51,15 @@ export default function SkillsSection() {
           </div>
 
           <p className="text-xs font-mono-meta text-white/60 uppercase tracking-wider max-w-xs">
-            Disciplines, design tools, and development frameworks I use daily.
+            The skills and tools I use on client projects.
           </p>
         </div>
 
-        {/* 4-Domain Selector Tabs */}
+        {/* 2-Domain Selector Tabs */}
         <div
           role="tablist"
           aria-label="Skill Domains"
-          className="grid grid-cols-2 sm:grid-cols-4 gap-3"
+          className="grid grid-cols-2 gap-3"
         >
           {SKILL_GROUPS.map((group, idx) => {
             const isActive = activeTab === idx;
@@ -112,15 +112,11 @@ export default function SkillsSection() {
           aria-labelledby={`skills-tab-${currentGroup.id}`}
           className="space-y-6"
         >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-mono-meta text-[#f26522] uppercase tracking-widest font-semibold flex items-center space-x-2">
-              <span>ACTIVE DOMAIN // {currentGroup.category}</span>
-              <span className="text-white/30">•</span>
-              <span className="text-white/70 font-normal">{currentGroup.tagline}</span>
-            </span>
-          </div>
+          <p className="w-full text-xs font-mono-meta text-[#f26522] uppercase tracking-widest font-semibold leading-relaxed">
+            {currentGroup.tagline}
+          </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {currentGroup.skills.map((skill, sIdx) => (
               <div
                 key={sIdx}
