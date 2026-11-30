@@ -44,6 +44,7 @@ export interface Skill {
 }
 
 export type ProjectStatusType =
+  | 'Live Project'
   | 'Client Project'
   | 'Personal Project'
   | 'Concept Project'

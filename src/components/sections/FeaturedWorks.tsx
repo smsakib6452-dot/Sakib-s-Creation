@@ -18,7 +18,7 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [hoveredProjectId, setHoveredProjectId] = useState<string | null>(null);
 
-  const categories = ['All', 'Website', 'Brand Design', 'UI/UX', 'Experimental'];
+  const categories = ['All', 'Website', 'Experimental'];
 
   const filteredProjects =
     activeCategory === 'All'
@@ -56,15 +56,16 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
 
   const getStatusBadgeStyle = (status: Project['projectType']) => {
     switch (status) {
+      case 'Live Project':
       case 'Client Project':
-        return 'bg-emerald-500/15 text-emerald-400 border-emerald-500/30';
+        return 'bg-[#08080a]/85 text-emerald-400 border-white/10';
       case 'Experimental Project':
-        return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
+        return 'bg-[#08080a]/85 text-purple-300 border-white/10';
       case 'Personal Project':
-        return 'bg-blue-500/15 text-blue-300 border-blue-500/30';
+        return 'bg-[#08080a]/85 text-blue-300 border-white/10';
       case 'Concept Project':
       default:
-        return 'bg-[#f26522]/15 text-[#f26522] border-[#f26522]/35';
+        return 'bg-[#08080a]/85 text-[#f26522] border-white/10';
     }
   };
 
@@ -150,33 +151,25 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
                     />
 
                     {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent pointer-events-none" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
 
                     {/* Corner Anchor Node */}
                     <div className="absolute top-0 right-0 w-3 h-3 bg-[#f26522] z-10" aria-hidden="true" />
 
                     {/* Floating Corner Meta */}
                     <div className="absolute top-4 left-4 z-10 flex items-center space-x-2">
-                      <span className={`px-3 py-1 rounded-full border text-[10px] font-mono-meta tracking-wider uppercase font-semibold backdrop-blur-md ${getStatusBadgeStyle(project.projectType)}`}>
-                        {project.projectType}
+                      <span className={`px-3 py-1 rounded-full border text-[10px] font-mono-meta tracking-wider uppercase font-semibold backdrop-blur-md inline-flex items-center space-x-1.5 ${getStatusBadgeStyle(project.projectType)}`}>
+                        <span className="w-1.5 h-1.5 rounded-full bg-current" aria-hidden="true" />
+                        <span>{project.projectType}</span>
                       </span>
-                      <span className="px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-white/10 text-[10px] font-mono-meta text-white/80 font-medium">
+                      <span className="px-2.5 py-1 rounded-full bg-[#08080a]/85 backdrop-blur-md border border-white/10 text-[10px] font-mono-meta text-white/85 font-medium">
                         {project.category}
                       </span>
                     </div>
 
-                    {/* Bottom Title Bar */}
-                    <div className="absolute bottom-5 left-5 right-5 z-10 flex items-end justify-between">
-                      <div className="space-y-0.5">
-                        <span className="text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
-                          {project.clientOrContext}
-                        </span>
-                        <h3 className="font-display text-lg sm:text-2xl font-bold uppercase text-white tracking-tight">
-                          {project.title}
-                        </h3>
-                      </div>
-
-                      <div className="w-10 h-10 rounded-full bg-[#f26522] text-white flex items-center justify-center transform group-hover:scale-110 transition-transform duration-250 shadow-lg shadow-[#f26522]/30 shrink-0 ml-3">
+                    {/* Bottom Action Arrow */}
+                    <div className="absolute bottom-5 right-5 z-10 flex items-end justify-end">
+                      <div className="w-10 h-10 rounded-full bg-[#f26522] text-white flex items-center justify-center transform group-hover:scale-110 transition-transform duration-250 shadow-lg shadow-[#f26522]/30 shrink-0">
                         <ArrowUpRight className="w-5 h-5" />
                       </div>
                     </div>
@@ -220,24 +213,26 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
                   </div>
 
                   {/* Tools Used */}
-                  <div className="space-y-2">
-                    <span className="text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-semibold">
-                      RELEVANT TOOLS
-                    </span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {project.tools.map((tool, tIdx) => (
-                        <span
-                          key={tIdx}
-                          className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-mono-meta text-white/85"
-                        >
-                          {tool}
-                        </span>
-                      ))}
+                  {project.tools.length > 0 && (
+                    <div className="space-y-2">
+                      <span className="text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-semibold">
+                        RELEVANT TOOLS
+                      </span>
+                      <div className="flex flex-wrap gap-1.5">
+                        {project.tools.map((tool, tIdx) => (
+                          <span
+                            key={tIdx}
+                            className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-mono-meta text-white/85"
+                          >
+                            {tool}
+                          </span>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
-                  {/* Case Study CTA Button */}
-                  <div className="pt-2">
+                  {/* Case Study CTA & Live Site Link */}
+                  <div className="pt-2 flex flex-wrap items-center gap-3">
                     <MagneticButton
                       onClick={() => onSelectProject(project)}
                       cursorText="CASE STUDY"
@@ -246,6 +241,19 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
                       <span>View Case Study</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </MagneticButton>
+
+                    {project.liveDemoUrl && project.liveDemoUrl !== '#' && (
+                      <a
+                        href={project.liveDemoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-cursor-text="LIVE"
+                        className="px-5 py-3 rounded-full bg-white/[0.03] hover:bg-white/[0.08] text-white/85 hover:text-[#f26522] border border-white/15 hover:border-[#f26522]/50 font-mono-meta text-xs uppercase tracking-wider font-semibold transition-colors inline-flex items-center space-x-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
+                      >
+                        <span>Visit live site</span>
+                        <ArrowUpRight className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                   </div>
                 </div>
               </div>

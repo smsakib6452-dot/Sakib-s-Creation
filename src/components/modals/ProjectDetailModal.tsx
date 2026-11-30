@@ -152,18 +152,9 @@ export default function ProjectDetailModal({
               sizes="(max-width: 1024px) 95vw, 960px"
               className="object-cover"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none" />
-            <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between">
-              <div>
-                <span className="font-mono-meta text-[10px] text-[#f26522] uppercase tracking-widest block mb-1 font-semibold">
-                  CONTEXT
-                </span>
-                <span className="font-display text-lg sm:text-2xl font-bold text-white uppercase tracking-tight">
-                  {project.clientOrContext}
-                </span>
-              </div>
-
-              {project.liveDemoUrl && project.liveDemoUrl !== '#' && (
+            <div className="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent pointer-events-none" />
+            {project.liveDemoUrl && project.liveDemoUrl !== '#' && (
+              <div className="absolute bottom-5 right-5 flex items-end justify-end">
                 <a
                   href={project.liveDemoUrl}
                   target="_blank"
@@ -173,17 +164,20 @@ export default function ProjectDetailModal({
                   <span>Live Preview</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
-              )}
-            </div>
+              </div>
+            )}
           </div>
 
-          {/* Title & Tagline */}
-          <div className="space-y-2">
+          {/* Title, Tagline & Description */}
+          <div className="space-y-3">
             <h2 id="case-study-title" className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-white">
               {project.title}
             </h2>
             <p id="case-study-tagline" className="font-serif-accent italic text-lg sm:text-xl text-[#f26522]">
               &ldquo;{project.tagline}&rdquo;
+            </p>
+            <p className="text-sm sm:text-base font-body text-white/80 leading-relaxed pt-1">
+              {project.description}
             </p>
           </div>
 
@@ -245,10 +239,10 @@ export default function ProjectDetailModal({
           )}
 
           {/* Tools & Deliverables */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 border-t border-white/10 pt-6">
+          <div className={`grid grid-cols-1 ${project.tools.length > 0 ? 'sm:grid-cols-2' : ''} gap-6 border-t border-white/10 pt-6`}>
             <div className="space-y-3">
               <span className="font-mono-meta text-[10px] text-white/50 uppercase tracking-widest block font-semibold">
-                DELIVERABLES PRODUCED
+                KEY FEATURES
               </span>
               <div className="space-y-1.5 text-xs font-mono-meta text-white/85">
                 {project.deliverables.map((del, dIdx) => (
@@ -260,21 +254,23 @@ export default function ProjectDetailModal({
               </div>
             </div>
 
-            <div className="space-y-3">
-              <span className="font-mono-meta text-[10px] text-white/50 uppercase tracking-widest block font-semibold">
-                TOOLS &amp; TECHNOLOGIES
-              </span>
-              <div className="flex flex-wrap gap-1.5">
-                {project.tools.map((t, idx) => (
-                  <span
-                    key={idx}
-                    className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono-meta text-white/85"
-                  >
-                    {t}
-                  </span>
-                ))}
+            {project.tools.length > 0 && (
+              <div className="space-y-3">
+                <span className="font-mono-meta text-[10px] text-white/50 uppercase tracking-widest block font-semibold">
+                  TOOLS &amp; TECHNOLOGIES
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {project.tools.map((t, idx) => (
+                    <span
+                      key={idx}
+                      className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono-meta text-white/85"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
           </div>
 
           {/* Next Project Footer Button */}

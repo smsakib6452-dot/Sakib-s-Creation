@@ -217,189 +217,124 @@ export const SKILLS: Skill[] = [
 
 export const FEATURED_PROJECTS: Project[] = [
   {
-    id: 'aura-studio-platform',
-    slug: 'aura-studio-platform',
-    title: 'Aura Studio Digital Showcase',
-    clientOrContext: 'Creative Studio Digital Experience',
-    projectType: 'Concept Project',
+    id: 'infinity-bangladesh',
+    slug: 'infinity-bangladesh',
+    title: 'Infinity Bangladesh',
+    clientOrContext: 'Youth-Led Volunteer Organisation',
+    projectType: 'Live Project',
     category: 'Website',
-    year: '2025',
-    tagline: 'An immersive digital design platform engineered with responsive layouts and fluid motion.',
+    year: '2026',
+    tagline: 'Official website for a youth-led volunteer organisation in Chattogram.',
     description:
-      'A multi-page creative studio showcase combining bold editorial typography, dark-mode aesthetics, and real-time interactive case study presentations.',
-    image: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1600&q=85',
-    role: 'Design, Front-End Development & Motion Choreography',
-    projectUrl: '#',
-    githubUrl: 'https://github.com/smsakib6452-dot/Sakib-s-Creation',
+      'Infinity Bangladesh has helped underprivileged people across Chattogram since 2015. I designed and built its website so people can learn about its work, join as volunteers and find blood donors quickly.',
+    image: '/images/projects/infinity-bangladesh.webp',
+    role: 'Design and development',
+    liveDemoUrl: 'https://infinitybangladesh.vercel.app/',
     featured: true,
     order: 1,
-    tags: ['Web Design', 'Next.js', 'GSAP Motion', 'UI/UX'],
-    tools: ['Next.js', 'Tailwind CSS', 'GSAP', 'Figma'],
-    deliverables: ['Responsive Web App', 'Interactive Case Studies', 'Design System', 'Custom Motion'],
-    metrics: [
-      { label: 'Animation Smoothness', value: '60 FPS Smooth' },
-      { label: 'Responsive Testing', value: 'Mobile to 4K' },
+    tags: ['Website', 'Bilingual', 'Blood Donor Directory'],
+    tools: ['Next.js', 'Tailwind CSS', 'Vercel'],
+    deliverables: [
+      'Blood donor directory: donors choose to show or hide their number, and new donors appear only after admin approval',
+      'Bangla and English versions',
+      'Pages for programmes, campaigns and events',
     ],
-    caseStudy: {
-      overview:
-        'Aura Studio was designed to explore how luxury editorial aesthetics can blend with fast front-end web development. The goal was to build a complete interactive brand experience that feels cinematic yet effortless to navigate.',
-      challenge:
-        'High-fashion editorial layouts often suffer on mobile screens with awkward typography wrapping and heavy animation lag. The challenge was maintaining artistic precision while ensuring fast load times and clean responsiveness on phones.',
-      approach:
-        'I established a modular grid system in Figma with strict typography scales, paired with Next.js component architecture to ensure every layout adapts fluidly across all screen sizes.',
-      design:
-        'An obsidian dark foundation (#08080a) accented by official brand orange (#f26522), high-contrast sans-serif headlines (Syne), and elegant serif accents (Playfair Display).',
-      development:
-        'Built with Next.js App Router, Tailwind CSS for scalable design tokens, Lenis for smooth virtual scrolling, and GSAP for scroll-triggered entrance reveals.',
-      result:
-        'A clean, highly responsive digital portfolio showcase that communicates creative authority with zero layout jitter across desktop and mobile devices.',
-      reflection:
-        'Balancing bold typography with clean responsive rules creates memorable web experiences without sacrificing usability.',
-      highlights: [
-        'Fully responsive split-screen storytelling modules',
-        'Custom physics-based cursor with contextual hover cues',
-        'Subtle film-grain overlay and ambient light halos',
-      ],
-    },
   },
   {
-    id: 'lumina-brand-identity',
-    slug: 'lumina-brand-identity',
-    title: 'Lumina Visual Identity & Brand System',
-    clientOrContext: 'Digital Studio Brand Exploration',
-    projectType: 'Concept Project',
-    category: 'Brand Design',
-    year: '2025',
-    tagline: 'A minimalist, forward-thinking visual identity system designed for a modern creative team.',
+    id: 'ghuraghuri',
+    slug: 'ghuraghuri',
+    title: 'Ghuraghuri',
+    clientOrContext: 'Bangladesh Travel Guide',
+    projectType: 'Personal Project',
+    category: 'Website',
+    year: '2026',
+    tagline: 'A Bangladesh travel guide with 277 places across 64 districts.',
     description:
-      'Comprehensive brand identity exploration including vector logo marks, custom typography palettes, social media design frameworks, and digital guidelines.',
-    image: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=1600&q=85',
-    role: 'Graphic Designer & Brand Strategist',
-    projectUrl: '#',
-    liveDemoUrl: '#',
+      'A free travel website I built to help people plan trips around Bangladesh: places, hotels, restaurants, transport and weather in one site.',
+    image: '/images/projects/ghuraghuri.webp',
+    role: 'Design and development',
+    liveDemoUrl: 'https://ghuraghuri.vercel.app/',
     featured: true,
     order: 2,
-    tags: ['Brand Identity', 'Logo System', 'Typography Guide', 'Graphic Design'],
-    tools: ['Adobe Illustrator', 'Adobe Photoshop', 'Figma'],
-    deliverables: ['Brand Identity Manual', 'Vector Logo Suite', 'Social Media Templates', 'Visual Asset Library'],
-    metrics: [
-      { label: 'Brand Asset Kit', value: '45+ Vector Deliverables' },
-      { label: 'Typography Scale', value: 'Adaptive 8-Level System' },
+    tags: ['Website', 'Travel Guide', 'Live Weather'],
+    tools: ['Next.js', 'Tailwind CSS', 'Vercel'],
+    deliverables: [
+      'Search with trending destinations',
+      'Browse by division and district',
+      'Live weather for popular places',
     ],
-    caseStudy: {
-      overview:
-        'Lumina is an identity design exploration built around clarity, geometric precision, and modern visual communication. It represents a clean, confident visual voice for contemporary digital brands.',
-      challenge:
-        'Creating a distinctive brand mark that remains legible at very small sizes (such as mobile favicons and app icons) while feeling sophisticated on large-scale promotional banners.',
-      approach:
-        'I drafted dozens of vector concepts focusing on simple geometric forms, optical balance, and high contrast before selecting the strongest mark and developing the full color system.',
-      design:
-        'Geometric sans-serif typography paired with bright electric cyan (#64d2ff), deep obsidian darks, generous negative space, and a modular layout grid.',
-      development:
-        'All vector assets exported in scalable SVG and EPS formats, with strict color profiles defined for both digital screens (RGB/Hex) and physical print (CMYK).',
-      result:
-        'A cohesive, versatile brand identity system that scales effortlessly across social media graphics, business cards, and digital marketing materials.',
-      reflection:
-        'Mastering vector typography and geometric proportions in 2D makes web and user interface design significantly stronger.',
-      highlights: [
-        'Modular vector monogram engineered on optical grid axes',
-        'Complete dark-mode and light-mode color token guidelines',
-        'Ready-to-use social media kit with reusable layout templates',
-      ],
-    },
   },
   {
-    id: 'pulse-app-concept',
-    slug: 'pulse-app-concept',
-    title: 'Pulse Mobile Creative Companion',
-    clientOrContext: 'Mobile App Concept & UI/UX Case Study',
+    id: 'vaanam',
+    slug: 'vaanam',
+    title: 'Vaanam',
+    clientOrContext: 'Restaurant & Tea House Website',
     projectType: 'Concept Project',
-    category: 'UI/UX',
-    year: '2025',
-    tagline: 'An intuitive mobile interface for creators to capture ideas, organize mood boards, and track sprints.',
+    category: 'Website',
+    year: '2026',
+    tagline: 'A website concept for a Chattogram restaurant and tea house.',
     description:
-      'End-to-end UI/UX case study and interactive mobile prototype featuring gesture-friendly navigation, dark-first aesthetics, and visual card organization.',
-    image: 'https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=1600&q=85',
-    role: 'UI/UX Designer & Prototyper',
-    projectUrl: '#',
-    liveDemoUrl: '#',
+      'Built to show what a local restaurant\'s website can look like: a food-first design, menu highlights and an easy "Reserve table" button.',
+    image: '/images/projects/vaanam.webp',
+    role: 'Design and development',
+    liveDemoUrl: 'https://vaanam-chattogram.vercel.app/',
     featured: true,
     order: 3,
-    tags: ['UI/UX Design', 'App Concept', 'Mobile Interface', 'Figma Prototype'],
-    tools: ['Figma', 'FigJam', 'React Native'],
-    deliverables: ['User Flow Maps', 'High-Fidelity UI Screens', 'Interactive Prototype', 'Component Library'],
-    metrics: [
-      { label: 'Mobile Views', value: '28 UI Screen Layouts' },
-      { label: 'Interaction Prototype', value: '100% Interactive in Figma' },
+    tags: ['Restaurant Website', 'Menu', 'Mobile-First'],
+    tools: ['Next.js', 'Tailwind CSS', 'Vercel'],
+    deliverables: [
+      'Menu sections with photos',
+      'Table reservation button',
+      'Works smoothly on phones',
     ],
-    caseStudy: {
-      overview:
-        'Pulse was designed to solve a common creative friction: ideas strike spontaneously, but existing note and project tools are often too text-heavy or cumbersome for visual thinkers on mobile.',
-      challenge:
-        'Balancing rapid one-tap media capture (sketches, voice notes, color swatches, bookmarks) with structured project management without cluttering a compact smartphone screen.',
-      approach:
-        'I mapped out user journeys to prioritize the bottom thumb-zone for all core capture actions, minimizing reaches to top corners and reducing cognitive friction.',
-      design:
-        'Ergonomic thumb-friendly navigation, soft charcoal cards against deep black backgrounds, and warm amber accents (#e58f4c) with high contrast for outdoor readability.',
-      development:
-        'Created high-fidelity screens and component variants in Figma with Auto Layout, accompanied by React Native prototype verification for natural touch gestures.',
-      result:
-        'A clean, highly usable mobile interface concept demonstrating disciplined UX thinking, clear visual hierarchy, and consideration for real-world touch ergonomics.',
-      reflection:
-        'Designing for mobile demands deep empathy for user attention and hand comfort. Button placement and feedback timing make a substantial difference.',
-      highlights: [
-        'Thumb-zone optimized bottom action drawers',
-        'Visual mood board canvas with smooth pinch-to-zoom hierarchy',
-        'High contrast dark mode optimized for OLED mobile displays',
-      ],
-    },
   },
   {
-    id: 'nexus-generative-canvas',
-    slug: 'nexus-generative-canvas',
-    title: 'Nexus Kinetic Interaction Canvas',
-    clientOrContext: 'Creative Code & Motion Experiment',
-    projectType: 'Experimental Project',
-    category: 'Experimental',
-    year: '2025',
-    tagline: 'An interactive audio-visual canvas exploring kinetic typography and mouse physics.',
+    id: 'avoroni',
+    slug: 'avoroni',
+    title: 'Avoroni',
+    clientOrContext: 'Premium Saree Online Store',
+    projectType: 'Concept Project',
+    category: 'Website',
+    year: '2026',
+    tagline: 'An online store concept for a premium saree brand.',
     description:
-      'An experimental digital lab piece investigating how cursor velocity and user scroll can animate and deform typography in real-time in the browser.',
-    image: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1600&q=85',
-    role: 'Creative Coder & Motion Experimenter',
-    projectUrl: '#',
-    liveDemoUrl: '#',
-    githubUrl: 'https://github.com/smsakib6452-dot/Sakib-s-Creation',
+      'Built to show how a clothing brand can sell online: product listings with prices, quick view and ordering through WhatsApp. Product images are AI-generated for this concept.',
+    image: '/images/projects/avoroni.webp',
+    role: 'Design and development',
+    liveDemoUrl: 'https://avoroni.vercel.app/',
     featured: true,
     order: 4,
-    tags: ['Creative Coding', 'Physics Motion', 'Typography', 'Experimental'],
-    tools: ['JavaScript', 'HTML5 Canvas', 'GSAP', 'TypeScript'],
-    deliverables: ['Live Web Experiment', 'Interactive Physics Playground', 'Reusable Motion Utility Hooks'],
-    metrics: [
-      { label: 'Interaction Response', value: '< 16ms Frame Budget' },
-      { label: 'Physics Modes', value: '4 Dynamic Algorithms' },
+    tags: ['Online Store', 'WhatsApp Ordering', 'Bilingual'],
+    tools: ['Next.js', 'Tailwind CSS', 'Vercel'],
+    deliverables: [
+      'Product cards with prices and quick view',
+      'WhatsApp ordering',
+      'Bangla and English',
     ],
-    caseStudy: {
-      overview:
-        'Nexus is an ongoing digital experiment where I explore unconventional web interactions, kinetic typography, and math-driven UI animations.',
-      challenge:
-        'Achieving continuous 60fps canvas deformation and particle interactions without overloading the browser or interfering with normal page scrolling.',
-      approach:
-        'I utilized lightweight requestAnimationFrame rendering loops with mathematical sine-wave displacement curves, avoiding heavy third-party 3D engine overhead.',
-      design:
-        'Monochrome minimalism with electric violet gradients (#a78bfa), mathematical grid coordinates, and raw monospaced telemetry data overlays.',
-      development:
-        'Written in pure TypeScript with lightweight GSAP interpolation helpers, utilizing GPU-accelerated transforms and off-screen canvas buffers.',
-      result:
-        'A responsive, lightweight web experiment that tests interactive concepts and serves as a testing ground for client website signature animations.',
-      reflection:
-        'Exploring playful experiments without rigid constraints is where the most creative techniques and practical performance optimizations are discovered.',
-      highlights: [
-        'Real-time cursor velocity tracking and fluid typography repulsion',
-        'Zero external heavy 3D engine overhead — pure optimized browser math',
-        'Integrated into the Sakib’s Creation interactive visual toolkit',
-      ],
-    },
+  },
+  {
+    id: 'love-universe',
+    slug: 'love-universe',
+    title: 'Love Universe',
+    clientOrContext: 'Interactive 3D Experiment',
+    projectType: 'Experimental Project',
+    category: 'Experimental',
+    year: '2026',
+    tagline: 'An interactive 3D experience made from text and photos.',
+    description:
+      'Visitors type a name or message, or upload photos, and watch them form a rotating 3D shape: a heart, a flower, a galaxy and more.',
+    image: '/images/projects/love-universe.webp',
+    role: 'Design and development',
+    liveDemoUrl: 'https://loveuniversebysakib.vercel.app/',
+    featured: true,
+    order: 5,
+    tags: ['Interactive 3D', 'Experimental', 'Web Experience'],
+    tools: [],
+    deliverables: [
+      'Custom text and love-letter mode',
+      'Photo mosaic from uploaded pictures',
+      '"I love you" in 32 languages',
+    ],
   },
 ];
 
