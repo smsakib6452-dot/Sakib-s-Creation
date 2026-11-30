@@ -64,6 +64,7 @@ export default function RevealText({
   return (
     <Component
       ref={containerRef as React.Ref<HTMLHeadingElement & HTMLParagraphElement & HTMLSpanElement>}
+      aria-label={children}
       className={`inline-block overflow-hidden ${className}`}
     >
       {words.map((word, i) => {
@@ -72,18 +73,21 @@ export default function RevealText({
         );
 
         return (
-          <span
-            key={i}
-            className="inline-block overflow-hidden mr-[0.25em] align-top"
-          >
+          <React.Fragment key={i}>
             <span
-              className={`reveal-word-inner inline-block will-change-transform ${
-                isAccent ? accentClassName : ''
-              } ${wordClassName}`}
+              aria-hidden="true"
+              className="inline-block overflow-hidden mr-[0.04em] align-top"
             >
-              {word}
+              <span
+                className={`reveal-word-inner inline-block will-change-transform ${
+                  isAccent ? accentClassName : ''
+                } ${wordClassName}`}
+              >
+                {word}
+              </span>
             </span>
-          </span>
+            {i < words.length - 1 ? ' ' : ''}
+          </React.Fragment>
         );
       })}
     </Component>

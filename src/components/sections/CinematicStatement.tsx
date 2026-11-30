@@ -38,8 +38,7 @@ export default function CinematicStatement() {
     return () => ctx.revert();
   }, []);
 
-  const statement =
-    'I TURN IDEAS INTO CLEAR, USEFUL AND BEAUTIFULLY CRAFTED DIGITAL EXPERIENCES.';
+  const statement = 'CLEAR DESIGN. FAST WEBSITES. HONEST WORK.';
 
   return (
     <section
@@ -62,24 +61,27 @@ export default function CinematicStatement() {
 
         <h2
           ref={textRef}
+          aria-label={statement}
           className="font-display text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white leading-[1.18]"
         >
-          {statement.split(' ').map((word, i) => {
+          {statement.split(' ').map((word, i, arr) => {
             const isHighlight =
-              word === 'CLEAR,' ||
-              word === 'USEFUL' ||
-              word === 'BEAUTIFULLY' ||
-              word === 'EXPERIENCES.';
+              word === 'DESIGN.' ||
+              word === 'WEBSITES.' ||
+              word === 'WORK.';
 
             return (
-              <span
-                key={i}
-                className={`scrub-word inline-block mr-[0.3em] ${
-                  isHighlight ? 'text-[#f26522]' : 'text-white'
-                }`}
-              >
-                {word}
-              </span>
+              <React.Fragment key={i}>
+                <span
+                  aria-hidden="true"
+                  className={`scrub-word inline-block mr-[0.05em] ${
+                    isHighlight ? 'text-[#f26522]' : 'text-white'
+                  }`}
+                >
+                  {word}
+                </span>
+                {i < arr.length - 1 ? ' ' : ''}
+              </React.Fragment>
             );
           })}
         </h2>

@@ -62,7 +62,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Sakib's Creation — Graphic Designer & Web Developer in Chattogram",
     description:
-      "I design brands, modern websites, and digital experiences. Discover selected works, core services, and creative case studies.",
+      'Sakib — graphic designer and web developer in Chattogram, Bangladesh. Brand design, social media design and fast, mobile-friendly websites for growing businesses.',
     url: 'https://sakibscreation.vercel.app',
     siteName: "Sakib's Creation",
     images: [
@@ -80,7 +80,7 @@ export const metadata: Metadata = {
     card: 'summary',
     title: "Sakib's Creation — Graphic Designer & Web Developer in Chattogram",
     description:
-      "I design brands, modern websites, and digital experiences. Graphic Design, Web Development & UI/UX.",
+      'Sakib — graphic designer and web developer in Chattogram, Bangladesh. Brand design, social media design and fast, mobile-friendly websites for growing businesses.',
     images: ['/brand/sakib-logo-full-dark.png'],
   },
   robots: {
