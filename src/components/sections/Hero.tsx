@@ -174,8 +174,8 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
               width={1612}
               height={1612}
               priority
-              sizes="(min-width: 1024px) 400px, 80vw"
-              className="block w-full max-w-[300px] sm:max-w-[360px] lg:max-w-none h-auto object-contain object-bottom"
+              sizes="(min-width: 1024px) 480px, 80vw"
+              className="block w-full max-w-[300px] sm:max-w-[360px] lg:w-[480px] lg:max-w-none lg:ml-auto lg:-mr-6 xl:-mr-10 h-auto object-contain object-bottom"
             />
           </div>
         </div>

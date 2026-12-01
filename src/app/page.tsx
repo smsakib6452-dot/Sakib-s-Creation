@@ -43,38 +43,38 @@ export default function Home() {
       <ScrollProgress />
 
       {/* Main Page Content */}
-      <main className="relative min-h-screen bg-paper text-ink overflow-hidden">
+      <main className="relative min-h-screen bg-paper text-ink overflow-x-clip">
         {/* Floating Minimal Navigation Bar */}
         <Navbar onOpenInquiry={() => openInquiry()} />
 
-        {/* 1. Hero Section (Interactive Floating Creative Canvas & Authentic Monogram) */}
+        {/* 1. Hero Section (with Meta Row) */}
         <Hero onOpenInquiry={() => openInquiry()} />
 
-        {/* 2. Introduction & About ("More Than One Skill. One Creative Mind.") */}
+        {/* 2. Selected Work / Project Stack */}
+        <FeaturedWorks onSelectProject={(proj) => setSelectedProject(proj)} />
+
+        {/* 3. Core Services Showcase */}
+        <ServicesShowcase onOpenInquiry={openInquiry} />
+
+        {/* 4. Introduction & About */}
         <Introduction />
 
         {/* Infinite Dynamic Marquee */}
         <InfiniteMarquee />
 
-        {/* 3. Dynamic Skills & Toolchain Matrix */}
+        {/* 5. Dynamic Skills & Toolchain Matrix */}
         <SkillsSection />
 
-        {/* 4. Selected Work / Featured Projects (Case Studies) */}
-        <FeaturedWorks onSelectProject={(proj) => setSelectedProject(proj)} />
-
-        {/* 5. Core Services Showcase */}
-        <ServicesShowcase onOpenInquiry={openInquiry} />
-
-        {/* 6. Creative Process (01 Discover → 06 Launch) */}
+        {/* 6. Creative Process */}
         <ProcessSection />
 
-        {/* 7. Cinematic Typography Brand Statement */}
+        {/* 7. Typography Brand Statement */}
         <CinematicStatement />
 
-        {/* 10. Final CTA & Interactive Contact Form */}
+        {/* 8. Contact Section */}
         <FinalCTA onOpenInquiry={() => openInquiry()} />
 
-        {/* 11. Minimal Architectural Footer */}
+        {/* 9. Minimal Architectural Footer */}
         <Footer />
       </main>
 
