@@ -67,12 +67,18 @@ export default async function OpenGraphImage() {
         >
           <div
             style={{
-              fontSize: 22,
+              display: 'flex',
+              fontFamily: 'Instrument Serif',
+              fontSize: 32,
+              lineHeight: 1.1,
               color: '#1A1714',
               letterSpacing: '-0.01em',
             }}
           >
-            Sakib&apos;s Creation
+            <span>Sakib&apos;s&nbsp;</span>
+            <span style={{ fontStyle: 'italic', color: '#E8571A' }}>
+              Creation
+            </span>
           </div>
 
           <div
@@ -85,7 +91,7 @@ export default async function OpenGraphImage() {
             <div
               style={{
                 display: 'flex',
-                flexWrap: 'wrap',
+                flexDirection: 'column',
                 fontFamily: 'Instrument Serif',
                 fontSize: 82,
                 lineHeight: 0.98,
@@ -93,7 +99,8 @@ export default async function OpenGraphImage() {
                 color: '#1A1714',
               }}
             >
-              <span>I design brands, social posts and&nbsp;</span>
+              <span>I design brands,</span>
+              <span>social posts and</span>
               <span style={{ fontStyle: 'italic', color: '#E8571A' }}>
                 websites
               </span>
