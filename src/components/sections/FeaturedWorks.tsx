@@ -91,9 +91,9 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
             </div>
             <RevealText
               as="h2"
-              className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-ink"
+              className="font-display text-3xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.02em] text-ink"
             >
-              Selected Work
+              Selected work
             </RevealText>
           </div>
 
@@ -186,11 +186,11 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
                       <span className="text-ink-3">{project.year}</span>
                     </div>
 
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-ink group-hover:text-orange-text transition-colors">
+                    <h3 className="font-display text-2xl sm:text-3xl font-normal tracking-[-0.01em] text-ink group-hover:text-orange-text transition-colors">
                       {project.title}
                     </h3>
 
-                    <p className="font-serif-accent italic text-base sm:text-lg text-ink-2">
+                    <p className="font-body italic text-base sm:text-lg text-ink-2">
                       &ldquo;{project.tagline}&rdquo;
                     </p>
                   </div>
@@ -233,9 +233,9 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
                     <MagneticButton
                       onClick={() => onSelectProject(project)}
                       cursorText="CASE STUDY"
-                      className="px-6 py-3 rounded-full bg-orange hover:bg-ink text-on-orange hover:text-paper border border-orange hover:border-ink font-display text-xs uppercase tracking-wider font-bold transition-colors duration-250 inline-flex items-center space-x-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
+                      className="px-6 py-3 rounded-full bg-orange hover:bg-ink text-on-orange hover:text-paper border border-orange hover:border-ink font-body text-xs font-semibold transition-colors duration-250 inline-flex items-center space-x-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
                     >
-                      <span>View Case Study</span>
+                      <span>View case study</span>
                       <ArrowUpRight className="w-4 h-4" />
                     </MagneticButton>
 

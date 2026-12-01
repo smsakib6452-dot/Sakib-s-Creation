@@ -29,7 +29,7 @@ export default function ProcessSection() {
             </div>
             <RevealText
               as="h2"
-              className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-ink"
+              className="font-display text-3xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.02em] text-ink"
             >
               How it works
             </RevealText>
@@ -76,7 +76,7 @@ export default function ProcessSection() {
                   {step.number}
                 </span>
                 <span
-                  className={`font-display text-xs sm:text-sm font-bold uppercase tracking-wider block ${
+                  className={`font-body text-xs font-semibold uppercase tracking-wider block ${
                     isActive ? 'text-ink' : 'text-ink-2'
                   }`}
                 >
@@ -105,7 +105,7 @@ export default function ProcessSection() {
                 </span>
               </div>
 
-              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-ink">
+              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-normal tracking-[-0.01em] text-ink">
                 {PROCESS_STEPS[activeStep].title}
               </h3>
 
@@ -139,7 +139,7 @@ export default function ProcessSection() {
                 <span className="text-[11px] sm:text-[10px] font-mono-meta text-ink-3 uppercase tracking-widest block font-medium">
                   RESULT
                 </span>
-                <div className="font-display text-base sm:text-lg font-bold text-orange-text uppercase">
+                <div className="font-body text-sm sm:text-base font-semibold text-orange-text">
                   {PROCESS_STEPS[activeStep].keyOutcome}
                 </div>
               </div>

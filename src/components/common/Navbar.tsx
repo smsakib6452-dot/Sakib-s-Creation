@@ -94,7 +94,7 @@ export default function Navbar({ onOpenInquiry }: NavbarProps) {
               onClick={onOpenInquiry}
               cursorText="HIRE"
               strength={0.2}
-              className="group px-4 py-2 rounded-full border border-ink bg-ink hover:bg-orange hover:border-orange text-paper hover:text-on-orange font-display text-xs uppercase tracking-[0.08em] font-bold transition-[color,background-color,border-color] duration-250 flex items-center space-x-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
+              className="group px-4 py-2 rounded-full border border-ink bg-ink hover:bg-orange hover:border-orange text-paper hover:text-on-orange font-body text-xs font-semibold transition-[color,background-color,border-color] duration-250 flex items-center space-x-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
             >
               <span>Let&apos;s Work Together</span>
               <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-[2px] group-hover:-translate-y-[1px] transition-transform duration-200 shrink-0" />

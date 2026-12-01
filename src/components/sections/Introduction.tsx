@@ -48,7 +48,7 @@ export default function Introduction() {
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>INTRODUCTION</span>
               </span>
-              <h2 className="font-display text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold uppercase tracking-tight text-ink leading-tight">
+              <h2 className="font-display text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-normal tracking-[-0.02em] text-ink leading-tight">
                 {ABOUT_ME.greeting}
               </h2>
               <p className="font-mono-meta text-xs sm:text-sm text-orange-text uppercase tracking-wider font-semibold">
@@ -77,7 +77,7 @@ export default function Introduction() {
                   >
                     <div className="flex items-center space-x-2 lg:w-[42%] lg:shrink-0">
                       <CheckCircle2 className="w-3.5 h-3.5 text-orange-text flex-shrink-0" />
-                      <h3 className="font-display text-xs sm:text-sm font-bold uppercase text-ink tracking-wide">
+                      <h3 className="font-display text-base sm:text-lg font-normal text-ink">
                         {val.title}
                       </h3>
                     </div>
@@ -95,9 +95,9 @@ export default function Introduction() {
                 asLink
                 href="#work"
                 cursorText="WORK"
-                className="min-h-[46px] sm:min-h-[48px] px-6 sm:px-7 py-3 rounded-full bg-ink hover:bg-orange text-paper hover:text-on-orange border border-ink hover:border-orange font-display text-xs uppercase tracking-wider font-bold transition-colors duration-300 inline-flex items-center space-x-2"
+                className="min-h-[46px] sm:min-h-[48px] px-6 sm:px-7 py-3 rounded-full bg-ink hover:bg-orange text-paper hover:text-on-orange border border-ink hover:border-orange font-body text-xs font-semibold transition-colors duration-300 inline-flex items-center space-x-2"
               >
-                <span>View Selected Work</span>
+                <span>View selected work</span>
                 <ArrowUpRight className="w-3.5 h-3.5" />
               </MagneticButton>
             </div>

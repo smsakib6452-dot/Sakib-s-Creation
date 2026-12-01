@@ -21,12 +21,12 @@ export default function BrandLogo({
 
       {/* Official Typography Lockup */}
       <div className="flex flex-col justify-center items-start">
-        <div className="flex items-center space-x-1 xs:space-x-1.5 leading-none w-full justify-start whitespace-nowrap">
-          <span className="font-display font-extrabold text-xs xs:text-sm sm:text-base tracking-[0.12em] xs:tracking-[0.14em] uppercase text-ink group-hover:text-ink transition-colors">
-            SAKIB&apos;S
+        <div className="flex items-center space-x-1 leading-none w-full justify-start whitespace-nowrap">
+          <span className="font-display font-normal text-lg sm:text-xl tracking-normal text-ink group-hover:text-ink transition-colors">
+            Sakib&apos;s
           </span>
-          <span className="font-display font-extrabold text-xs xs:text-sm sm:text-base tracking-[0.12em] xs:tracking-[0.14em] uppercase text-orange-text group-hover:text-orange-text transition-colors">
-            CREATION
+          <span className="font-display italic font-normal text-lg sm:text-xl tracking-normal text-orange-text group-hover:text-orange-text transition-colors">
+            Creation
           </span>
         </div>
         {showTagline && (

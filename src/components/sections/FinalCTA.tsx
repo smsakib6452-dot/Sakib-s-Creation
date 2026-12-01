@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { SITE_SETTINGS } from '@/data/content';
-import { Send, CheckCircle2, Mail, MapPin, ArrowUpRight, Copy, Check, MessageSquare } from 'lucide-react';
+import { Send, Mail, MapPin, ArrowUpRight, Copy, Check, MessageSquare } from 'lucide-react';
 import confetti from 'canvas-confetti';
 import MagneticButton from '../common/MagneticButton';
 import RevealText from '../common/RevealText';
@@ -96,9 +96,9 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
             </div>
             <RevealText
               as="h2"
-              className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-paper"
+              className="font-display text-3xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.02em] text-paper"
             >
-              Have a Project in Mind?
+              Have a project in mind?
             </RevealText>
           </div>
 
@@ -114,7 +114,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-4">
               <p className="text-sm sm:text-base font-body text-paper/80 leading-relaxed">
-                Whether you need a brand identity, a responsive modern website, or a user-friendly UI/UX prototype — feel free to send a message.
+                Need a logo, social media posts or a website? Tell me a little about it and I&apos;ll reply on WhatsApp or email.
               </p>
 
               <div className="space-y-3 pt-2">
@@ -130,7 +130,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                     <span className="text-[11px] sm:text-[10px] font-mono-meta text-paper/60 uppercase tracking-widest block font-medium">
                       EMAIL INBOX
                     </span>
-                    <span className="font-display text-sm sm:text-base font-bold text-paper group-hover:text-orange-on-dark">
+                    <span className="font-body text-sm sm:text-base font-semibold text-paper group-hover:text-orange-on-dark">
                       {SITE_SETTINGS.email}
                     </span>
                   </div>
@@ -144,7 +144,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                     <span className="text-[11px] sm:text-[10px] font-mono-meta text-paper/60 uppercase tracking-widest block font-medium">
                       LOCATION
                     </span>
-                    <span className="font-display text-xs sm:text-sm font-semibold text-paper">
+                    <span className="font-body text-xs sm:text-sm font-semibold text-paper">
                       {SITE_SETTINGS.location}
                     </span>
                   </div>
@@ -201,34 +201,34 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
               {isSubmitted ? (
                 <div className="text-center py-8 space-y-5 animate-fade-in">
                   <div className="w-14 h-14 rounded-full bg-orange-on-dark/20 border border-orange-on-dark flex items-center justify-center text-orange-on-dark mx-auto">
-                    <CheckCircle2 className="w-7 h-7" />
+                    <Send className="w-6 h-6" />
                   </div>
                   <div className="space-y-1.5">
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase text-paper">
-                      Message Prepared!
+                    <h3 className="font-display text-2xl sm:text-3xl font-normal text-paper">
+                      One last step
                     </h3>
                     <p className="text-xs sm:text-sm font-body text-paper/80 max-w-md mx-auto leading-relaxed">
-                      Thank you, <strong className="text-paper">{formData.name}</strong>. Your project brief is ready to send.
+                      Thanks, <strong className="text-paper">{formData.name}</strong>. Your message isn&apos;t sent yet &mdash; tap WhatsApp or Email below to send it to me.
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                     <a
-                      href={generateMailtoUrl()}
-                      className="px-5 py-2.5 rounded-full bg-orange text-on-orange hover:bg-paper hover:text-ink font-display text-xs uppercase tracking-wider font-bold transition-colors flex items-center space-x-2"
-                    >
-                      <Mail className="w-4 h-4" />
-                      <span>Open in Email App</span>
-                    </a>
-
-                    <a
                       href={generateWhatsAppUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-5 py-2.5 rounded-full bg-whatsapp/20 border border-whatsapp/40 hover:bg-whatsapp/30 text-whatsapp font-mono-meta text-xs uppercase tracking-wider transition-colors flex items-center space-x-2"
+                      className="px-5 py-2.5 rounded-full bg-orange text-on-orange hover:bg-paper hover:text-ink font-body text-xs font-semibold transition-colors flex items-center space-x-2"
                     >
                       <MessageSquare className="w-4 h-4" />
                       <span>Send on WhatsApp</span>
+                    </a>
+
+                    <a
+                      href={generateMailtoUrl()}
+                      className="px-5 py-2.5 rounded-full bg-paper/[0.06] border border-paper/20 hover:border-orange-on-dark text-paper hover:text-orange-on-dark font-body text-xs font-semibold transition-colors flex items-center space-x-2"
+                    >
+                      <Mail className="w-4 h-4" />
+                      <span>Open in Email App</span>
                     </a>
 
                     <button
@@ -324,7 +324,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                   <MagneticButton
                     type="submit"
                     cursorText="SEND"
-                    className="w-full py-4 rounded-xl bg-orange hover:bg-paper text-on-orange hover:text-ink font-display text-xs uppercase tracking-widest font-bold transition-colors duration-300 flex items-center justify-center space-x-2 cursor-pointer"
+                    className="w-full py-4 rounded-xl bg-orange hover:bg-paper text-on-orange hover:text-ink font-body text-xs font-semibold transition-colors duration-300 flex items-center justify-center space-x-2 cursor-pointer"
                   >
                     <span>Send Message</span>
                     <Send className="w-4 h-4" />

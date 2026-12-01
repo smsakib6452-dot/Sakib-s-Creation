@@ -17,7 +17,7 @@ export default function InfiniteMarquee() {
         {/* Render twice for seamless loop */}
         {[...marqueeItems, ...marqueeItems].map((item, idx) => (
           <div key={idx} className="flex items-center space-x-8">
-            <span className="font-display text-xs sm:text-sm md:text-base font-bold tracking-[0.25em] uppercase text-ink-2 hover:text-orange-text transition-colors">
+            <span className="font-body text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase text-ink-2 hover:text-orange-text transition-colors">
               {item}
             </span>
             <div className="w-1.5 h-1.5 bg-orange rotate-45 flex-shrink-0" />

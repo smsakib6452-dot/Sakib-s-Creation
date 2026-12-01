@@ -222,8 +222,8 @@ export default function ProjectInquiryModal({
                 </div>
 
                 <div className="space-y-1.5">
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-ink">
-                    ONE LAST STEP
+                  <h3 className="font-display text-2xl sm:text-3xl font-normal tracking-[-0.01em] text-ink">
+                    One last step
                   </h3>
                   <p className="text-xs sm:text-sm font-body text-ink-2 max-w-md mx-auto leading-relaxed">
                     Thanks, <strong className="text-ink">{name}</strong>. Your message isn&apos;t sent yet &mdash; tap WhatsApp or Email below to send it to me.
@@ -240,7 +240,7 @@ export default function ProjectInquiryModal({
                     href={generateWhatsAppLink()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full p-3 rounded-xl bg-orange hover:bg-ink text-on-orange hover:text-paper font-display text-xs uppercase tracking-wider font-bold transition-colors flex items-center justify-center space-x-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
+                    className="w-full p-3 rounded-xl bg-orange hover:bg-ink text-on-orange hover:text-paper font-body text-xs font-semibold transition-colors flex items-center justify-center space-x-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>Send on WhatsApp</span>
@@ -285,8 +285,8 @@ export default function ProjectInquiryModal({
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-7">
                 <div className="space-y-1.5">
-                  <h2 id="inquiry-title" className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-ink">
-                    Let&apos;s Work Together
+                  <h2 id="inquiry-title" className="font-display text-2xl sm:text-3xl font-normal tracking-[-0.01em] text-ink">
+                    Let&apos;s work together
                   </h2>
                   <p className="text-xs sm:text-sm font-body text-ink-2">
                     Tell me a little about your project and I&apos;ll get back to you on WhatsApp or email.
@@ -388,7 +388,7 @@ export default function ProjectInquiryModal({
                   type="submit"
                   disabled={isSubmitting}
                   data-cursor-text="SUBMIT"
-                  className="w-full py-3.5 rounded-xl bg-orange hover:bg-ink text-on-orange hover:text-paper font-display text-xs uppercase tracking-widest font-bold transition-colors duration-300 flex items-center justify-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
+                  className="w-full py-3.5 rounded-xl bg-orange hover:bg-ink text-on-orange hover:text-paper font-body text-xs font-semibold transition-colors duration-300 flex items-center justify-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
                 >
                   {isSubmitting ? (
                     <span>Processing Details...</span>

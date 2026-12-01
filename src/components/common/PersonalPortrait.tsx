@@ -47,7 +47,7 @@ export default function PersonalPortrait({
               <BrandSymbol size={70} />
             </div>
             <div className="space-y-1">
-              <span className="font-display font-bold text-base sm:text-xl text-ink uppercase tracking-tight block">
+              <span className="font-body font-semibold text-base sm:text-xl text-ink tracking-tight block">
                 Sakib
               </span>
               <span className="text-xs font-mono-meta text-orange-text uppercase tracking-wider block font-semibold">
@@ -67,7 +67,7 @@ export default function PersonalPortrait({
       <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 z-20 flex items-center justify-between px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-card border border-line text-ink select-none">
         <div className="flex items-center space-x-2">
           <span className="w-1.5 h-1.5 rounded-full bg-success" />
-          <span className="font-display text-xs uppercase font-bold tracking-wider text-ink">
+          <span className="font-body text-xs font-semibold text-ink">
             Sakib
           </span>
         </div>

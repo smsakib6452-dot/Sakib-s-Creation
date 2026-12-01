@@ -15,7 +15,7 @@ export default function NotFound() {
           <span className="font-mono-meta text-xs text-orange-text uppercase tracking-widest font-semibold block">
             404 // NOT FOUND
           </span>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold uppercase tracking-tight text-ink">
+          <h1 className="font-display text-4xl sm:text-5xl font-normal tracking-[-0.02em] text-ink">
             Page not found
           </h1>
           <p className="text-sm font-body text-ink-2 leading-relaxed">
@@ -26,13 +26,13 @@ export default function NotFound() {
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Link
             href="/"
-            className="px-6 py-3 rounded-full bg-orange hover:bg-ink text-on-orange hover:text-paper font-display text-xs uppercase tracking-wider font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
+            className="px-6 py-3 rounded-full bg-orange hover:bg-ink text-on-orange hover:text-paper font-body text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
           >
             Back to home
           </Link>
           <Link
             href="/#contact"
-            className="px-6 py-3 rounded-full bg-card hover:bg-paper-2 text-ink hover:text-orange-text border border-line hover:border-ink font-mono-meta text-xs uppercase tracking-wider font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
+            className="px-6 py-3 rounded-full bg-card hover:bg-paper-2 text-ink hover:text-orange-text border border-line hover:border-ink font-body text-xs font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
           >
             Contact me
           </Link>

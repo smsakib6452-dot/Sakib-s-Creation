@@ -243,7 +243,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
             <div>
               <h1
                 ref={headlineRef}
-                className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[2.65rem] xl:text-[3.2rem] font-bold uppercase tracking-tight text-ink leading-[1.12]"
+                className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-[2.65rem] xl:text-[3.2rem] font-normal tracking-[-0.02em] text-ink leading-[1.12]"
               >
                 {SITE_SETTINGS.heroHeadline}
               </h1>
@@ -275,7 +275,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                 onClick={() => scrollToSection('work')}
                 cursorText="WORK"
                 strength={0.2}
-                className="group px-6 sm:px-7 py-3.5 rounded-full bg-orange hover:bg-ink text-on-orange hover:text-paper font-display text-xs uppercase tracking-wider font-bold transition-[color,background-color,border-color] duration-300 flex items-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
+                className="group px-6 sm:px-7 py-3.5 rounded-full bg-orange hover:bg-ink text-on-orange hover:text-paper font-body text-xs font-semibold transition-[color,background-color,border-color] duration-300 flex items-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
               >
                 <span>{SITE_SETTINGS.primaryCta}</span>
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-200" />
@@ -286,7 +286,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                 onClick={onOpenInquiry}
                 cursorText="START"
                 strength={0.2}
-                className="group px-6 sm:px-7 py-3.5 rounded-full border border-ink hover:bg-paper-2 bg-transparent text-ink font-display text-xs uppercase tracking-wider font-bold transition-[color,background-color,border-color] duration-300 flex items-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
+                className="group px-6 sm:px-7 py-3.5 rounded-full border border-ink hover:bg-paper-2 bg-transparent text-ink font-body text-xs font-semibold transition-[color,background-color,border-color] duration-300 flex items-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
               >
                 <span>{SITE_SETTINGS.secondaryCta}</span>
                 <Send className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform duration-200" />
@@ -334,7 +334,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                   <div className="inline-flex items-center space-x-1.5 px-3 py-0.5 rounded-full bg-paper-2 border border-line text-[11px] sm:text-[9px] font-mono-meta text-orange-text tracking-wider uppercase font-semibold">
                     <span>✦ OFFICIAL EMBLEM</span>
                   </div>
-                  <div className="font-display font-bold text-base sm:text-lg tracking-[0.14em] uppercase text-ink">
+                  <div className="font-display font-normal text-lg sm:text-xl tracking-normal text-ink">
                     {SITE_SETTINGS.brandName}
                   </div>
                   <div className="text-[11px] sm:text-[10px] font-mono-meta tracking-[0.16em] text-orange-text uppercase font-semibold">
@@ -348,7 +348,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                     <span className="text-[11px] sm:text-[9px] font-mono-meta text-orange-text uppercase tracking-wider block font-semibold">
                       01 // DESIGN
                     </span>
-                    <span className="text-xs font-display font-bold text-ink block">
+                    <span className="text-xs font-body font-semibold text-ink block">
                       Brand &amp; Social Media
                     </span>
                   </div>
@@ -356,7 +356,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                     <span className="text-[11px] sm:text-[9px] font-mono-meta text-ink-3 uppercase tracking-wider block font-semibold">
                       02 // CODE
                     </span>
-                    <span className="text-xs font-display font-bold text-ink block">
+                    <span className="text-xs font-body font-semibold text-ink block">
                       Web Development
                     </span>
                   </div>
@@ -410,7 +410,7 @@ export default function Hero({ onOpenInquiry }: HeroProps) {
                   <span className="text-[11px] sm:text-[9px] font-mono-meta uppercase tracking-wider text-orange-text block font-semibold">
                     {cap.tag}
                   </span>
-                  <h3 className="font-display text-xs sm:text-sm font-bold uppercase text-ink tracking-tight">
+                  <h3 className="font-display text-base sm:text-lg font-normal text-ink">
                     {cap.title}
                   </h3>
                 </div>

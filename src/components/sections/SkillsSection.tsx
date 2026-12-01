@@ -44,9 +44,9 @@ export default function SkillsSection() {
             </div>
             <RevealText
               as="h2"
-              className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-ink"
+              className="font-display text-3xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.02em] text-ink"
             >
-              What I Work With
+              What I work with
             </RevealText>
           </div>
 
@@ -97,8 +97,8 @@ export default function SkillsSection() {
                   </span>
                 </div>
 
-                <h3 className="font-display text-xs sm:text-sm font-bold uppercase tracking-tight text-ink">
-                  {group.category}
+                <h3 className="font-display text-lg sm:text-xl font-normal text-ink">
+                  {group.category.charAt(0) + group.category.slice(1).toLowerCase()}
                 </h3>
               </button>
             );
@@ -125,7 +125,7 @@ export default function SkillsSection() {
                 <div className="space-y-2">
                   <div className="flex items-center space-x-2">
                     <Check className="w-4 h-4 text-orange-text flex-shrink-0" />
-                    <h4 className="font-display text-base font-bold text-ink uppercase tracking-tight group-hover:text-orange-text transition-colors">
+                    <h4 className="font-body text-base font-semibold text-ink group-hover:text-orange-text transition-colors">
                       {skill.name}
                     </h4>
                   </div>

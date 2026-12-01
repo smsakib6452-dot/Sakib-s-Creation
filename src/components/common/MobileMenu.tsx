@@ -121,7 +121,7 @@ export default function MobileMenu({ isOpen, onClose, onOpenInquiry }: MobileMen
                   <span className="font-mono-meta text-xs tracking-widest text-ink-3 group-hover:text-orange-text">
                     {item.num}
                   </span>
-                  <span className="font-display text-xl sm:text-2xl font-bold tracking-tight uppercase">
+                  <span className="font-display text-2xl sm:text-3xl font-normal tracking-normal">
                     {item.label}
                   </span>
                 </div>
@@ -167,7 +167,7 @@ export default function MobileMenu({ isOpen, onClose, onOpenInquiry }: MobileMen
               onOpenInquiry();
             }}
             cursorText="START"
-            className="w-full sm:w-auto px-6 py-3 rounded-full bg-orange text-on-orange font-display text-xs uppercase tracking-widest font-bold hover:bg-ink hover:text-paper transition-colors duration-300 flex items-center justify-center space-x-2"
+            className="w-full sm:w-auto px-6 py-3 rounded-full bg-orange text-on-orange font-body text-xs font-semibold hover:bg-ink hover:text-paper transition-colors duration-300 flex items-center justify-center space-x-2"
           >
             <span>Let&apos;s Work Together</span>
             <Send className="w-3.5 h-3.5" />

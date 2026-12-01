@@ -169,10 +169,10 @@ export default function ProjectDetailModal({
 
           {/* Title, Tagline & Description */}
           <div className="space-y-3">
-            <h2 id="case-study-title" className="font-display text-2xl sm:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-ink">
+            <h2 id="case-study-title" className="font-display text-2xl sm:text-4xl lg:text-5xl font-normal tracking-[-0.02em] text-ink">
               {project.title}
             </h2>
-            <p id="case-study-tagline" className="font-serif-accent italic text-lg sm:text-xl text-orange-text">
+            <p id="case-study-tagline" className="font-body italic text-lg sm:text-xl text-orange-text">
               &ldquo;{project.tagline}&rdquo;
             </p>
             <p className="text-sm sm:text-base font-body text-ink-2 leading-relaxed pt-1">
@@ -192,7 +192,7 @@ export default function ProjectDetailModal({
                 {/* 01 The Challenge */}
                 <div className="p-6 rounded-2xl bg-card border border-line space-y-2">
                   <span className="font-mono-meta text-xs text-orange-text font-bold">01 — CHALLENGE</span>
-                  <h3 className="font-display text-sm font-bold text-ink uppercase">The Problem</h3>
+                  <h3 className="font-display text-lg font-normal text-ink">The problem</h3>
                   <p className="text-xs sm:text-sm text-ink-2 font-body leading-relaxed">
                     {caseStudy.challenge}
                   </p>
@@ -201,7 +201,7 @@ export default function ProjectDetailModal({
                 {/* 02 Approach */}
                 <div className="p-6 rounded-2xl bg-card border border-line space-y-2">
                   <span className="font-mono-meta text-xs text-orange-text font-bold">02 — APPROACH</span>
-                  <h3 className="font-display text-sm font-bold text-ink uppercase">Strategic Concept</h3>
+                  <h3 className="font-display text-lg font-normal text-ink">Strategic concept</h3>
                   <p className="text-xs sm:text-sm text-ink-2 font-body leading-relaxed">
                     {caseStudy.approach}
                   </p>
@@ -210,7 +210,7 @@ export default function ProjectDetailModal({
                 {/* 03 Design */}
                 <div className="p-6 rounded-2xl bg-card border border-line space-y-2">
                   <span className="font-mono-meta text-xs text-orange-text font-bold">03 — DESIGN</span>
-                  <h3 className="font-display text-sm font-bold text-ink uppercase">Visual Execution</h3>
+                  <h3 className="font-display text-lg font-normal text-ink">Visual execution</h3>
                   <p className="text-xs sm:text-sm text-ink-2 font-body leading-relaxed">
                     {caseStudy.design}
                   </p>
@@ -219,7 +219,7 @@ export default function ProjectDetailModal({
                 {/* 04 Development */}
                 <div className="p-6 rounded-2xl bg-card border border-line space-y-2">
                   <span className="font-mono-meta text-xs text-orange-text font-bold">04 — DEVELOPMENT</span>
-                  <h3 className="font-display text-sm font-bold text-ink uppercase">Code &amp; Technology</h3>
+                  <h3 className="font-display text-lg font-normal text-ink">Code &amp; technology</h3>
                   <p className="text-xs sm:text-sm text-ink-2 font-body leading-relaxed">
                     {caseStudy.development}
                   </p>
@@ -228,7 +228,7 @@ export default function ProjectDetailModal({
                 {/* 05 Result */}
                 <div className="p-6 rounded-2xl bg-card border border-ink md:col-span-2 space-y-2">
                   <span className="font-mono-meta text-xs text-orange-text font-bold">05 — RESULT &amp; IMPACT</span>
-                  <h3 className="font-display text-sm font-bold text-ink uppercase">Deliverables &amp; Outcome</h3>
+                  <h3 className="font-display text-lg font-normal text-ink">Deliverables &amp; outcome</h3>
                   <p className="text-xs sm:text-sm text-ink font-body leading-relaxed">
                     {caseStudy.result}
                   </p>
@@ -287,7 +287,7 @@ export default function ProjectDetailModal({
                 <span className="text-[11px] sm:text-[10px] font-mono-meta text-ink-3 uppercase tracking-widest block">
                   EXPLORE NEXT PROJECT
                 </span>
-                <span className="font-display text-base font-bold text-ink uppercase group-hover:text-orange-text">
+                <span className="font-body text-base font-semibold text-ink group-hover:text-orange-text">
                   {nextProject.title} &rarr;
                 </span>
               </div>
@@ -299,9 +299,9 @@ export default function ProjectDetailModal({
                 onOpenInquiry();
               }}
               cursorText="CREATE"
-              className="px-6 py-2.5 rounded-full bg-orange text-on-orange font-display text-xs uppercase tracking-widest font-bold hover:bg-ink hover:text-paper transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
+              className="px-6 py-2.5 rounded-full bg-orange text-on-orange font-body text-xs font-semibold hover:bg-ink hover:text-paper transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
             >
-              Start a Project Like This
+              Start a project like this
             </MagneticButton>
           </div>
         </div>

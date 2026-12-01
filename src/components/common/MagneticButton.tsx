@@ -15,11 +15,16 @@ interface MagneticButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEleme
 export default function MagneticButton({
   children,
   className = '',
+  strength: _strength,
   asLink = false,
   href = '#',
+  cursorText: _cursorText,
   onClick,
   ...props
 }: MagneticButtonProps) {
+  void _strength;
+  void _cursorText;
+
   if (asLink) {
     return (
       <a

@@ -34,7 +34,7 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
             </div>
             <RevealText
               as="h2"
-              className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-ink"
+              className="font-display text-3xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.02em] text-ink"
             >
               Services
             </RevealText>
@@ -86,7 +86,7 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
                       <span className="text-[11px] sm:text-[10px] font-mono-meta tracking-widest uppercase text-orange-text block font-semibold">
                         {service.category}
                       </span>
-                      <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold uppercase tracking-tight text-ink">
+                      <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-normal tracking-[-0.01em] text-ink">
                         {service.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-ink-2 font-body">
@@ -138,9 +138,9 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
                             onOpenInquiry(service.title);
                           }}
                           cursorText="INQUIRE"
-                          className="px-6 py-3 rounded-full bg-orange hover:bg-ink text-on-orange hover:text-paper font-display text-xs uppercase tracking-wider font-bold transition-colors flex items-center space-x-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text cursor-pointer"
+                          className="px-6 py-3 rounded-full bg-orange hover:bg-ink text-on-orange hover:text-paper font-body text-xs font-semibold transition-colors flex items-center space-x-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text cursor-pointer"
                         >
-                          <span>Request This Service</span>
+                          <span>Request this service</span>
                           <Send className="w-3.5 h-3.5" />
                         </MagneticButton>
                       </div>

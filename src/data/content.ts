@@ -12,7 +12,7 @@ import {
 } from '@/types';
 
 export const SITE_SETTINGS: SiteSettings = {
-  brandName: "SAKIB'S CREATION",
+  brandName: "Sakib's Creation",
   tagline: 'Where Creativity Meets Precision',
   heroHeadline: 'I design brands and build websites for growing businesses.',
   heroSubtitle: 'Brand design • Social media design • Web design & development',
@@ -70,7 +70,7 @@ export const FOCUS_PILLARS: FocusPillar[] = [
   {
     id: 'pillar-02',
     number: '02',
-    title: 'Website Design & Development',
+    title: 'Website design & development',
     tagline: 'Modern, fast, and fully responsive websites built with Next.js and clean code.',
     description:
       'Translating design concepts into fast, interactive web experiences with smooth animations, mobile-first responsiveness, and structured SEO.',
@@ -342,7 +342,7 @@ export const SERVICES: ServiceOffering[] = [
   {
     id: 'srv-01',
     number: '01',
-    title: 'Brand & Logo Design',
+    title: 'Brand & logo design',
     category: 'Brand Identity',
     tagline: 'A logo and visual style that makes your business easy to recognise.',
     description:
@@ -361,7 +361,7 @@ export const SERVICES: ServiceOffering[] = [
   {
     id: 'srv-02',
     number: '02',
-    title: 'Social Media Design',
+    title: 'Social media design',
     category: 'Social Media',
     tagline: 'Posts that look professional and match your brand.',
     description:
@@ -380,7 +380,7 @@ export const SERVICES: ServiceOffering[] = [
   {
     id: 'srv-03',
     number: '03',
-    title: 'Website Design & Development',
+    title: 'Website design & development',
     category: 'Websites',
     tagline: 'A fast website that works well on phones and brings people to contact you.',
     description:

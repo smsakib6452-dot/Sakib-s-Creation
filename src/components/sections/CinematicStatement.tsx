@@ -38,13 +38,13 @@ export default function CinematicStatement() {
     return () => ctx.revert();
   }, []);
 
-  const statement = 'CLEAR DESIGN. FAST WEBSITES. HONEST WORK.';
+  const statement = 'Clear design. Fast websites. Honest work.';
 
   return (
     <section
       ref={containerRef}
       className="relative w-full py-28 sm:py-36 lg:py-44 px-5 sm:px-8 lg:px-16 bg-paper-2 border-t border-line flex items-center justify-center text-center overflow-hidden select-none"
-      aria-label="Brand Statement"
+      aria-label="Brand statement"
     >
       <div className="max-w-5xl mx-auto space-y-7 relative z-10">
         {/* Monogram Emblem */}
@@ -62,22 +62,22 @@ export default function CinematicStatement() {
         <h2
           ref={textRef}
           aria-label={statement}
-          className="font-display text-[clamp(1.25rem,5.5vw,1.75rem)] sm:text-4xl md:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-ink leading-[1.18]"
+          className="font-display text-[clamp(1.5rem,6vw,2.25rem)] sm:text-5xl md:text-6xl font-normal tracking-[-0.02em] text-ink leading-[1.12]"
         >
-          {['CLEAR DESIGN.', 'FAST WEBSITES.', 'HONEST WORK.'].map((sentence, sIdx, sArr) => (
+          {['Clear design.', 'Fast websites.', 'Honest work.'].map((sentence, sIdx, sArr) => (
             <React.Fragment key={sIdx}>
               <span aria-hidden="true" className="inline-block whitespace-nowrap">
                 {sentence.split(' ').map((word, wIdx, wArr) => {
                   const isHighlight =
-                    word === 'DESIGN.' ||
-                    word === 'WEBSITES.' ||
-                    word === 'WORK.';
+                    word === 'design.' ||
+                    word === 'websites.' ||
+                    word === 'work.';
 
                   return (
                     <React.Fragment key={wIdx}>
                       <span
                         className={`scrub-word inline-block mr-[0.05em] ${
-                          isHighlight ? 'text-orange-text' : 'text-ink'
+                          isHighlight ? 'italic text-orange-text' : 'text-ink'
                         }`}
                       >
                         {word}
