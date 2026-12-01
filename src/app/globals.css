@@ -50,7 +50,7 @@ html {
   color: var(--ink);
   font-family: var(--font-body);
   scroll-behavior: auto !important; /* Lenis handles smooth scrolling */
-  overflow-x: hidden;
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -60,7 +60,7 @@ body {
   background-color: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
   min-height: 100vh;
   margin: 0;
