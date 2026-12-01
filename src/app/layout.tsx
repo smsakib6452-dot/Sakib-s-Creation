@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Instrument_Serif, Plus_Jakarta_Sans } from 'next/font/google';
+import { SERVICES, SITE_SETTINGS } from '@/data/content';
 import './globals.css';
 
 const instrumentSerif = Instrument_Serif({
@@ -18,9 +19,9 @@ const plusJakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Sakib's Creation — Graphic Designer & Web Developer in Chattogram",
+  title: "Graphic Designer & Web Developer in Chattogram | Sakib's Creation",
   description:
-    'Sakib — graphic designer and web developer in Chattogram, Bangladesh. Brand design, social media design and fast, mobile-friendly websites for growing businesses.',
+    'Sakib — graphic designer and web developer in Chattogram, Bangladesh. Brand design, social media & print design, and fast websites for growing businesses.',
   keywords: [
     "Sakib's Creation",
     'Graphic Designer',
@@ -45,28 +46,19 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: "Sakib's Creation — Graphic Designer & Web Developer in Chattogram",
+    title: "Graphic Designer & Web Developer in Chattogram | Sakib's Creation",
     description:
-      'Sakib — graphic designer and web developer in Chattogram, Bangladesh. Brand design, social media design and fast, mobile-friendly websites for growing businesses.',
+      'Sakib — graphic designer and web developer in Chattogram, Bangladesh. Brand design, social media & print design, and fast websites for growing businesses.',
     url: 'https://sakibscreation.vercel.app',
     siteName: "Sakib's Creation",
-    images: [
-      {
-        url: '/brand/sakib-logo-full-dark.png',
-        width: 1024,
-        height: 1024,
-        alt: "Sakib's Creation — Graphic Designer & Web Developer in Chattogram",
-      },
-    ],
     locale: 'en_US',
     type: 'website',
   },
   twitter: {
-    card: 'summary',
-    title: "Sakib's Creation — Graphic Designer & Web Developer in Chattogram",
+    card: 'summary_large_image',
+    title: "Graphic Designer & Web Developer in Chattogram | Sakib's Creation",
     description:
-      'Sakib — graphic designer and web developer in Chattogram, Bangladesh. Brand design, social media design and fast, mobile-friendly websites for growing businesses.',
-    images: ['/brand/sakib-logo-full-dark.png'],
+      'Sakib — graphic designer and web developer in Chattogram, Bangladesh. Brand design, social media & print design, and fast websites for growing businesses.',
   },
   robots: {
     index: true,
@@ -77,22 +69,26 @@ export const metadata: Metadata = {
   },
 };
 
+const socialUrls = SITE_SETTINGS.socials
+  .filter((s) => s.name !== 'Email')
+  .map((s) => s.url);
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'Person',
       '@id': 'https://sakibscreation.vercel.app/#person',
-      name: "Sakib's Creation",
+      name: 'Sakib',
       jobTitle: 'Graphic Designer & Web Developer',
-      url: 'https://sakibscreation.vercel.app',
       image: 'https://sakibscreation.vercel.app/images/sakib-portrait.webp',
-      sameAs: [
-        'https://github.com/smsakib6452-dot',
-        'https://www.facebook.com/createsbysakib',
-        'https://www.behance.net/sakibs_creation',
-        'https://www.instagram.com/sakibs_creation360/',
-      ],
+      url: 'https://sakibscreation.vercel.app',
+      sameAs: socialUrls,
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Chattogram',
+        addressCountry: 'BD',
+      },
       knowsAbout: [
         'Graphic Design',
         'Brand Identity',
@@ -102,18 +98,53 @@ const jsonLd = {
         'Next.js',
         'React',
       ],
+      worksFor: {
+        '@id': 'https://sakibscreation.vercel.app/#business',
+      },
+    },
+    {
+      '@type': 'ProfessionalService',
+      '@id': 'https://sakibscreation.vercel.app/#business',
+      name: "Sakib's Creation",
+      slogan: 'From sketch to launch',
+      url: 'https://sakibscreation.vercel.app',
+      logo: 'https://sakibscreation.vercel.app/brand/sakib-logo-full-dark.png',
+      image: 'https://sakibscreation.vercel.app/opengraph-image',
+      email: SITE_SETTINGS.email,
+      telephone: '+8801839008339',
+      address: {
+        '@type': 'PostalAddress',
+        addressLocality: 'Chattogram',
+        addressRegion: 'Chattogram Division',
+        addressCountry: 'BD',
+      },
+      areaServed: ['Bangladesh', 'Worldwide'],
+      founder: {
+        '@id': 'https://sakibscreation.vercel.app/#person',
+      },
+      sameAs: socialUrls,
+      hasOfferCatalog: {
+        '@type': 'OfferCatalog',
+        name: 'Services',
+        itemListElement: SERVICES.map((service) => ({
+          '@type': 'Offer',
+          itemOffered: {
+            '@type': 'Service',
+            name: service.title,
+            description: service.tagline,
+          },
+        })),
+      },
     },
     {
       '@type': 'WebSite',
       '@id': 'https://sakibscreation.vercel.app/#website',
-      url: 'https://sakibscreation.vercel.app',
       name: "Sakib's Creation",
-      slogan: 'From sketch to launch',
-      description:
-        'Graphic Designer & Web Developer in Chattogram, Bangladesh. Brand design, social media design and fast websites.',
+      url: 'https://sakibscreation.vercel.app',
       publisher: {
-        '@id': 'https://sakibscreation.vercel.app/#person',
+        '@id': 'https://sakibscreation.vercel.app/#business',
       },
+      inLanguage: 'en',
     },
   ],
 };

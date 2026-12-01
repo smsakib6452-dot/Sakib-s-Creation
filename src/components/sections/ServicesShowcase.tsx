@@ -44,7 +44,7 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
     <section
       id="services"
       ref={sectionRef}
-      className="relative w-full py-[72px] md:py-32 px-5 sm:px-8 lg:px-10 bg-paper border-t border-line"
+      className="relative w-full scroll-mt-24 py-[72px] md:py-32 px-5 sm:px-8 lg:px-10 bg-paper border-t border-line"
       aria-label="Services"
     >
       <div

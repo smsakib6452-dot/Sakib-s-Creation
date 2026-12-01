@@ -14,7 +14,7 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
   return (
     <section
       id="work"
-      className="relative w-full py-20 sm:py-28 lg:py-32 px-5 sm:px-8 lg:px-12 bg-paper border-t border-line"
+      className="relative w-full scroll-mt-24 py-20 sm:py-28 lg:py-32 px-5 sm:px-8 lg:px-12 bg-paper border-t border-line"
       aria-label="Selected work"
     >
       <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16">

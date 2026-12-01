@@ -111,7 +111,7 @@ export default function FinalCTA({ onOpenInquiry: _onOpenInquiry }: FinalCTAProp
     <section
       id="contact"
       ref={sectionRef}
-      className="relative w-full py-[72px] md:py-32 px-5 sm:px-8 lg:px-10 bg-ink text-paper border-t border-paper/15"
+      className="relative w-full scroll-mt-24 py-[72px] md:py-32 px-5 sm:px-8 lg:px-10 bg-ink text-paper border-t border-paper/15"
       aria-label="Contact"
     >
       <div
