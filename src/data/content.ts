@@ -361,9 +361,9 @@ export const SERVICES: ServiceOffering[] = [
   {
     id: 'srv-02',
     number: '02',
-    title: 'Social media design',
+    title: 'Social media & print design',
     category: 'Social Media',
-    tagline: 'Posts that look professional and match your brand.',
+    tagline: 'Posts that look professional and match your brand, plus posters, banners and book pages ready for print.',
     description:
       'I design posts, stories and campaign graphics for Facebook and Instagram. I can also make reusable templates so your team can post on time without waiting for a designer.',
     deliverables: [
@@ -371,6 +371,7 @@ export const SERVICES: ServiceOffering[] = [
       'Event and campaign graphics',
       'Editable templates for regular posts',
       'Profile and cover images',
+      'Print-ready posters, banners and book pages',
     ],
     processSnippet: 'Your content → Design → Your feedback → Ready-to-post files',
     tools: ['Adobe Photoshop', 'Adobe Illustrator'],

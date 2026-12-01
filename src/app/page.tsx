@@ -8,11 +8,9 @@ import Navbar from '@/components/common/Navbar';
 // Page Sections
 import Hero from '@/components/sections/Hero';
 import Introduction from '@/components/sections/Introduction';
-import SkillsSection from '@/components/sections/SkillsSection';
 import FeaturedWorks from '@/components/sections/FeaturedWorks';
 import ServicesShowcase from '@/components/sections/ServicesShowcase';
 import ProcessSection from '@/components/sections/ProcessSection';
-import CinematicStatement from '@/components/sections/CinematicStatement';
 import FinalCTA from '@/components/sections/FinalCTA';
 import Footer from '@/components/sections/Footer';
 
@@ -58,16 +56,10 @@ export default function Home() {
         {/* 4. Introduction & About */}
         <Introduction />
 
-        {/* 5. Dynamic Skills & Toolchain Matrix */}
-        <SkillsSection />
-
-        {/* 6. Creative Process */}
+        {/* 5. Creative Process */}
         <ProcessSection />
 
-        {/* 7. Typography Brand Statement */}
-        <CinematicStatement />
-
-        {/* 8. Contact Section */}
+        {/* 6. Contact Section */}
         <FinalCTA onOpenInquiry={() => openInquiry()} />
 
         {/* 9. Minimal Architectural Footer */}

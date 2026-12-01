@@ -1,181 +1,96 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { PROCESS_STEPS } from '@/data/content';
-import { Check, ArrowRight } from 'lucide-react';
-import RevealText from '../common/RevealText';
+import { Check } from 'lucide-react';
 
 export default function ProcessSection() {
-  const [activeStep, setActiveStep] = useState<number>(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      requestAnimationFrame(() => setIsVisible(true));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
       id="process"
-      className="relative w-full py-24 sm:py-32 lg:py-36 px-5 sm:px-8 lg:px-16 bg-paper border-t border-line select-none"
-      aria-label="Creative Process"
+      ref={sectionRef}
+      className="relative w-full py-[72px] md:py-32 px-5 sm:px-8 lg:px-10 bg-paper border-t border-line"
+      aria-label="How we work together"
     >
-      <div className="max-w-7xl mx-auto space-y-16">
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 border-b border-line gap-6">
-          <div>
-            <div className="flex items-center space-x-3 mb-2">
-              <span className="font-mono-meta text-xs text-orange-text font-semibold tracking-widest">
-                05 // WORKFLOW
-              </span>
-              <span className="text-ink-3 text-xs">/</span>
-              <span className="font-mono-meta text-xs tracking-widest uppercase text-ink-3">
-                HOW WE WORK TOGETHER
-              </span>
-            </div>
-            <RevealText
-              as="h2"
-              className="font-display text-3xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.02em] text-ink"
-            >
-              How it works
-            </RevealText>
+      <div
+        className={`max-w-[1240px] mx-auto transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+        }`}
+      >
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+          {/* Left Column (5 cols, sticky on desktop) */}
+          <div className="lg:col-span-5 lg:sticky lg:top-[120px] space-y-4">
+            <h2 className="font-display font-normal text-[40px] md:text-[64px] leading-[1.02] tracking-[-0.02em] text-ink">
+              How we <span className="italic text-orange-text">work together</span>
+            </h2>
+            <p className="font-body text-base sm:text-lg text-ink-2 leading-[1.55] max-w-[420px]">
+              Four simple steps, from the first message to the final files.
+            </p>
           </div>
 
-          <p className="text-xs font-mono-meta text-ink-2 uppercase tracking-wider">
-            Four simple steps from first message to final files.
-          </p>
-        </div>
-
-        {/* Process Step Selector Tabs */}
-        <div
-          role="tablist"
-          aria-label="Creative Process Phases"
-          className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3"
-        >
-          {PROCESS_STEPS.map((step, idx) => {
-            const isActive = activeStep === idx;
-            return (
-              <button
-                key={step.number}
-                type="button"
-                role="tab"
-                id={`process-tab-${step.number}`}
-                aria-selected={isActive}
-                aria-controls={`process-panel-${step.number}`}
-                onClick={() => setActiveStep(idx)}
-                data-cursor-text="STEP"
-                className={`p-3 sm:p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text ${
-                  isActive
-                    ? 'bg-card border-ink -translate-y-0.5'
-                    : 'bg-paper-2 border-line hover:border-ink'
-                }`}
-              >
-                {isActive && (
-                  <div className="absolute top-0 right-0 w-2 h-2 bg-orange" aria-hidden="true" />
-                )}
-
-                <span
-                  className={`font-mono-meta text-xs font-bold block mb-1 ${
-                    isActive ? 'text-orange-text' : 'text-ink-4'
-                  }`}
-                >
-                  {step.number}
-                </span>
-                <span
-                  className={`font-body text-xs font-semibold uppercase tracking-wider block ${
-                    isActive ? 'text-ink' : 'text-ink-2'
-                  }`}
-                >
-                  {step.phaseName}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Active Step Deep-Dive Panel */}
-        {PROCESS_STEPS[activeStep] && (
-          <div
-            role="tabpanel"
-            id={`process-panel-${PROCESS_STEPS[activeStep].number}`}
-            aria-labelledby={`process-tab-${PROCESS_STEPS[activeStep].number}`}
-            className="p-5 sm:p-10 lg:p-14 rounded-3xl bg-card border border-line grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative overflow-hidden"
-          >
-            <div className="absolute top-0 right-0 w-3 h-3 bg-orange" aria-hidden="true" />
-
-            {/* Left Column: Narrative & Summary */}
-            <div className="lg:col-span-7 space-y-5">
-              <div className="flex items-center space-x-2">
-                <span className="px-3 py-1 rounded-full bg-paper-2 border border-line text-orange-text text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-wider font-bold">
-                  PHASE {PROCESS_STEPS[activeStep].number} &bull; {PROCESS_STEPS[activeStep].phaseName}
-                </span>
-              </div>
-
-              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-normal tracking-[-0.01em] text-ink">
-                {PROCESS_STEPS[activeStep].title}
-              </h3>
-
-              <p className="text-xs sm:text-sm text-orange-text font-mono-meta uppercase tracking-wider font-semibold">
-                {PROCESS_STEPS[activeStep].shortSummary}
-              </p>
-
-              <p className="text-sm font-body text-ink-2 leading-relaxed">
-                {PROCESS_STEPS[activeStep].description}
-              </p>
-
-              {/* Core activities */}
-              <div className="space-y-2.5 pt-2">
-                <span className="text-[11px] sm:text-[10px] font-mono-meta text-orange-text uppercase tracking-widest block font-semibold">
-                  WHAT HAPPENS
-                </span>
-                <div className="grid grid-cols-1 gap-2 text-xs font-mono-meta text-ink">
-                  {PROCESS_STEPS[activeStep].activities.map((act, aIdx) => (
-                    <div key={aIdx} className="flex items-center space-x-2">
-                      <Check className="w-3.5 h-3.5 text-orange-text flex-shrink-0" />
-                      <span>{act}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Deliverable & Tooling */}
-            <div className="lg:col-span-5 space-y-5 bg-paper-2 p-6 sm:p-8 rounded-2xl border border-line">
-              <div className="space-y-1.5">
-                <span className="text-[11px] sm:text-[10px] font-mono-meta text-ink-3 uppercase tracking-widest block font-medium">
-                  RESULT
-                </span>
-                <div className="font-body text-sm sm:text-base font-semibold text-orange-text">
-                  {PROCESS_STEPS[activeStep].keyOutcome}
-                </div>
-              </div>
-
-              {PROCESS_STEPS[activeStep].tools.length > 0 && (
-                <div className="space-y-2 pt-3 border-t border-line">
-                  <span className="text-[10px] font-mono-meta text-ink-3 uppercase tracking-widest block font-medium">
-                    TOOLS USED
+          {/* Right Column (7 cols): All 4 Steps Visible as Divided Rows */}
+          <div className="lg:col-span-7 border-y border-line divide-y divide-line">
+            {PROCESS_STEPS.map((step) => (
+              <div key={step.number} className="py-7 md:py-9 space-y-3">
+                <div className="flex items-baseline gap-4 md:gap-5">
+                  <span className="font-display font-normal text-[40px] md:text-[56px] leading-none text-ink-4 shrink-0">
+                    {step.number}
                   </span>
-                  <div className="flex flex-wrap gap-1.5">
-                    {PROCESS_STEPS[activeStep].tools.map((t, idx) => (
-                      <span
-                        key={idx}
-                        className="px-3 py-1 rounded-full bg-card border border-line text-xs font-mono-meta text-ink"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+                  <h3 className="font-display font-normal text-[32px] leading-[1.08] tracking-[-0.01em] text-ink">
+                    {step.title}
+                  </h3>
                 </div>
-              )}
 
-              <div className="pt-2 flex justify-between items-center text-xs font-mono-meta text-ink-3">
-                <span>PHASE {activeStep + 1} OF {PROCESS_STEPS.length}</span>
-                <button
-                  type="button"
-                  onClick={() => setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length)}
-                  className="text-orange-text hover:underline flex items-center space-x-1 font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text rounded px-1"
-                >
-                  <span>Next Phase</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </button>
+                <p className="font-body text-base text-ink-2 leading-[1.6] max-w-[680px]">
+                  {step.description}
+                </p>
+
+                {step.activities.length > 0 && (
+                  <ul className="space-y-2 pt-1">
+                    {step.activities.map((act, aIdx) => (
+                      <li
+                        key={aIdx}
+                        className="flex items-start gap-2.5 font-body text-sm sm:text-base text-ink-2"
+                      >
+                        <Check
+                          className="w-4 h-4 text-orange-text shrink-0 mt-1"
+                          aria-hidden="true"
+                        />
+                        <span>{act}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
               </div>
-            </div>
+            ))}
           </div>
-        )}
+        </div>
       </div>
     </section>
   );
