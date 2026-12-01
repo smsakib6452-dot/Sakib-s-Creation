@@ -17,10 +17,17 @@ export default function MobileMenu({ isOpen, onClose, onOpenInquiry }: MobileMen
   const overlayRef = useRef<HTMLDivElement>(null);
   const linksRef = useRef<HTMLDivElement>(null);
   const infoRef = useRef<HTMLDivElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
+      wasOpenRef.current = true;
+      previousFocusRef.current = document.activeElement as HTMLElement | null;
+      const prevHtmlOverflow = document.documentElement.style.overflow;
+      document.documentElement.style.overflow = 'hidden';
+
       const tl = gsap.timeline();
 
       tl.to(overlayRef.current, {
@@ -48,19 +55,42 @@ export default function MobileMenu({ isOpen, onClose, onOpenInquiry }: MobileMen
         { opacity: 1, y: 0, duration: 0.3, ease: 'power2.out' },
         '-=0.15'
       );
-    } else {
-      document.body.style.overflow = '';
-      gsap.to(overlayRef.current, {
-        clipPath: 'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)',
-        duration: 0.35,
-        ease: 'power3.inOut',
-      });
+
+      const focusTimer = setTimeout(() => {
+        closeButtonRef.current?.focus();
+      }, 60);
+
+      const handleKeyDown = (e: KeyboardEvent) => {
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          onClose();
+        }
+      };
+
+      window.addEventListener('keydown', handleKeyDown);
+
+      return () => {
+        clearTimeout(focusTimer);
+        window.removeEventListener('keydown', handleKeyDown);
+        document.documentElement.style.overflow = prevHtmlOverflow;
+      };
     }
 
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [isOpen]);
+    gsap.to(overlayRef.current, {
+      clipPath: 'polygon(0% 0%, 100% 0%, 100% 0%, 0% 0%)',
+      duration: 0.35,
+      ease: 'power3.inOut',
+    });
+
+    if (wasOpenRef.current) {
+      wasOpenRef.current = false;
+      const trigger = previousFocusRef.current;
+      previousFocusRef.current = null;
+      if (trigger && typeof trigger.focus === 'function') {
+        requestAnimationFrame(() => trigger.focus());
+      }
+    }
+  }, [isOpen, onClose]);
 
   const navLinks = [
     { label: 'Home', href: '#', num: '01' },
@@ -93,15 +123,18 @@ export default function MobileMenu({ isOpen, onClose, onOpenInquiry }: MobileMen
       role="dialog"
       aria-modal="true"
       aria-label="Mobile Navigation Menu"
+      aria-hidden={!isOpen}
+      inert={!isOpen}
     >
       {/* Top Bar */}
       <div className="flex items-center justify-between border-b border-line pb-5">
         <BrandLogo symbolSize={34} />
 
         <button
+          ref={closeButtonRef}
+          type="button"
           onClick={onClose}
-          data-cursor-text="CLOSE"
-          className="w-11 h-11 rounded-full border border-line flex items-center justify-center text-ink-2 hover:text-ink hover:border-ink transition-colors bg-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
+          className="w-11 h-11 rounded-full border border-line flex items-center justify-center text-ink-2 hover:text-ink hover:border-ink transition-colors bg-card cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
           aria-label="Close mobile navigation menu"
         >
           <X className="w-5 h-5" />

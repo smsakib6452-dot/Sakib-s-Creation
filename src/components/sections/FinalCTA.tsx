@@ -123,7 +123,7 @@ export default function FinalCTA({ onOpenInquiry: _onOpenInquiry }: FinalCTAProp
           {/* Left Column (6 cols): Direct Contact Details */}
           <div className="lg:col-span-6 space-y-6">
             <h2 className="font-display font-normal text-[44px] md:text-[80px] leading-[1.0] tracking-[-0.02em] text-paper">
-              Have a project <span className="italic text-orange-on-dark">in mind?</span>
+              Have a project <span className="italic text-orange-on-dark whitespace-nowrap">in mind?</span>
             </h2>
 
             <p className="font-body text-base sm:text-lg text-paper/80 max-w-[480px] leading-[1.6]">

@@ -3,9 +3,24 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
 import gsap from 'gsap';
-import { ArrowUpRight, MessageSquare } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import MagneticButton from '../common/MagneticButton';
 import { SITE_SETTINGS } from '@/data/content';
+
+function WhatsAppIcon() {
+  return (
+    <svg
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className="shrink-0"
+    >
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.77 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.93-4.37-.15-.2-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.78-.36.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.58.82 2.01.9 2.16.07.15.12.32.02.52-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.02 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.7.8 1.99.95.29.15.48.22.55.34.07.12.07.7-.17 1.38z" />
+    </svg>
+  );
+}
 
 interface HeroProps {
   onOpenInquiry?: () => void;
@@ -110,10 +125,10 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
             </div>
 
             {/* Display H1 with Rotating Italic Orange Word */}
-            <h1
-              aria-label="Hi, I'm Sakib. I design brands, social media posts and websites."
-              className="font-display font-normal text-[52px] sm:text-7xl lg:text-[104px] leading-[0.98] tracking-[-0.02em] text-ink"
-            >
+            <h1 className="font-display font-normal text-[52px] sm:text-7xl lg:text-[104px] leading-[0.98] tracking-[-0.02em] text-ink">
+              <span className="sr-only">
+                Hi, I&apos;m Sakib. I design brands, social posts and websites.
+              </span>
               <span aria-hidden="true">
                 Hi, I&apos;m Sakib.
                 <br />
@@ -156,7 +171,7 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
                 className="h-[52px] px-7 rounded-full border border-ink bg-transparent hover:bg-ink text-ink hover:text-paper font-body text-sm font-semibold transition-colors duration-200"
               >
                 <span className="inline-flex items-center gap-2">
-                  <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <WhatsAppIcon />
                   <span>WhatsApp me</span>
                 </span>
               </MagneticButton>
