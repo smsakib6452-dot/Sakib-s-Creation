@@ -78,32 +78,32 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
   return (
     <section
       id="contact"
-      className="relative w-full py-24 sm:py-32 lg:py-36 px-5 sm:px-8 lg:px-16 bg-[#08080a] border-t border-white/5 select-none"
+      className="relative w-full py-24 sm:py-32 lg:py-36 px-5 sm:px-8 lg:px-16 bg-ink text-paper border-t border-paper/10 select-none"
       aria-label="Contact Section"
     >
       <div className="max-w-7xl mx-auto space-y-16">
         {/* Header Bar */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 border-b border-white/10 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 border-b border-paper/15 gap-6">
           <div>
             <div className="flex items-center space-x-3 mb-2">
-              <span className="font-mono-meta text-xs text-[#f26522] font-semibold tracking-widest">
+              <span className="font-mono-meta text-xs text-orange-on-dark font-semibold tracking-widest">
                 06 // GET IN TOUCH
               </span>
-              <span className="text-white/20 text-xs">/</span>
-              <span className="font-mono-meta text-xs tracking-widest uppercase text-white/50">
+              <span className="text-paper/30 text-xs">/</span>
+              <span className="font-mono-meta text-xs tracking-widest uppercase text-paper/60">
                 LET&apos;S WORK TOGETHER
               </span>
             </div>
             <RevealText
               as="h2"
-              className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white"
+              className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-paper"
             >
               Have a Project in Mind?
             </RevealText>
           </div>
 
-          <div className="flex items-center space-x-2.5 text-xs font-mono-meta text-[#f26522] uppercase font-semibold">
-            <span className="w-2 h-2 rounded-full bg-[#f26522]" />
+          <div className="flex items-center space-x-2.5 text-xs font-mono-meta text-orange-on-dark uppercase font-semibold">
+            <span className="w-2 h-2 rounded-full bg-orange-on-dark" />
             <span>{SITE_SETTINGS.availability}</span>
           </div>
         </div>
@@ -113,7 +113,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
           {/* Left Column: Direct Info & Socials */}
           <div className="lg:col-span-5 space-y-6">
             <div className="space-y-4">
-              <p className="text-sm sm:text-base font-body text-white/80 leading-relaxed">
+              <p className="text-sm sm:text-base font-body text-paper/80 leading-relaxed">
                 Whether you need a brand identity, a responsive modern website, or a user-friendly UI/UX prototype — feel free to send a message.
               </p>
 
@@ -121,30 +121,30 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                 <a
                   href={`mailto:${SITE_SETTINGS.email}`}
                   data-cursor-text="EMAIL"
-                  className="flex items-center space-x-3 text-white/80 hover:text-[#f26522] transition-colors group p-4 rounded-2xl bg-white/[0.02] border border-white/10 hover:border-[#f26522]/40"
+                  className="flex items-center space-x-3 text-paper/80 hover:text-orange-on-dark transition-colors group p-4 rounded-2xl bg-paper/[0.04] border border-paper/15 hover:border-orange-on-dark/50"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#f26522]/15 flex items-center justify-center text-[#f26522] shrink-0">
+                  <div className="w-10 h-10 rounded-xl bg-orange-on-dark/15 flex items-center justify-center text-orange-on-dark shrink-0">
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[11px] sm:text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-medium">
+                    <span className="text-[11px] sm:text-[10px] font-mono-meta text-paper/60 uppercase tracking-widest block font-medium">
                       EMAIL INBOX
                     </span>
-                    <span className="font-display text-sm sm:text-base font-bold text-white group-hover:text-[#f26522]">
+                    <span className="font-display text-sm sm:text-base font-bold text-paper group-hover:text-orange-on-dark">
                       {SITE_SETTINGS.email}
                     </span>
                   </div>
                 </a>
 
-                <div className="flex items-center space-x-3 text-white/70 p-4 rounded-2xl bg-white/[0.02] border border-white/10">
-                  <div className="w-10 h-10 rounded-xl bg-white/[0.05] flex items-center justify-center text-white/60 shrink-0">
+                <div className="flex items-center space-x-3 text-paper/75 p-4 rounded-2xl bg-paper/[0.04] border border-paper/15">
+                  <div className="w-10 h-10 rounded-xl bg-paper/[0.06] flex items-center justify-center text-paper/70 shrink-0">
                     <MapPin className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-[11px] sm:text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-medium">
+                    <span className="text-[11px] sm:text-[10px] font-mono-meta text-paper/60 uppercase tracking-widest block font-medium">
                       LOCATION
                     </span>
-                    <span className="font-display text-xs sm:text-sm font-semibold text-white">
+                    <span className="font-display text-xs sm:text-sm font-semibold text-paper">
                       {SITE_SETTINGS.location}
                     </span>
                   </div>
@@ -153,8 +153,8 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
             </div>
 
             {/* Social Channels */}
-            <div className="space-y-3 pt-4 border-t border-white/10">
-              <span className="text-[11px] sm:text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
+            <div className="space-y-3 pt-4 border-t border-paper/15">
+              <span className="text-[11px] sm:text-[10px] font-mono-meta text-orange-on-dark uppercase tracking-widest block font-semibold">
                 SOCIAL &amp; PORTFOLIO LINKS
               </span>
               <div className="grid grid-cols-2 gap-2.5">
@@ -166,12 +166,12 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                       href={s.url}
                       {...(isExternal ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                       data-cursor-text="OPEN"
-                      className="min-h-[44px] p-3 rounded-xl bg-white/[0.02] border border-white/10 hover:border-[#f26522]/50 hover:bg-white/[0.04] transition-all flex items-center justify-between group"
+                      className="min-h-[44px] p-3 rounded-xl bg-paper/[0.04] border border-paper/15 hover:border-orange-on-dark/50 hover:bg-paper/[0.08] transition-colors flex items-center justify-between group"
                     >
-                      <span className="text-xs font-mono-meta text-white/75 group-hover:text-white">
+                      <span className="text-xs font-mono-meta text-paper/80 group-hover:text-paper">
                         {s.name}
                       </span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-white/30 group-hover:text-[#f26522] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+                      <ArrowUpRight className="w-3.5 h-3.5 text-paper/40 group-hover:text-orange-on-dark group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
                     </a>
                   );
                 })}
@@ -184,7 +184,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                 <button
                   type="button"
                   onClick={onOpenInquiry}
-                  className="text-xs font-mono-meta text-[#f26522] hover:text-white uppercase tracking-wider flex items-center space-x-1.5 transition-colors cursor-pointer"
+                  className="text-xs font-mono-meta text-orange-on-dark hover:text-paper uppercase tracking-wider flex items-center space-x-1.5 transition-colors cursor-pointer"
                 >
                   <span>Prefer guided project scope builder?</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
@@ -195,27 +195,27 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
 
           {/* Right Column: Friendly Contact Form */}
           <div className="lg:col-span-7">
-            <div className="p-5 sm:p-9 rounded-3xl bg-[#13131a] border border-white/10 shadow-2xl space-y-6 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-3 h-3 bg-[#f26522]" />
+            <div className="p-5 sm:p-9 rounded-3xl bg-paper/[0.04] border border-paper/15 space-y-6 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-3 h-3 bg-orange" />
 
               {isSubmitted ? (
                 <div className="text-center py-8 space-y-5 animate-fade-in">
-                  <div className="w-14 h-14 rounded-full bg-[#f26522]/20 border border-[#f26522] flex items-center justify-center text-[#f26522] mx-auto shadow-xl shadow-[#f26522]/25">
+                  <div className="w-14 h-14 rounded-full bg-orange-on-dark/20 border border-orange-on-dark flex items-center justify-center text-orange-on-dark mx-auto">
                     <CheckCircle2 className="w-7 h-7" />
                   </div>
                   <div className="space-y-1.5">
-                    <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase text-white">
+                    <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase text-paper">
                       Message Prepared!
                     </h3>
-                    <p className="text-xs sm:text-sm font-body text-white/75 max-w-md mx-auto leading-relaxed">
-                      Thank you, <strong className="text-white">{formData.name}</strong>. Your project brief is ready to send.
+                    <p className="text-xs sm:text-sm font-body text-paper/80 max-w-md mx-auto leading-relaxed">
+                      Thank you, <strong className="text-paper">{formData.name}</strong>. Your project brief is ready to send.
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
                     <a
                       href={generateMailtoUrl()}
-                      className="px-5 py-2.5 rounded-full bg-[#f26522] text-white hover:bg-white hover:text-[#08080a] font-display text-xs uppercase tracking-wider font-bold transition-all flex items-center space-x-2 shadow-md shadow-[#f26522]/20"
+                      className="px-5 py-2.5 rounded-full bg-orange text-on-orange hover:bg-paper hover:text-ink font-display text-xs uppercase tracking-wider font-bold transition-colors flex items-center space-x-2"
                     >
                       <Mail className="w-4 h-4" />
                       <span>Open in Email App</span>
@@ -225,7 +225,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                       href={generateWhatsAppUrl()}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="px-5 py-2.5 rounded-full bg-[#25D366]/20 border border-[#25D366]/40 hover:bg-[#25D366]/30 text-[#25D366] font-mono-meta text-xs uppercase tracking-wider transition-all flex items-center space-x-2"
+                      className="px-5 py-2.5 rounded-full bg-whatsapp/20 border border-whatsapp/40 hover:bg-whatsapp/30 text-whatsapp font-mono-meta text-xs uppercase tracking-wider transition-colors flex items-center space-x-2"
                     >
                       <MessageSquare className="w-4 h-4" />
                       <span>Send on WhatsApp</span>
@@ -234,9 +234,9 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                     <button
                       type="button"
                       onClick={handleCopyMessage}
-                      className="px-4 py-2.5 rounded-full bg-white/[0.05] border border-white/20 hover:border-[#f26522] text-white hover:text-[#f26522] font-mono-meta text-xs uppercase tracking-wider transition-all flex items-center space-x-2 cursor-pointer"
+                      className="px-4 py-2.5 rounded-full bg-paper/[0.06] border border-paper/20 hover:border-orange-on-dark text-paper hover:text-orange-on-dark font-mono-meta text-xs uppercase tracking-wider transition-colors flex items-center space-x-2 cursor-pointer"
                     >
-                      {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                      {copied ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4" />}
                       <span>{copied ? 'Copied Details!' : 'Copy Details'}</span>
                     </button>
                   </div>
@@ -253,7 +253,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                           message: '',
                         });
                       }}
-                      className="text-xs font-mono-meta text-white/50 hover:text-[#f26522] uppercase tracking-wider transition-colors cursor-pointer"
+                      className="text-xs font-mono-meta text-paper/60 hover:text-orange-on-dark uppercase tracking-wider transition-colors cursor-pointer"
                     >
                       Send Another Message
                     </button>
@@ -263,7 +263,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                 <form onSubmit={handleSubmit} className="space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div className="space-y-1.5">
-                      <label className="text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-widest text-white/60">
+                      <label className="text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-widest text-paper/70">
                         Your Name *
                       </label>
                       <input
@@ -272,12 +272,12 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                         placeholder="John Doe"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/12 focus:border-[#f26522] focus:outline-none text-white text-sm font-body transition-colors focus-visible:ring-1 focus-visible:ring-[#f26522]"
+                        className="w-full px-4 py-3 rounded-xl bg-paper/[0.05] border border-paper/15 focus:border-orange-on-dark focus:outline-none text-paper text-sm font-body transition-colors focus-visible:ring-1 focus-visible:ring-orange-on-dark"
                       />
                     </div>
 
                     <div className="space-y-1.5">
-                      <label className="text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-widest text-white/60">
+                      <label className="text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-widest text-paper/70">
                         Email or WhatsApp *
                       </label>
                       <input
@@ -286,19 +286,19 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                         placeholder="you@email.com or +880..."
                         value={formData.emailOrWhatsApp}
                         onChange={(e) => setFormData({ ...formData, emailOrWhatsApp: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/12 focus:border-[#f26522] focus:outline-none text-white text-sm font-body transition-colors focus-visible:ring-1 focus-visible:ring-[#f26522]"
+                        className="w-full px-4 py-3 rounded-xl bg-paper/[0.05] border border-paper/15 focus:border-orange-on-dark focus:outline-none text-paper text-sm font-body transition-colors focus-visible:ring-1 focus-visible:ring-orange-on-dark"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-widest text-white/60">
+                    <label className="text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-widest text-paper/70">
                       What do you need?
                     </label>
                     <select
                       value={formData.serviceNeed}
                       onChange={(e) => setFormData({ ...formData, serviceNeed: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-[#13131a] border border-white/12 focus:border-[#f26522] focus:outline-none text-white text-sm font-body transition-colors focus-visible:ring-1 focus-visible:ring-[#f26522]"
+                      className="w-full px-4 py-3 rounded-xl bg-ink border border-paper/15 focus:border-orange-on-dark focus:outline-none text-paper text-sm font-body transition-colors focus-visible:ring-1 focus-visible:ring-orange-on-dark"
                     >
                       <option value="Brand & Logo Design">Brand &amp; Logo Design</option>
                       <option value="Social Media Design">Social Media Design</option>
@@ -308,7 +308,7 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                   </div>
 
                   <div className="space-y-1.5">
-                    <label className="text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-widest text-white/60">
+                    <label className="text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-widest text-paper/70">
                       Tell me about your project
                     </label>
                     <textarea
@@ -317,14 +317,14 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
                       placeholder="Share your goals, requirements, or timeline..."
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-white/12 focus:border-[#f26522] focus:outline-none text-white text-sm font-body transition-colors resize-none focus-visible:ring-1 focus-visible:ring-[#f26522]"
+                      className="w-full px-4 py-3 rounded-xl bg-paper/[0.05] border border-paper/15 focus:border-orange-on-dark focus:outline-none text-paper text-sm font-body transition-colors resize-none focus-visible:ring-1 focus-visible:ring-orange-on-dark"
                     />
                   </div>
 
                   <MagneticButton
                     type="submit"
                     cursorText="SEND"
-                    className="w-full py-4 rounded-xl bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-widest font-bold transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg shadow-[#f26522]/30 cursor-pointer"
+                    className="w-full py-4 rounded-xl bg-orange hover:bg-paper text-on-orange hover:text-ink font-display text-xs uppercase tracking-widest font-bold transition-colors duration-300 flex items-center justify-center space-x-2 cursor-pointer"
                   >
                     <span>Send Message</span>
                     <Send className="w-4 h-4" />

@@ -26,31 +26,31 @@ export default function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative w-full py-24 sm:py-32 lg:py-36 px-5 sm:px-8 lg:px-16 bg-[#0d0d12] border-t border-white/5 select-none"
+      className="relative w-full py-24 sm:py-32 lg:py-36 px-5 sm:px-8 lg:px-16 bg-paper border-t border-line select-none"
       aria-label="What I Work With"
     >
       <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16">
         {/* Header Bar */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 border-b border-white/10 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 border-b border-line gap-6">
           <div>
             <div className="flex items-center space-x-3 mb-2">
-              <span className="font-mono-meta text-xs text-[#f26522] font-semibold tracking-widest">
+              <span className="font-mono-meta text-xs text-orange-text font-semibold tracking-widest">
                 02 // CAPABILITIES &amp; TOOLS
               </span>
-              <span className="text-white/20 text-xs">/</span>
-              <span className="font-mono-meta text-xs tracking-widest uppercase text-white/50">
+              <span className="text-ink-3 text-xs">/</span>
+              <span className="font-mono-meta text-xs tracking-widest uppercase text-ink-3">
                 WHAT I WORK WITH
               </span>
             </div>
             <RevealText
               as="h2"
-              className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white"
+              className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-ink"
             >
               What I Work With
             </RevealText>
           </div>
 
-          <p className="text-xs font-mono-meta text-white/60 uppercase tracking-wider max-w-xs">
+          <p className="text-xs font-mono-meta text-ink-2 uppercase tracking-wider max-w-xs">
             The skills and tools I use on client projects.
           </p>
         </div>
@@ -73,31 +73,31 @@ export default function SkillsSection() {
                 aria-controls={`skills-panel-${group.id}`}
                 onClick={() => setActiveTab(idx)}
                 data-cursor-text="DOMAIN"
-                className={`p-3 sm:p-5 rounded-2xl border text-left transition-all duration-250 cursor-pointer relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
+                className={`p-3 sm:p-5 rounded-2xl border text-left transition-all duration-250 cursor-pointer relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text ${
                   isActive
-                    ? 'bg-[#13131a] border-[#f26522] shadow-xl shadow-[#f26522]/15 -translate-y-0.5'
-                    : 'bg-white/[0.02] border-white/10 hover:border-white/25 hover:bg-white/[0.04]'
+                    ? 'bg-card border-ink -translate-y-0.5'
+                    : 'bg-paper-2 border-line hover:border-ink'
                 }`}
               >
                 {isActive && (
-                  <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-[#f26522]" aria-hidden="true" />
+                  <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-orange" aria-hidden="true" />
                 )}
 
                 <div className="flex items-center space-x-2 mb-2">
                   <div
                     className={`w-7 h-7 rounded-lg flex items-center justify-center ${
-                      isActive ? 'bg-[#f26522] text-white' : 'bg-white/[0.05] text-[#f26522]'
+                      isActive ? 'bg-orange text-on-orange' : 'bg-card text-orange-text border border-line'
                     }`}
                     aria-hidden="true"
                   >
                     {getGroupIcon(group.category)}
                   </div>
-                  <span className="font-mono-meta text-[11px] sm:text-[10px] tracking-widest text-white/40 uppercase font-semibold">
+                  <span className="font-mono-meta text-[11px] sm:text-[10px] tracking-widest text-ink-3 uppercase font-semibold">
                     0{idx + 1}
                   </span>
                 </div>
 
-                <h3 className="font-display text-xs sm:text-sm font-bold uppercase tracking-tight text-white">
+                <h3 className="font-display text-xs sm:text-sm font-bold uppercase tracking-tight text-ink">
                   {group.category}
                 </h3>
               </button>
@@ -112,7 +112,7 @@ export default function SkillsSection() {
           aria-labelledby={`skills-tab-${currentGroup.id}`}
           className="space-y-6"
         >
-          <p className="w-full text-xs font-mono-meta text-[#f26522] uppercase tracking-widest font-semibold leading-relaxed">
+          <p className="w-full text-xs font-mono-meta text-orange-text uppercase tracking-widest font-semibold leading-relaxed">
             {currentGroup.tagline}
           </p>
 
@@ -120,25 +120,25 @@ export default function SkillsSection() {
             {currentGroup.skills.map((skill, sIdx) => (
               <div
                 key={sIdx}
-                className="p-6 rounded-2xl bg-[#13131a] border border-white/10 hover:border-[#f26522]/50 transition-all duration-300 space-y-4 flex flex-col justify-between group"
+                className="p-6 rounded-2xl bg-card border border-line hover:border-ink transition-all duration-300 space-y-4 flex flex-col justify-between group"
               >
                 <div className="space-y-2">
                   <div className="flex items-center space-x-2">
-                    <Check className="w-4 h-4 text-[#f26522] flex-shrink-0" />
-                    <h4 className="font-display text-base font-bold text-white uppercase tracking-tight group-hover:text-[#f26522] transition-colors">
+                    <Check className="w-4 h-4 text-orange-text flex-shrink-0" />
+                    <h4 className="font-display text-base font-bold text-ink uppercase tracking-tight group-hover:text-orange-text transition-colors">
                       {skill.name}
                     </h4>
                   </div>
-                  <p className="text-xs font-body text-white/70 leading-relaxed pl-6">
+                  <p className="text-xs font-body text-ink-2 leading-relaxed pl-6">
                     {skill.description}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-white/5 pl-6 flex flex-wrap gap-1.5">
+                <div className="pt-3 border-t border-line pl-6 flex flex-wrap gap-1.5">
                   {skill.tools.map((tool, tIdx) => (
                     <span
                       key={tIdx}
-                      className="px-2.5 py-0.5 rounded-md bg-white/[0.04] border border-white/8 text-[11px] sm:text-[10px] font-mono-meta text-white/80"
+                      className="px-2.5 py-0.5 rounded-md bg-paper-2 border border-line text-[11px] sm:text-[10px] font-mono-meta text-ink-2"
                     >
                       {tool}
                     </span>

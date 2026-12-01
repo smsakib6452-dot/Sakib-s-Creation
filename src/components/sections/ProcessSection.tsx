@@ -11,31 +11,31 @@ export default function ProcessSection() {
   return (
     <section
       id="process"
-      className="relative w-full py-24 sm:py-32 lg:py-36 px-5 sm:px-8 lg:px-16 bg-[#08080a] border-t border-white/5 select-none"
+      className="relative w-full py-24 sm:py-32 lg:py-36 px-5 sm:px-8 lg:px-16 bg-paper border-t border-line select-none"
       aria-label="Creative Process"
     >
       <div className="max-w-7xl mx-auto space-y-16">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 border-b border-white/10 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between pb-8 border-b border-line gap-6">
           <div>
             <div className="flex items-center space-x-3 mb-2">
-              <span className="font-mono-meta text-xs text-[#f26522] font-semibold tracking-widest">
+              <span className="font-mono-meta text-xs text-orange-text font-semibold tracking-widest">
                 05 // WORKFLOW
               </span>
-              <span className="text-white/20 text-xs">/</span>
-              <span className="font-mono-meta text-xs tracking-widest uppercase text-white/50">
+              <span className="text-ink-3 text-xs">/</span>
+              <span className="font-mono-meta text-xs tracking-widest uppercase text-ink-3">
                 HOW WE WORK TOGETHER
               </span>
             </div>
             <RevealText
               as="h2"
-              className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-white"
+              className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold uppercase tracking-tight text-ink"
             >
               How it works
             </RevealText>
           </div>
 
-          <p className="text-xs font-mono-meta text-white/60 uppercase tracking-wider">
+          <p className="text-xs font-mono-meta text-ink-2 uppercase tracking-wider">
             Four simple steps from first message to final files.
           </p>
         </div>
@@ -58,26 +58,26 @@ export default function ProcessSection() {
                 aria-controls={`process-panel-${step.number}`}
                 onClick={() => setActiveStep(idx)}
                 data-cursor-text="STEP"
-                className={`p-3 sm:p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
+                className={`p-3 sm:p-4 rounded-2xl border text-left transition-all duration-200 cursor-pointer relative overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text ${
                   isActive
-                    ? 'bg-[#13131a] border-[#f26522] shadow-lg shadow-[#f26522]/15 -translate-y-0.5'
-                    : 'bg-white/[0.02] border-white/10 hover:border-white/20 hover:bg-white/[0.04]'
+                    ? 'bg-card border-ink -translate-y-0.5'
+                    : 'bg-paper-2 border-line hover:border-ink'
                 }`}
               >
                 {isActive && (
-                  <div className="absolute top-0 right-0 w-2 h-2 bg-[#f26522]" aria-hidden="true" />
+                  <div className="absolute top-0 right-0 w-2 h-2 bg-orange" aria-hidden="true" />
                 )}
 
                 <span
                   className={`font-mono-meta text-xs font-bold block mb-1 ${
-                    isActive ? 'text-[#f26522]' : 'text-white/30'
+                    isActive ? 'text-orange-text' : 'text-ink-4'
                   }`}
                 >
                   {step.number}
                 </span>
                 <span
                   className={`font-display text-xs sm:text-sm font-bold uppercase tracking-wider block ${
-                    isActive ? 'text-white' : 'text-white/60'
+                    isActive ? 'text-ink' : 'text-ink-2'
                   }`}
                 >
                   {step.phaseName}
@@ -93,39 +93,39 @@ export default function ProcessSection() {
             role="tabpanel"
             id={`process-panel-${PROCESS_STEPS[activeStep].number}`}
             aria-labelledby={`process-tab-${PROCESS_STEPS[activeStep].number}`}
-            className="p-5 sm:p-10 lg:p-14 rounded-3xl bg-[#13131a] border border-[#f26522]/30 shadow-2xl shadow-black/80 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative overflow-hidden"
+            className="p-5 sm:p-10 lg:p-14 rounded-3xl bg-card border border-line grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center relative overflow-hidden"
           >
-            <div className="absolute top-0 right-0 w-3 h-3 bg-[#f26522]" aria-hidden="true" />
+            <div className="absolute top-0 right-0 w-3 h-3 bg-orange" aria-hidden="true" />
 
             {/* Left Column: Narrative & Summary */}
             <div className="lg:col-span-7 space-y-5">
               <div className="flex items-center space-x-2">
-                <span className="px-3 py-1 rounded-full bg-[#f26522]/15 border border-[#f26522]/30 text-[#f26522] text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-wider font-bold">
+                <span className="px-3 py-1 rounded-full bg-paper-2 border border-line text-orange-text text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-wider font-bold">
                   PHASE {PROCESS_STEPS[activeStep].number} &bull; {PROCESS_STEPS[activeStep].phaseName}
                 </span>
               </div>
 
-              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-white">
+              <h3 className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold uppercase tracking-tight text-ink">
                 {PROCESS_STEPS[activeStep].title}
               </h3>
 
-              <p className="text-xs sm:text-sm text-[#f26522] font-mono-meta uppercase tracking-wider font-semibold">
+              <p className="text-xs sm:text-sm text-orange-text font-mono-meta uppercase tracking-wider font-semibold">
                 {PROCESS_STEPS[activeStep].shortSummary}
               </p>
 
-              <p className="text-sm font-body text-white/80 leading-relaxed">
+              <p className="text-sm font-body text-ink-2 leading-relaxed">
                 {PROCESS_STEPS[activeStep].description}
               </p>
 
               {/* Core activities */}
               <div className="space-y-2.5 pt-2">
-                <span className="text-[11px] sm:text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
+                <span className="text-[11px] sm:text-[10px] font-mono-meta text-orange-text uppercase tracking-widest block font-semibold">
                   WHAT HAPPENS
                 </span>
-                <div className="grid grid-cols-1 gap-2 text-xs font-mono-meta text-white/85">
+                <div className="grid grid-cols-1 gap-2 text-xs font-mono-meta text-ink">
                   {PROCESS_STEPS[activeStep].activities.map((act, aIdx) => (
                     <div key={aIdx} className="flex items-center space-x-2">
-                      <Check className="w-3.5 h-3.5 text-[#f26522] flex-shrink-0" />
+                      <Check className="w-3.5 h-3.5 text-orange-text flex-shrink-0" />
                       <span>{act}</span>
                     </div>
                   ))}
@@ -134,26 +134,26 @@ export default function ProcessSection() {
             </div>
 
             {/* Right Column: Deliverable & Tooling */}
-            <div className="lg:col-span-5 space-y-5 bg-white/[0.02] p-6 sm:p-8 rounded-2xl border border-white/8">
+            <div className="lg:col-span-5 space-y-5 bg-paper-2 p-6 sm:p-8 rounded-2xl border border-line">
               <div className="space-y-1.5">
-                <span className="text-[11px] sm:text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-medium">
+                <span className="text-[11px] sm:text-[10px] font-mono-meta text-ink-3 uppercase tracking-widest block font-medium">
                   RESULT
                 </span>
-                <div className="font-display text-base sm:text-lg font-bold text-[#f26522] uppercase">
+                <div className="font-display text-base sm:text-lg font-bold text-orange-text uppercase">
                   {PROCESS_STEPS[activeStep].keyOutcome}
                 </div>
               </div>
 
               {PROCESS_STEPS[activeStep].tools.length > 0 && (
-                <div className="space-y-2 pt-3 border-t border-white/10">
-                  <span className="text-[10px] font-mono-meta text-white/50 uppercase tracking-widest block font-medium">
+                <div className="space-y-2 pt-3 border-t border-line">
+                  <span className="text-[10px] font-mono-meta text-ink-3 uppercase tracking-widest block font-medium">
                     TOOLS USED
                   </span>
                   <div className="flex flex-wrap gap-1.5">
                     {PROCESS_STEPS[activeStep].tools.map((t, idx) => (
                       <span
                         key={idx}
-                        className="px-3 py-1 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono-meta text-white/85"
+                        className="px-3 py-1 rounded-full bg-card border border-line text-xs font-mono-meta text-ink"
                       >
                         {t}
                       </span>
@@ -162,12 +162,12 @@ export default function ProcessSection() {
                 </div>
               )}
 
-              <div className="pt-2 flex justify-between items-center text-xs font-mono-meta text-white/50">
+              <div className="pt-2 flex justify-between items-center text-xs font-mono-meta text-ink-3">
                 <span>PHASE {activeStep + 1} OF {PROCESS_STEPS.length}</span>
                 <button
                   type="button"
                   onClick={() => setActiveStep((prev) => (prev + 1) % PROCESS_STEPS.length)}
-                  className="text-[#f26522] hover:underline flex items-center space-x-1 font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] rounded px-1"
+                  className="text-orange-text hover:underline flex items-center space-x-1 font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text rounded px-1"
                 >
                   <span>Next Phase</span>
                   <ArrowRight className="w-3.5 h-3.5" />

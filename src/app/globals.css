@@ -1,39 +1,44 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #08080a;
-  --bg-secondary: #0d0d12;
-  --bg-card: #13131a;
-  --bg-glass: rgba(15, 15, 20, 0.75);
-  --bg-glass-hover: rgba(24, 24, 32, 0.88);
-  
-  --text-primary: #f4f4f7;
-  --text-secondary: #9a9aa8;
-  --text-muted: #5e5e6e;
-  
-  /* Official Brand Orange (#f26522) */
-  --orange-primary: #f26522;
-  --orange-light: #ff7d3b;
-  --orange-dark: #c4470d;
-  --orange-glow: rgba(242, 101, 34, 0.28);
-  
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-active: rgba(242, 101, 34, 0.45);
-  
-  --font-display: var(--font-syne), 'Syne', sans-serif;
-  --font-serif: var(--font-playfair), 'Playfair Display', serif;
-  --font-body: var(--font-plus-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-mono: var(--font-space-grotesk), 'Space Grotesk', monospace;
+  --paper: #F6F3EE;
+  --paper-2: #EDE6DC;
+  --card: #FFFFFF;
+  --line: #D9D2C7;
+  --ink: #1A1714;
+  --ink-2: #5C564F;
+  --ink-3: #665F57;
+  --ink-4: #948B80;
+  --orange: #E8571A;
+  --orange-text: #C2410C;
+  --orange-on-dark: #F26522;
+  --on-orange: #1A1714;
+  --success: #2F9E44;
+  --whatsapp: #25D366;
+
+  --font-display: var(--font-instrument), 'Instrument Serif', serif;
+  --font-serif: var(--font-instrument), 'Instrument Serif', serif;
+  --font-body: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+  --font-mono: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
 }
 
 @theme inline {
-  --color-bg-primary: var(--bg-primary);
-  --color-bg-secondary: var(--bg-secondary);
-  --color-bg-card: var(--bg-card);
-  --color-text-primary: var(--text-primary);
-  --color-text-secondary: var(--text-secondary);
-  --color-orange: var(--orange-primary);
-  --color-orange-light: var(--orange-light);
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-orange: var(--orange);
+  --color-orange-text: var(--orange-text);
+  --color-orange-on-dark: var(--orange-on-dark);
+  --color-on-orange: var(--on-orange);
+  --color-success: var(--success);
+  --color-whatsapp: var(--whatsapp);
+
+  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
   --font-display: var(--font-display);
   --font-serif: var(--font-serif);
   --font-body: var(--font-body);
@@ -41,8 +46,8 @@
 }
 
 html {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: var(--paper);
+  color: var(--ink);
   font-family: var(--font-body);
   scroll-behavior: auto !important; /* Lenis handles smooth scrolling */
   overflow-x: hidden;
@@ -52,8 +57,9 @@ html {
 }
 
 body {
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
   overflow-x: hidden;
   position: relative;
   min-height: 100vh;
@@ -67,14 +73,14 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #08080a;
+  background: var(--paper);
 }
 ::-webkit-scrollbar-thumb {
-  background: #242430;
+  background: var(--line);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #f26522;
+  background: var(--ink-3);
 }
 
 /* Lenis recommended CSS */
@@ -96,78 +102,6 @@ html.lenis, html.lenis body {
 
 .lenis.lenis-scrolling iframe {
   pointer-events: none;
-}
-
-/* Film Grain Texture Overlay */
-.film-grain {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  pointer-events: none;
-  z-index: 999;
-  opacity: 0.034;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-/* Ambient Radial Glows in Brand Orange */
-.ambient-glow-top {
-  position: absolute;
-  top: -20%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80vw;
-  height: 60vh;
-  background: radial-gradient(circle at center, rgba(242, 101, 34, 0.09) 0%, rgba(8, 8, 10, 0) 70%);
-  filter: blur(90px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.ambient-glow-bottom {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 60vw;
-  height: 50vh;
-  background: radial-gradient(circle at center, rgba(242, 101, 34, 0.05) 0%, rgba(8, 8, 10, 0) 70%);
-  filter: blur(100px);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* Glassmorphism Utilities */
-.glass-panel {
-  background: var(--bg-glass);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--border-subtle);
-}
-
-.glass-panel-hover {
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.glass-panel-hover:hover {
-  background: var(--bg-glass-hover);
-  border-color: var(--border-active);
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
-}
-
-/* Mask & Text Reveal Classes */
-.text-mask {
-  overflow: hidden;
-  display: block;
-}
-
-.text-mask-inner {
-  display: block;
-  transform: translateY(115%);
-  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.text-mask-revealed .text-mask-inner {
-  transform: translateY(0%);
 }
 
 /* Typography styles */
@@ -223,46 +157,6 @@ html.lenis, html.lenis body {
   animation: beaconPulse 2.4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
-/* Subtle float for hero system card */
-@keyframes floatSubtle {
-  0%, 100% {
-    transform: translate3d(0, 0px, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
-  }
-}
-
-/* Precision Vector Guide Line Utility */
-.precision-guide {
-  position: relative;
-}
-.precision-guide::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 1px;
-  background: linear-gradient(180deg, transparent, rgba(242, 101, 34, 0.3), transparent);
-}
-
-/* Custom Cursor Behavior */
-@media (hover: hover) and (pointer: fine) {
-  body.has-custom-cursor {
-    cursor: default;
-  }
-  body.has-custom-cursor a,
-  body.has-custom-cursor button,
-  body.has-custom-cursor [role="button"] {
-    cursor: pointer;
-  }
-  body.has-custom-cursor input,
-  body.has-custom-cursor textarea,
-  body.has-custom-cursor select {
-    cursor: text !important;
-  }
-}
-
 /* Prefers Reduced Motion Fallback */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -272,8 +166,5 @@ html.lenis, html.lenis body {
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
-  }
-  .text-mask-inner {
-    transform: none !important;
   }
 }

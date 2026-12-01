@@ -1,33 +1,19 @@
 import type { Metadata } from 'next';
-import { Syne, Playfair_Display, Plus_Jakarta_Sans, Space_Grotesk } from 'next/font/google';
+import { Instrument_Serif, Plus_Jakarta_Sans } from 'next/font/google';
 import './globals.css';
 
-const syne = Syne({
+const instrumentSerif = Instrument_Serif({
   subsets: ['latin'],
-  weight: ['400', '600', '700', '800'],
-  variable: '--font-syne',
-  display: 'swap',
-});
-
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '600', '700', '900'],
+  weight: '400',
   style: ['normal', 'italic'],
-  variable: '--font-playfair',
+  variable: '--font-instrument',
   display: 'swap',
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700'],
-  variable: '--font-plus-jakarta',
-  display: 'swap',
-});
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-space-grotesk',
+  weight: ['400', '500', '600'],
+  variable: '--font-jakarta',
   display: 'swap',
 });
 
@@ -141,11 +127,11 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${syne.variable} ${playfair.variable} ${plusJakarta.variable} ${spaceGrotesk.variable} dark`}
+      className={`${instrumentSerif.variable} ${plusJakarta.variable}`}
     >
       <body
         suppressHydrationWarning
-        className="bg-[#08080a] text-[#f4f4f7] antialiased selection:bg-[#f26522] selection:text-white min-h-screen"
+        className="bg-paper text-ink antialiased selection:bg-orange selection:text-on-orange min-h-screen"
       >
         {/* Deterministic Structured Data for Search Engines (Person + WebSite) */}
         <script
@@ -153,8 +139,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
 
-        {/* Subtle Film Grain Noise Texture */}
-        <div className="film-grain" aria-hidden="true" />
         {children}
       </body>
     </html>

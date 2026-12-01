@@ -2,7 +2,6 @@
 
 import React, { useState } from 'react';
 import SmoothScrollProvider from '@/components/common/SmoothScrollProvider';
-import CustomCursor from '@/components/common/CustomCursor';
 import ScrollProgress from '@/components/common/ScrollProgress';
 import Navbar from '@/components/common/Navbar';
 
@@ -43,11 +42,8 @@ export default function Home() {
       {/* Top Scroll Progress Indicator */}
       <ScrollProgress />
 
-      {/* Custom Physics Cursor for Desktop */}
-      <CustomCursor />
-
       {/* Main Page Content */}
-      <main className="relative min-h-screen bg-[#08080a] text-[#f4f4f7] overflow-hidden">
+      <main className="relative min-h-screen bg-paper text-ink overflow-hidden">
         {/* Floating Minimal Navigation Bar */}
         <Navbar onOpenInquiry={() => openInquiry()} />
 

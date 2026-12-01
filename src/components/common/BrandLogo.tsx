@@ -22,15 +22,15 @@ export default function BrandLogo({
       {/* Official Typography Lockup */}
       <div className="flex flex-col justify-center items-start">
         <div className="flex items-center space-x-1 xs:space-x-1.5 leading-none w-full justify-start whitespace-nowrap">
-          <span className="font-display font-extrabold text-xs xs:text-sm sm:text-base tracking-[0.12em] xs:tracking-[0.14em] uppercase text-white group-hover:text-white transition-colors">
+          <span className="font-display font-extrabold text-xs xs:text-sm sm:text-base tracking-[0.12em] xs:tracking-[0.14em] uppercase text-ink group-hover:text-ink transition-colors">
             SAKIB&apos;S
           </span>
-          <span className="font-display font-extrabold text-xs xs:text-sm sm:text-base tracking-[0.12em] xs:tracking-[0.14em] uppercase text-[#f26522] group-hover:text-[#ff7d3b] transition-colors">
+          <span className="font-display font-extrabold text-xs xs:text-sm sm:text-base tracking-[0.12em] xs:tracking-[0.14em] uppercase text-orange-text group-hover:text-orange-text transition-colors">
             CREATION
           </span>
         </div>
         {showTagline && (
-          <span className="hidden sm:block w-full text-left sm:text-[9px] font-mono-meta tracking-[0.16em] text-white/50 group-hover:text-[#f26522] uppercase mt-1 leading-none font-medium transition-colors whitespace-nowrap">
+          <span className="hidden sm:block w-full text-left sm:text-[9px] font-mono-meta tracking-[0.16em] text-ink-3 group-hover:text-orange-text uppercase mt-1 leading-none font-medium transition-colors whitespace-nowrap">
             Where Creativity Meets Precision
           </span>
         )}

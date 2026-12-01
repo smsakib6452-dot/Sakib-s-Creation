@@ -189,14 +189,14 @@ export default function ProjectInquiryModal({
       <div
         ref={modalRef}
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-2xl h-full bg-[#0d0d12] border-l border-white/15 p-6 sm:p-10 lg:p-12 overflow-y-auto flex flex-col justify-between shadow-2xl shadow-black animate-slide-in-right"
+        className="w-full max-w-2xl h-full bg-paper border-l border-line p-6 sm:p-10 lg:p-12 overflow-y-auto flex flex-col justify-between animate-slide-in-right"
       >
         {/* Top Bar */}
         <div>
-          <div className="flex items-center justify-between pb-6 border-b border-white/10">
+          <div className="flex items-center justify-between pb-6 border-b border-line">
             <div className="flex items-center space-x-2.5">
-              <span className="w-2 h-2 rounded-full bg-[#f26522]" />
-              <span className="font-mono-meta text-xs tracking-widest text-[#f26522] uppercase font-semibold">
+              <span className="w-2 h-2 rounded-full bg-orange" />
+              <span className="font-mono-meta text-xs tracking-widest text-orange-text uppercase font-semibold">
                 START A PROJECT // {SITE_SETTINGS.brandName}
               </span>
             </div>
@@ -206,7 +206,7 @@ export default function ProjectInquiryModal({
               type="button"
               onClick={onClose}
               data-cursor-text="CLOSE"
-              className="w-10 h-10 rounded-full border border-white/20 flex items-center justify-center text-white/70 hover:text-white hover:border-[#f26522] transition-colors bg-[#13131a] cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
+              className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-ink-2 hover:text-ink hover:border-ink transition-colors bg-card cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
@@ -217,22 +217,22 @@ export default function ProjectInquiryModal({
           <div className="py-6 sm:py-8">
             {isSuccess ? (
               <div className="py-8 text-center space-y-6 animate-fade-in">
-                <div className="w-14 h-14 rounded-full bg-[#f26522]/20 border border-[#f26522] flex items-center justify-center mx-auto text-[#f26522] shadow-xl shadow-[#f26522]/25">
+                <div className="w-14 h-14 rounded-full bg-paper-2 border border-orange flex items-center justify-center mx-auto text-orange-text">
                   <Send className="w-6 h-6" />
                 </div>
 
                 <div className="space-y-1.5">
-                  <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+                  <h3 className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-ink">
                     ONE LAST STEP
                   </h3>
-                  <p className="text-xs sm:text-sm font-body text-white/75 max-w-md mx-auto leading-relaxed">
-                    Thanks, <strong className="text-white">{name}</strong>. Your message isn&apos;t sent yet &mdash; tap WhatsApp or Email below to send it to me.
+                  <p className="text-xs sm:text-sm font-body text-ink-2 max-w-md mx-auto leading-relaxed">
+                    Thanks, <strong className="text-ink">{name}</strong>. Your message isn&apos;t sent yet &mdash; tap WhatsApp or Email below to send it to me.
                   </p>
                 </div>
 
                 {/* Direct Actions */}
-                <div className="p-5 rounded-2xl bg-white/[0.02] border border-white/10 space-y-3 text-left max-w-md mx-auto">
-                  <span className="text-[11px] sm:text-[10px] font-mono-meta text-[#f26522] uppercase tracking-widest block font-semibold">
+                <div className="p-5 rounded-2xl bg-card border border-line space-y-3 text-left max-w-md mx-auto">
+                  <span className="text-[11px] sm:text-[10px] font-mono-meta text-orange-text uppercase tracking-widest block font-semibold">
                     TRANSMISSION OPTIONS
                   </span>
 
@@ -240,7 +240,7 @@ export default function ProjectInquiryModal({
                     href={generateWhatsAppLink()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full p-3 rounded-xl bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-wider font-bold transition-all flex items-center justify-center space-x-2 text-center shadow-md shadow-[#f26522]/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="w-full p-3 rounded-xl bg-orange hover:bg-ink text-on-orange hover:text-paper font-display text-xs uppercase tracking-wider font-bold transition-colors flex items-center justify-center space-x-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
                   >
                     <MessageSquare className="w-4 h-4" />
                     <span>Send on WhatsApp</span>
@@ -249,7 +249,7 @@ export default function ProjectInquiryModal({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <a
                       href={generateMailtoLink()}
-                      className="p-3 rounded-xl bg-white/[0.05] border border-white/15 hover:border-[#f26522] text-white hover:text-[#f26522] font-mono-meta text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
+                      className="p-3 rounded-xl bg-paper-2 border border-line hover:border-ink text-ink hover:text-orange-text font-mono-meta text-xs uppercase tracking-wider transition-colors flex items-center justify-center space-x-2 text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
                     >
                       <Mail className="w-4 h-4" />
                       <span>Open in Email</span>
@@ -258,9 +258,9 @@ export default function ProjectInquiryModal({
                     <button
                       type="button"
                       onClick={handleCopyBrief}
-                      className="p-3 rounded-xl bg-white/[0.05] border border-white/15 hover:border-[#f26522] text-white hover:text-[#f26522] font-mono-meta text-xs uppercase tracking-wider transition-all flex items-center justify-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522]"
+                      className="p-3 rounded-xl bg-paper-2 border border-line hover:border-ink text-ink hover:text-orange-text font-mono-meta text-xs uppercase tracking-wider transition-colors flex items-center justify-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
                     >
-                      {copied ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                      {copied ? <Check className="w-4 h-4 text-success" /> : <Copy className="w-4 h-4" />}
                       <span>{copied ? 'Copied Details!' : 'Copy Details'}</span>
                     </button>
                   </div>
@@ -276,7 +276,7 @@ export default function ProjectInquiryModal({
                       setPhone('');
                       setProjectBrief('');
                     }}
-                    className="text-xs font-mono-meta text-white/50 hover:text-[#f26522] uppercase tracking-wider transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] rounded-md px-2 py-1"
+                    className="text-xs font-mono-meta text-ink-3 hover:text-orange-text uppercase tracking-wider transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text rounded-md px-2 py-1"
                   >
                     Start Another Inquiry
                   </button>
@@ -285,17 +285,17 @@ export default function ProjectInquiryModal({
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6 sm:space-y-7">
                 <div className="space-y-1.5">
-                  <h2 id="inquiry-title" className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-white">
+                  <h2 id="inquiry-title" className="font-display text-2xl sm:text-3xl font-bold uppercase tracking-tight text-ink">
                     Let&apos;s Work Together
                   </h2>
-                  <p className="text-xs sm:text-sm font-body text-white/70">
+                  <p className="text-xs sm:text-sm font-body text-ink-2">
                     Tell me a little about your project and I&apos;ll get back to you on WhatsApp or email.
                   </p>
                 </div>
 
                 {/* Service Selection Chips */}
                 <div className="space-y-2.5">
-                  <span className="text-[11px] sm:text-[10px] font-mono-meta tracking-widest uppercase text-[#f26522] block font-semibold">
+                  <span className="text-[11px] sm:text-[10px] font-mono-meta tracking-widest uppercase text-orange-text block font-semibold">
                     01 // REQUIRED SERVICES
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -307,10 +307,10 @@ export default function ProjectInquiryModal({
                           type="button"
                           onClick={() => toggleService(service)}
                           data-cursor-text="SELECT"
-                          className={`px-3.5 py-2 rounded-xl text-xs font-mono-meta tracking-wider transition-all duration-200 flex items-center space-x-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f26522] ${
+                          className={`px-3.5 py-2 rounded-xl text-xs font-mono-meta tracking-wider transition-colors duration-200 flex items-center space-x-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text ${
                             isSelected
-                              ? 'bg-[#f26522] text-white font-bold shadow-md shadow-[#f26522]/20'
-                              : 'bg-white/[0.04] border border-white/10 text-white/80 hover:border-white/30 hover:bg-white/[0.08]'
+                              ? 'bg-orange text-on-orange font-bold'
+                              : 'bg-card border border-line text-ink-2 hover:border-ink hover:text-ink'
                           }`}
                         >
                           {isSelected && <Check className="w-3.5 h-3.5" />}
@@ -323,13 +323,13 @@ export default function ProjectInquiryModal({
 
                 {/* Contact Fields */}
                 <div className="space-y-3.5">
-                  <span className="text-[11px] sm:text-[10px] font-mono-meta tracking-widest uppercase text-[#f26522] block font-semibold">
+                  <span className="text-[11px] sm:text-[10px] font-mono-meta tracking-widest uppercase text-orange-text block font-semibold">
                     02 // YOUR INFORMATION
                   </span>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                     <div className="space-y-1">
-                      <label className="block text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-wider text-white/70">
+                      <label className="block text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-wider text-ink-2">
                         Name *
                       </label>
                       <input
@@ -338,12 +338,12 @@ export default function ProjectInquiryModal({
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="Your Name"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-xs font-body focus:outline-none focus:border-[#f26522] transition-colors focus-visible:ring-1 focus-visible:ring-[#f26522]"
+                        className="w-full px-4 py-2.5 rounded-xl bg-card border border-line text-ink text-xs font-body focus:outline-none focus:border-ink transition-colors focus-visible:ring-1 focus-visible:ring-ink"
                       />
                     </div>
 
                     <div className="space-y-1">
-                      <label className="block text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-wider text-white/70">
+                      <label className="block text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-wider text-ink-2">
                         Email Address *
                       </label>
                       <input
@@ -352,13 +352,13 @@ export default function ProjectInquiryModal({
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@domain.com"
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-xs font-body focus:outline-none focus:border-[#f26522] transition-colors focus-visible:ring-1 focus-visible:ring-[#f26522]"
+                        className="w-full px-4 py-2.5 rounded-xl bg-card border border-line text-ink text-xs font-body focus:outline-none focus:border-ink transition-colors focus-visible:ring-1 focus-visible:ring-ink"
                       />
                     </div>
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-[10px] font-mono-meta uppercase tracking-wider text-white/70">
+                    <label className="block text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-wider text-ink-2">
                       WhatsApp / Phone (Optional)
                     </label>
                     <input
@@ -366,12 +366,12 @@ export default function ProjectInquiryModal({
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+880 / WhatsApp number"
-                      className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-xs font-body focus:outline-none focus:border-[#f26522] transition-colors focus-visible:ring-1 focus-visible:ring-[#f26522]"
+                      className="w-full px-4 py-2.5 rounded-xl bg-card border border-line text-ink text-xs font-body focus:outline-none focus:border-ink transition-colors focus-visible:ring-1 focus-visible:ring-ink"
                     />
                   </div>
 
                   <div className="space-y-1">
-                    <label className="block text-[10px] font-mono-meta uppercase tracking-wider text-white/70">
+                    <label className="block text-[11px] sm:text-[10px] font-mono-meta uppercase tracking-wider text-ink-2">
                       Project Details &amp; Goals
                     </label>
                     <textarea
@@ -379,7 +379,7 @@ export default function ProjectInquiryModal({
                       value={projectBrief}
                       onChange={(e) => setProjectBrief(e.target.value)}
                       placeholder="Share your goals, brand requirements, timeline expectations..."
-                      className="w-full px-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/15 text-white text-xs font-body focus:outline-none focus:border-[#f26522] transition-colors resize-none focus-visible:ring-1 focus-visible:ring-[#f26522]"
+                      className="w-full px-4 py-2.5 rounded-xl bg-card border border-line text-ink text-xs font-body focus:outline-none focus:border-ink transition-colors resize-none focus-visible:ring-1 focus-visible:ring-ink"
                     />
                   </div>
                 </div>
@@ -388,7 +388,7 @@ export default function ProjectInquiryModal({
                   type="submit"
                   disabled={isSubmitting}
                   data-cursor-text="SUBMIT"
-                  className="w-full py-3.5 rounded-xl bg-[#f26522] hover:bg-white text-white hover:text-[#08080a] font-display text-xs uppercase tracking-widest font-bold transition-all duration-300 flex items-center justify-center space-x-2 shadow-xl shadow-[#f26522]/25 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="w-full py-3.5 rounded-xl bg-orange hover:bg-ink text-on-orange hover:text-paper font-display text-xs uppercase tracking-widest font-bold transition-colors duration-300 flex items-center justify-center space-x-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
                 >
                   {isSubmitting ? (
                     <span>Processing Details...</span>
@@ -405,15 +405,15 @@ export default function ProjectInquiryModal({
         </div>
 
         {/* Bottom Drawer Footer */}
-        <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono-meta text-white/50">
+        <div className="pt-5 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] font-mono-meta text-ink-3">
           <a
             href={`mailto:${SITE_SETTINGS.email}`}
-            className="text-white/70 hover:text-[#f26522] transition-colors flex items-center space-x-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#f26522] rounded px-1"
+            className="text-ink-2 hover:text-orange-text transition-colors flex items-center space-x-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-orange-text rounded px-1"
           >
-            <Mail className="w-3.5 h-3.5 text-[#f26522]" />
+            <Mail className="w-3.5 h-3.5 text-orange-text" />
             <span>{SITE_SETTINGS.email}</span>
           </a>
-          <span className="text-[#f26522] font-semibold">Direct Response &bull; 24-48 Hours</span>
+          <span className="text-orange-text font-semibold">Direct Response &bull; 24-48 Hours</span>
         </div>
       </div>
     </div>
