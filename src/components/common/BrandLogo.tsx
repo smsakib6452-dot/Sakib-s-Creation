@@ -12,8 +12,9 @@ interface BrandLogoProps {
 export default function BrandLogo({
   className = '',
   symbolSize = 34,
-  showTagline = true,
+  showTagline: _showTagline = false,
 }: BrandLogoProps) {
+  void _showTagline;
   return (
     <div className={`flex items-center space-x-2 xs:space-x-2.5 sm:space-x-3 select-none group cursor-pointer justify-start shrink-0 ${className}`}>
       {/* Authentic SAKIB'S CREATION Monogram */}
@@ -29,11 +30,6 @@ export default function BrandLogo({
             Creation
           </span>
         </div>
-        {showTagline && (
-          <span className="hidden sm:block w-full text-left sm:text-[9px] font-mono-meta tracking-[0.16em] text-ink-3 group-hover:text-orange-text uppercase mt-1 leading-none font-medium transition-colors whitespace-nowrap">
-            Where Creativity Meets Precision
-          </span>
-        )}
       </div>
     </div>
   );

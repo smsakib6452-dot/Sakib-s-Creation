@@ -1,169 +1,160 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { SERVICES } from '@/data/content';
-import { ArrowRight, Check, Send } from 'lucide-react';
-import MagneticButton from '../common/MagneticButton';
-import RevealText from '../common/RevealText';
+import { Check, ChevronDown } from 'lucide-react';
 
 interface ServicesShowcaseProps {
   onOpenInquiry: (serviceTitle?: string) => void;
 }
 
 export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProps) {
-  const [activeService, setActiveService] = useState<number>(0);
+  const [activeService, setActiveService] = useState<number | null>(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      requestAnimationFrame(() => setIsVisible(true));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setIsVisible(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.1 }
+    );
+
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  const handleToggle = (idx: number) => {
+    setActiveService((prev) => (prev === idx ? null : idx));
+  };
 
   return (
     <section
       id="services"
-      className="relative w-full py-24 sm:py-32 lg:py-36 px-5 sm:px-8 lg:px-16 bg-paper border-t border-line select-none"
-      aria-label="Services &amp; Scope"
+      ref={sectionRef}
+      className="relative w-full py-[72px] md:py-32 px-5 sm:px-8 lg:px-10 bg-paper border-t border-line"
+      aria-label="Services"
     >
-      <div className="max-w-7xl mx-auto space-y-16">
-        {/* Header Bar */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between pb-8 border-b border-line gap-4">
-          <div>
-            <div className="flex items-center space-x-3 mb-2">
-              <span className="font-mono-meta text-xs text-orange-text font-semibold tracking-widest">
-                04 // SERVICES
-              </span>
-              <span className="text-ink-3 text-xs">/</span>
-              <span className="font-mono-meta text-xs tracking-widest uppercase text-ink-3">
-                WHAT I CAN DO FOR YOU
-              </span>
-            </div>
-            <RevealText
-              as="h2"
-              className="font-display text-3xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.02em] text-ink"
-            >
-              Services
-            </RevealText>
-          </div>
+      <div
+        className={`max-w-[1240px] mx-auto space-y-12 md:space-y-16 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+        }`}
+      >
+        {/* Left-Aligned Section Heading */}
+        <h2 className="font-display font-normal text-[44px] md:text-[80px] leading-[1.0] tracking-[-0.02em] text-ink">
+          What I can do <span className="italic text-orange-text">for you</span>
+        </h2>
 
-          <p className="text-xs font-mono-meta text-ink-2 uppercase tracking-wider">
-            Tap a service to see what&apos;s included.
-          </p>
-        </div>
-
-        {/* Services Accordion List */}
-        <div className="space-y-4">
+        {/* Divided Services List Rows */}
+        <div className="border-y border-line divide-y divide-line">
           {SERVICES.map((service, idx) => {
-            const isActive = activeService === idx;
+            const isOpen = activeService === idx;
+            const buttonId = `service-toggle-${service.id}`;
+            const panelId = `service-panel-${service.id}`;
 
             return (
-              <div
-                key={service.id}
-                className={`rounded-2xl border p-6 sm:p-8 lg:p-9 transition-all duration-250 relative overflow-hidden ${
-                  isActive
-                    ? 'border-ink bg-card'
-                    : 'border-line bg-paper-2 hover:border-ink'
-                }`}
-              >
-                {isActive && (
-                  <div className="absolute top-0 right-0 w-2.5 h-2.5 bg-orange" aria-hidden="true" />
-                )}
-
-                {/* Interactive Accordion Trigger Button */}
-                <button
-                  type="button"
-                  id={`service-header-${service.id}`}
-                  aria-expanded={isActive}
-                  aria-controls={`service-panel-${service.id}`}
-                  onClick={() => setActiveService(isActive ? -1 : idx)}
-                  data-cursor-text="SERVICE"
-                  className="w-full text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text rounded-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4"
-                >
-                  <div className="flex items-baseline space-x-5 sm:space-x-6">
-                    <span
-                      className={`font-mono-meta text-base sm:text-xl font-bold transition-colors ${
-                        isActive ? 'text-orange-text' : 'text-ink-4'
-                      }`}
-                    >
+              <div key={service.id} className="py-7 md:py-9">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
+                  {/* Numeral + Title */}
+                  <div className="md:col-span-5 flex items-baseline gap-4 md:gap-5">
+                    <span className="font-display font-normal text-[40px] leading-none text-ink-4 shrink-0">
                       {service.number}
                     </span>
-
-                    <div className="space-y-1">
-                      <span className="text-[11px] sm:text-[10px] font-mono-meta tracking-widest uppercase text-orange-text block font-semibold">
-                        {service.category}
-                      </span>
-                      <h3 className="font-display text-xl sm:text-2xl lg:text-3xl font-normal tracking-[-0.01em] text-ink">
-                        {service.title}
-                      </h3>
-                      <p className="text-xs sm:text-sm text-ink-2 font-body">
-                        {service.tagline}
-                      </p>
-                    </div>
+                    <h3 className="font-display font-normal text-[32px] leading-[1.08] tracking-[-0.01em] text-ink">
+                      {service.title}
+                    </h3>
                   </div>
 
-                  <div className="flex items-center space-x-4">
-                    <div
-                      className={`w-9 h-9 rounded-full border flex items-center justify-center transition-transform duration-250 ${
-                        isActive
-                          ? 'border-orange bg-orange text-on-orange rotate-90'
-                          : 'border-line text-ink'
-                      }`}
-                      aria-hidden="true"
+                  {/* One-Line Summary + Toggle */}
+                  <div className="md:col-span-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <p className="font-body text-base text-ink-2 leading-[1.6] max-w-[460px]">
+                      {service.tagline}
+                    </p>
+
+                    <button
+                      id={buttonId}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => handleToggle(idx)}
+                      className="min-h-[44px] inline-flex items-center gap-1.5 font-body text-sm font-semibold text-ink hover:text-orange-text transition-colors cursor-pointer shrink-0 self-start sm:self-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text rounded-md px-1"
                     >
-                      <ArrowRight className="w-4 h-4" />
-                    </div>
+                      <span>What you get</span>
+                      <ChevronDown
+                        className={`w-4 h-4 transition-transform duration-200 motion-reduce:transition-none ${
+                          isOpen ? 'rotate-180' : 'rotate-0'
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
                   </div>
-                </button>
+                </div>
 
-                {/* Expanded Details Panel */}
-                {isActive && (
+                {/* Expandable Details */}
+                {isOpen && (
                   <div
-                    id={`service-panel-${service.id}`}
+                    id={panelId}
                     role="region"
-                    aria-labelledby={`service-header-${service.id}`}
-                    className="mt-8 pt-8 border-t border-line grid grid-cols-1 lg:grid-cols-12 gap-8 animate-fade-in"
+                    aria-labelledby={buttonId}
+                    className="mt-6 pt-5 border-t border-line/60 md:pl-[calc(41.6667%+1.333rem)] space-y-4"
                   >
-                    <div className="lg:col-span-6 space-y-5">
-                      <p className="text-ink-2 text-xs sm:text-sm font-body leading-relaxed">
-                        {service.description}
-                      </p>
-
-                      <div className="p-4 rounded-xl bg-paper-2 border border-line space-y-1">
-                        <span className="text-[11px] sm:text-[10px] font-mono-meta text-orange-text uppercase tracking-widest block font-semibold">
-                          TYPICAL WORKFLOW
-                        </span>
-                        <p className="text-xs font-mono-meta text-ink">
-                          {service.processSnippet}
-                        </p>
-                      </div>
-
-                      <div className="pt-2">
-                        <MagneticButton
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            onOpenInquiry(service.title);
-                          }}
-                          cursorText="INQUIRE"
-                          className="px-6 py-3 rounded-full bg-orange hover:bg-ink text-on-orange hover:text-paper font-body text-xs font-semibold transition-colors flex items-center space-x-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text cursor-pointer"
+                    <ul className="space-y-2.5">
+                      {service.deliverables.map((del, dIdx) => (
+                        <li
+                          key={dIdx}
+                          className="flex items-start gap-2.5 font-body text-sm sm:text-base text-ink-2"
                         >
-                          <span>Request this service</span>
-                          <Send className="w-3.5 h-3.5" />
-                        </MagneticButton>
-                      </div>
-                    </div>
+                          <Check
+                            className="w-4 h-4 text-orange-text shrink-0 mt-1"
+                            aria-hidden="true"
+                          />
+                          <span>{del}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                    <div className="lg:col-span-6 space-y-3 bg-paper-2 p-6 rounded-2xl border border-line">
-                      <span className="font-mono-meta text-[11px] sm:text-[10px] text-orange-text tracking-widest uppercase block mb-1 font-semibold">
-                        WHAT YOU GET
-                      </span>
-                      <div className="grid grid-cols-1 gap-2.5 text-xs font-mono-meta text-ink">
-                        {service.deliverables.map((del, dIdx) => (
-                          <div key={dIdx} className="flex items-center space-x-2.5">
-                            <Check className="w-4 h-4 text-orange-text flex-shrink-0" />
-                            <span>{del}</span>
-                          </div>
-                        ))}
+                    <p className="font-body text-sm text-ink-3 max-w-[680px]">
+                      How it goes: {service.processSnippet}
+                    </p>
+
+                    {service.id === 'srv-03' && (
+                      <div className="pt-1">
+                        <a
+                          href="#work"
+                          className="min-h-[44px] inline-flex items-center font-body text-sm font-semibold text-ink hover:text-orange-text hover:underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text rounded-md"
+                        >
+                          See websites I built &rarr;
+                        </a>
                       </div>
-                    </div>
+                    )}
                   </div>
                 )}
               </div>
             );
           })}
+        </div>
+
+        {/* Single Outline Pill CTA */}
+        <div>
+          <button
+            type="button"
+            onClick={() => onOpenInquiry()}
+            className="h-[52px] px-[26px] rounded-full border border-ink bg-transparent hover:bg-paper-2 text-ink font-body text-[15px] font-semibold transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
+          >
+            Ask about a project
+          </button>
         </div>
       </div>
     </section>

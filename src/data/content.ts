@@ -13,7 +13,7 @@ import {
 
 export const SITE_SETTINGS: SiteSettings = {
   brandName: "Sakib's Creation",
-  tagline: 'Where Creativity Meets Precision',
+  tagline: 'From sketch to launch',
   heroHeadline: 'I design brands and build websites for growing businesses.',
   heroSubtitle: 'Brand design • Social media design • Web design & development',
   heroDescription:

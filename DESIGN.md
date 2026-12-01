@@ -98,7 +98,7 @@ Rules
 - Outline: 1px `--ink`, `--ink` text. Hover `--paper-2` bg.
 - Text link: `--ink` 600 with underline on hover. Focus (all): 2px `--orange-text` outline, 2px offset.
 
-**Header** — wordmark "Sakib's *Creation*" (serif, italic orange word), nav links `--ink-2`, dark "Let's talk" pill. Sticky with `--paper` background and bottom `--line` after scroll. Mobile: menu button 44px, full-screen menu with serif links 32px.
+**Header** — wordmark "Sakib's *Creation*" (serif, italic orange word), nav links `--ink-2`, dark "Let's talk" pill. Sticky with `--paper` background and bottom `--line` after scroll. Mobile: menu button 44px, full-screen menu with serif links 32px. Brand line: From sketch to launch.
 
 **Meta row** — 4 cells between top and bottom lines: Based in / I make / Tools / Clients. Label = meta style, value = body. 2×2 on mobile.
 

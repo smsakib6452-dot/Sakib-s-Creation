@@ -8,7 +8,7 @@ export default function InfiniteMarquee() {
     'SOCIAL MEDIA DESIGN',
     'WEBSITE DESIGN',
     'WEB DEVELOPMENT',
-    'WHERE CREATIVITY MEETS PRECISION',
+    'FROM SKETCH TO LAUNCH',
   ];
 
   return (

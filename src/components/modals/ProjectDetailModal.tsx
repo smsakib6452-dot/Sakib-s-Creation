@@ -36,35 +36,22 @@ export default function ProjectDetailModal({
   const scrollLockRef = useRef<{
     locked: boolean;
     htmlOverflow: string;
-    htmlPaddingRight: string;
   } | null>(null);
 
   const unlockScroll = useCallback(() => {
     const saved = scrollLockRef.current;
     if (!saved || !saved.locked) return;
     document.documentElement.style.overflow = saved.htmlOverflow;
-    document.documentElement.style.paddingRight = saved.htmlPaddingRight;
     scrollLockRef.current = null;
   }, []);
 
   const lockScroll = useCallback(() => {
     if (scrollLockRef.current?.locked) return;
     const html = document.documentElement;
-    const scrollbarWidth = Math.max(0, window.innerWidth - html.clientWidth);
-
-    const savedHtmlOverflow = html.style.overflow;
-    const savedHtmlPaddingRight = html.style.paddingRight;
-
     scrollLockRef.current = {
       locked: true,
-      htmlOverflow: savedHtmlOverflow,
-      htmlPaddingRight: savedHtmlPaddingRight,
+      htmlOverflow: html.style.overflow,
     };
-
-    if (scrollbarWidth > 0) {
-      const currentHtmlPad = parseFloat(getComputedStyle(html).paddingRight) || 0;
-      html.style.paddingRight = `${currentHtmlPad + scrollbarWidth}px`;
-    }
     html.style.overflow = 'hidden';
   }, []);
 

@@ -93,7 +93,7 @@ export default function CinematicStatement() {
         </h2>
 
         <p className="font-mono-meta text-xs sm:text-sm text-orange-text uppercase tracking-[0.2em] font-semibold">
-          SAKIB&apos;S CREATION &bull; WHERE CREATIVITY MEETS PRECISION
+          SAKIB&apos;S CREATION
         </p>
       </div>
     </section>

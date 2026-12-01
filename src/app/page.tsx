@@ -8,7 +8,6 @@ import Navbar from '@/components/common/Navbar';
 // Page Sections
 import Hero from '@/components/sections/Hero';
 import Introduction from '@/components/sections/Introduction';
-import InfiniteMarquee from '@/components/sections/InfiniteMarquee';
 import SkillsSection from '@/components/sections/SkillsSection';
 import FeaturedWorks from '@/components/sections/FeaturedWorks';
 import ServicesShowcase from '@/components/sections/ServicesShowcase';
@@ -58,9 +57,6 @@ export default function Home() {
 
         {/* 4. Introduction & About */}
         <Introduction />
-
-        {/* Infinite Dynamic Marquee */}
-        <InfiniteMarquee />
 
         {/* 5. Dynamic Skills & Toolchain Matrix */}
         <SkillsSection />

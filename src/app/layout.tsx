@@ -30,7 +30,6 @@ export const metadata: Metadata = {
     'Brand Identity Design',
     'Next.js Web Developer',
     'Frontend Developer',
-    'Where Creativity Meets Precision',
     'Interactive Portfolio',
   ],
   authors: [{ name: "Sakib's Creation" }],
@@ -109,8 +108,9 @@ const jsonLd = {
       '@id': 'https://sakibscreation.vercel.app/#website',
       url: 'https://sakibscreation.vercel.app',
       name: "Sakib's Creation",
+      slogan: 'From sketch to launch',
       description:
-        "Where Creativity Meets Precision. Graphic Designer & Web Developer in Chattogram.",
+        'Graphic Designer & Web Developer in Chattogram, Bangladesh. Brand design, social media design and fast websites.',
       publisher: {
         '@id': 'https://sakibscreation.vercel.app/#person',
       },

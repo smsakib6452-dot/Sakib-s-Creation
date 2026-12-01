@@ -24,8 +24,13 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto space-y-10">
         {/* Top Row: Brand Signature & Back to Top */}
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-paper/15">
-          <div className="[&_span]:!text-paper [&_span:nth-child(2)]:!text-orange-on-dark">
-            <BrandLogo symbolSize={40} />
+          <div>
+            <div className="[&_span]:!text-paper [&_span:nth-child(2)]:!text-orange-on-dark">
+              <BrandLogo symbolSize={40} showTagline={false} />
+            </div>
+            <p className="font-body text-sm text-ink-2 mt-2">
+              From sketch to launch.
+            </p>
           </div>
 
           <div className="flex items-center space-x-6">
@@ -53,14 +58,10 @@ export default function Footer() {
           ))}
         </div>
 
-        {/* Bottom Legal & Brand Statement */}
+        {/* Bottom Legal */}
         <div className="pt-6 border-t border-paper/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] font-mono-meta text-paper/60">
           <div>
             <span>&copy; {new Date().getFullYear()} {SITE_SETTINGS.brandName}. All rights reserved.</span>
-          </div>
-
-          <div className="text-orange-on-dark font-semibold tracking-wider uppercase">
-            <span>WHERE CREATIVITY MEETS PRECISION</span>
           </div>
         </div>
       </div>
