@@ -124,26 +124,27 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
               <span>Available for new projects</span>
             </div>
 
-            {/* Display H1 with Rotating Italic Orange Word */}
-            <h1 className="font-display font-normal text-[52px] sm:text-7xl lg:text-[104px] leading-[0.98] tracking-[-0.02em] text-ink">
-              <span className="sr-only">
-                Hi, I&apos;m Sakib. I design brands, social posts and websites.
-              </span>
-              <span aria-hidden="true">
-                Hi, I&apos;m Sakib.
-                <br />
-                I design{' '}
-                <span
-                  className={`inline-block italic text-orange transition-all duration-300 ease-out ${
-                    isWordVisible
-                      ? 'opacity-100 translate-y-0'
-                      : 'opacity-0 translate-y-1.5'
-                  }`}
-                >
-                  {ROTATING_WORDS[wordIndex]}
-                </span>
-              </span>
+            {/* Semantic H1 for SEO & Screen Readers; Visual Headline Below */}
+            <h1 className="sr-only">
+              Hi, I&apos;m Sakib. I design brands, social posts and websites.
             </h1>
+            <p
+              aria-hidden="true"
+              className="font-display font-normal text-[52px] sm:text-7xl lg:text-[104px] leading-[0.98] tracking-[-0.02em] text-ink"
+            >
+              Hi, I&apos;m Sakib.{' '}
+              <br />
+              I design{' '}
+              <span
+                className={`inline-block italic text-orange transition-all duration-300 ease-out ${
+                  isWordVisible
+                    ? 'opacity-100 translate-y-0'
+                    : 'opacity-0 translate-y-1.5'
+                }`}
+              >
+                {ROTATING_WORDS[wordIndex]}
+              </span>
+            </p>
 
             {/* Lead Paragraph */}
             <p className="font-body text-lg sm:text-[20px] text-ink-2 max-w-[560px] leading-[1.55]">
