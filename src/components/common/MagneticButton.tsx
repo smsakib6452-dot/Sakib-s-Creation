@@ -8,6 +8,8 @@ interface MagneticButtonProps extends React.ButtonHTMLAttributes<HTMLButtonEleme
   strength?: number;
   asLink?: boolean;
   href?: string;
+  target?: string;
+  rel?: string;
   cursorText?: string;
   onClick?: (e: React.MouseEvent<HTMLButtonElement | HTMLAnchorElement>) => void;
 }
@@ -31,6 +33,7 @@ export default function MagneticButton({
         href={href}
         onClick={onClick}
         className={`relative inline-flex items-center justify-center select-none overflow-hidden ${className}`}
+        {...(props as React.AnchorHTMLAttributes<HTMLAnchorElement>)}
       >
         <span className="relative z-10 flex items-center justify-center w-full h-full">
           {children}

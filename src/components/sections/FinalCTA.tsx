@@ -3,7 +3,6 @@
 import React, { useState } from 'react';
 import { SITE_SETTINGS } from '@/data/content';
 import { Send, Mail, MapPin, ArrowUpRight, Copy, Check, MessageSquare } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import MagneticButton from '../common/MagneticButton';
 import RevealText from '../common/RevealText';
 
@@ -60,17 +59,6 @@ export default function FinalCTA({ onOpenInquiry }: FinalCTAProps = {}) {
     if (!formData.name || !formData.emailOrWhatsApp) return;
 
     setIsSubmitted(true);
-
-    try {
-      confetti({
-        particleCount: 70,
-        spread: 60,
-        origin: { y: 0.7 },
-        colors: ['#f26522', '#ffffff', '#ff7d3b', '#64d2ff'],
-      });
-    } catch {
-      // Ignore if confetti not supported
-    }
 
     window.open(generateMailtoUrl(), '_blank');
   };
