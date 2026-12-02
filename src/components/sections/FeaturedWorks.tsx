@@ -41,6 +41,8 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
               '--stack-top-desktop': `${96 + idx * 16}px`,
             } as React.CSSProperties;
 
+            const isEvenCard = idx % 2 === 1;
+
             return (
               <div
                 key={project.id}
@@ -49,8 +51,8 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
               >
                 <article className="project-stack-card bg-card border border-line rounded-[12px] p-4 sm:p-7">
                   <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center">
-                    {/* Screenshot Left (7 cols) */}
-                    <div className="md:col-span-7">
+                    {/* Screenshot (7 cols; left on odd cards, right on even cards at md+) */}
+                    <div className={`md:col-span-7 ${isEvenCard ? 'md:order-2' : 'md:order-1'}`}>
                       <Image
                         src={project.image}
                         alt={project.title}
@@ -62,8 +64,8 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
                       />
                     </div>
 
-                    {/* Text Right (5 cols) */}
-                    <div className="md:col-span-5 space-y-3 md:space-y-4">
+                    {/* Text (5 cols; right on odd cards, left on even cards at md+) */}
+                    <div className={`md:col-span-5 space-y-3 md:space-y-4 ${isEvenCard ? 'md:order-1' : 'md:order-2'}`}>
                       {/* Numeral + Title (inline on mobile to keep card <= 85vh, stacked on md+) */}
                       <div className="flex items-baseline gap-3 md:block md:space-y-2">
                         <span className="block font-display font-normal text-[32px] md:text-[56px] leading-none text-orange-text shrink-0">
