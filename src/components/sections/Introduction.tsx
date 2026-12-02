@@ -4,16 +4,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ABOUT_ME } from '@/data/content';
 import Container from '../common/Container';
 
-const TIMELINE_ITEMS = [
-  { year: '2015', text: 'Joined Infinity Bangladesh as a volunteer' },
-  { year: '2018', text: 'Educational Secretary, Infinity Bangladesh', range: '(2018–2020)' },
-  { year: '2019', text: 'Started designing posts and print for Infinity' },
-  { year: '2020', text: 'Organising Secretary', range: '(2020–2022)' },
-  { year: '2023', text: 'General Secretary', range: '(2023–2025)' },
-  { year: '2024', text: "First business client: logo for Akhi's Makeover" },
-  { year: '2026', text: 'President of Infinity Bangladesh · started building websites' },
-] as const;
-
 export default function Introduction() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
@@ -83,35 +73,6 @@ export default function Introduction() {
                   {para}
                 </p>
               ))}
-            </div>
-
-            {/* Timeline */}
-            <div className="space-y-4 pt-2">
-              <h3 className="font-body text-sm font-semibold text-ink">
-                Timeline
-              </h3>
-
-              <ol className="border-y border-line divide-y divide-line">
-                {TIMELINE_ITEMS.map((item) => (
-                  <li
-                    key={item.year}
-                    className="py-3.5 flex items-baseline gap-4"
-                  >
-                    <span className="w-[72px] shrink-0 font-display font-extrabold text-[20px] leading-none tracking-[-0.02em] text-ink-4">
-                      {item.year}
-                    </span>
-                    <span className="font-body text-base text-ink-2 leading-[1.55] min-w-0">
-                      {item.text}
-                      {'range' in item && item.range && (
-                        <>
-                          {' '}
-                          <span className="whitespace-nowrap">{item.range}</span>
-                        </>
-                      )}
-                    </span>
-                  </li>
-                ))}
-              </ol>
             </div>
 
             {/* What you can expect */}

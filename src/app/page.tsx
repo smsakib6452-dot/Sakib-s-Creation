@@ -8,6 +8,7 @@ import Navbar from '@/components/common/Navbar';
 // Page Sections
 import Hero from '@/components/sections/Hero';
 import Introduction from '@/components/sections/Introduction';
+import StorySection from '@/components/sections/StorySection';
 import FeaturedWorks from '@/components/sections/FeaturedWorks';
 import DesignWork from '@/components/sections/DesignWork';
 import ServicesShowcase from '@/components/sections/ServicesShowcase';
@@ -57,10 +58,13 @@ export default function Home() {
         {/* 4. Core Services Showcase */}
         <ServicesShowcase onOpenInquiry={openInquiry} />
 
-        {/* 4. Introduction & About */}
+        {/* 5. Introduction & About */}
         <Introduction />
 
-        {/* 5. Creative Process */}
+        {/* 6. My Story (Timeline) */}
+        <StorySection />
+
+        {/* 7. Creative Process */}
         <ProcessSection />
 
         {/* 6. Contact Section */}
