@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 
 interface BrandSymbolProps {
   className?: string;
@@ -12,32 +11,27 @@ interface BrandSymbolProps {
 
 export default function BrandSymbol({
   className = '',
-  size = 40,
-  animated = false,
+  size = 36,
+  animated: _animated = false,
   variant = 'dark',
 }: BrandSymbolProps) {
-  const imageSrc = variant === 'light'
-    ? '/brand/sakib-symbol-light.png'
-    : '/brand/sakib-symbol-dark.png';
+  void _animated;
+  const imageSrc =
+    variant === 'light' ? '/brand/symbol-light.svg' : '/brand/symbol-dark.svg';
 
   return (
-    <div
-      className={`relative flex items-center justify-center select-none flex-shrink-0 transition-transform duration-300 group-hover:scale-105 ${
-        animated ? 'animate-pulse' : ''
-      } ${className}`}
-      style={{ width: size, height: size }}
+    <span
+      className={`relative inline-flex items-center justify-center shrink-0 ${className}`}
+      style={{ height: size }}
     >
-      <Image
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
         src={imageSrc}
-        alt="Sakib's Creation Official Symbol"
-        width={160}
-        height={210}
-        className="w-full h-full object-contain drop-shadow-[0_2px_14px_rgba(242,101,34,0.25)]"
-        priority
+        alt="Sakib's Creation symbol"
+        height={size}
+        style={{ height: size, width: 'auto' }}
+        className="block object-contain"
       />
-    </div>
+    </span>
   );
 }
-
-
-

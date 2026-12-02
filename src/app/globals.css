@@ -16,10 +16,11 @@
   --success: #2F9E44;
   --whatsapp: #25D366;
 
-  --font-display: var(--font-instrument), 'Instrument Serif', serif;
-  --font-serif: var(--font-instrument), 'Instrument Serif', serif;
-  --font-body: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
-  --font-mono: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+  --font-display: var(--font-archivo), 'Archivo', sans-serif;
+  --font-serif: var(--font-archivo), 'Archivo', sans-serif;
+  --font-body: var(--font-archivo), 'Archivo', sans-serif;
+  --font-mono: var(--font-archivo), 'Archivo', sans-serif;
+  --font-wordmark: var(--font-archivo-black), 'Archivo Black', sans-serif;
 }
 
 @theme inline {
@@ -38,11 +39,12 @@
   --color-success: var(--success);
   --color-whatsapp: var(--whatsapp);
 
-  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', sans-serif;
+  --font-sans: var(--font-archivo), 'Archivo', sans-serif;
   --font-display: var(--font-display);
   --font-serif: var(--font-serif);
   --font-body: var(--font-body);
   --font-mono: var(--font-mono);
+  --font-wordmark: var(--font-wordmark);
 }
 
 html {
@@ -120,6 +122,10 @@ html.lenis, html.lenis body {
 
 .font-mono-meta {
   font-family: var(--font-mono);
+}
+
+.font-wordmark {
+  font-family: var(--font-wordmark);
 }
 
 /* Infinite Marquee Keyframe */

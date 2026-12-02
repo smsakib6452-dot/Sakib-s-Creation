@@ -14,19 +14,19 @@ export const contentType = 'image/png';
 export default async function OpenGraphImage() {
   const assetsDir = path.join(process.cwd(), 'src', 'app', '_og-assets');
 
-  const instrumentRegular = fs.readFileSync(
-    path.join(assetsDir, 'InstrumentSerif-Regular.ttf')
-  );
-  const instrumentItalic = fs.readFileSync(
-    path.join(assetsDir, 'InstrumentSerif-Italic.ttf')
-  );
-  const jakartaRegular = fs.readFileSync(
-    path.join(assetsDir, 'PlusJakartaSans-Regular.ttf')
-  );
+  const archivoRegular = fs.readFileSync(path.join(assetsDir, 'Archivo-Regular.ttf'));
+  const archivoExtraBold = fs.readFileSync(path.join(assetsDir, 'Archivo-ExtraBold.ttf'));
+  const archivoBlack = fs.readFileSync(path.join(assetsDir, 'ArchivoBlack-Regular.ttf'));
+
   const portraitBase64 = fs
     .readFileSync(path.join(assetsDir, 'sakib-portrait-og.png'))
     .toString('base64');
   const portraitSrc = `data:image/png;base64,${portraitBase64}`;
+
+  const symbolBase64 = fs
+    .readFileSync(path.join(assetsDir, 'symbol-dark-og.png'))
+    .toString('base64');
+  const symbolSrc = `data:image/png;base64,${symbolBase64}`;
 
   const imgResponse = new ImageResponse(
     (
@@ -38,8 +38,8 @@ export default async function OpenGraphImage() {
           position: 'relative',
           backgroundColor: '#F6F3EE',
           color: '#1A1714',
-          fontFamily: 'Plus Jakarta Sans',
-          padding: '56px 64px 0 64px',
+          fontFamily: 'Archivo',
+          padding: '52px 64px 0 64px',
         }}
       >
         {/* Thin 1px Line Near Bottom (Behind Portrait) */}
@@ -60,24 +60,36 @@ export default async function OpenGraphImage() {
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'space-between',
-            width: '630px',
+            width: '640px',
             height: '530px',
             paddingBottom: '40px',
           }}
         >
+          {/* Real Symbol + Archivo Black Wordmark */}
           <div
             style={{
               display: 'flex',
-              fontFamily: 'Instrument Serif',
-              fontSize: 32,
-              lineHeight: 1.1,
-              color: '#1A1714',
-              letterSpacing: '-0.01em',
+              alignItems: 'center',
+              gap: '12px',
             }}
           >
-            <span>Sakib&apos;s&nbsp;</span>
-            <span style={{ fontStyle: 'italic', color: '#E8571A' }}>
-              Creation
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={symbolSrc}
+              alt=""
+              width={27}
+              height={36}
+              style={{ objectFit: 'contain' }}
+            />
+            <span
+              style={{
+                fontFamily: 'Archivo Black',
+                fontSize: 18,
+                color: '#1A1714',
+                letterSpacing: '0em',
+              }}
+            >
+              SAKIB&apos;S CREATION
             </span>
           </div>
 
@@ -92,23 +104,23 @@ export default async function OpenGraphImage() {
               style={{
                 display: 'flex',
                 flexDirection: 'column',
-                fontFamily: 'Instrument Serif',
-                fontSize: 82,
-                lineHeight: 0.98,
-                letterSpacing: '-0.02em',
+                fontFamily: 'Archivo',
+                fontWeight: 800,
+                fontSize: 66,
+                lineHeight: 1.0,
+                letterSpacing: '-0.03em',
                 color: '#1A1714',
               }}
             >
               <span>I design brands,</span>
               <span>social posts and</span>
-              <span style={{ fontStyle: 'italic', color: '#E8571A' }}>
-                websites
-              </span>
+              <span style={{ color: '#E8571A' }}>websites</span>
             </div>
 
             <div
               style={{
                 fontSize: 20,
+                fontWeight: 400,
                 color: '#5C564F',
               }}
             >
@@ -148,20 +160,20 @@ export default async function OpenGraphImage() {
       ...size,
       fonts: [
         {
-          name: 'Instrument Serif',
-          data: instrumentRegular,
+          name: 'Archivo',
+          data: archivoRegular,
           style: 'normal',
           weight: 400,
         },
         {
-          name: 'Instrument Serif',
-          data: instrumentItalic,
-          style: 'italic',
-          weight: 400,
+          name: 'Archivo',
+          data: archivoExtraBold,
+          style: 'normal',
+          weight: 800,
         },
         {
-          name: 'Plus Jakarta Sans',
-          data: jakartaRegular,
+          name: 'Archivo Black',
+          data: archivoBlack,
           style: 'normal',
           weight: 400,
         },

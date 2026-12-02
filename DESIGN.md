@@ -57,25 +57,25 @@ Rules
 
 | Family | Use |
 |---|---|
-| **Instrument Serif** (400 + italic) | H1, H2, H3, project numbers, process numbers, the big email |
-| **Plus Jakarta Sans** (400/500/600) | Body, buttons, nav, labels, forms |
-| **Bangla version**: Noto Serif Bengali (headings) + Hind Siliguri (body) | Instrument Serif has no Bangla letters |
+| **Archivo** (400–800, 800 for headings) | H1, H2, H3, project numbers, process numbers, body, buttons, nav, labels, forms |
+| **Archivo Black** (400) | Brand wordmark (`SAKIB'S CREATION`) |
+| **Bangla version**: Hind Siliguri | Archivo has no Bangla letters |
 
 Scale (desktop / mobile)
 
 | Name | Size | Line height | Use |
 |---|---|---|---|
-| display | 104 / 52px | 0.98 | H1 |
-| h2 | 80 / 44px | 1.0 | Section headings |
-| h2-small | 64 / 40px | 1.02 | Process heading |
-| h3 | 44 / 32px | 1.05 | Project titles |
-| numeral | 56 / 40px | 1 | Project "01", process "01" |
+| display | 88 / 44px | 1.0 | H1 |
+| h2 | 64 / 36px | 1.0 | Section headings (Selected work, Services, About, Contact) |
+| h2-small | 52 / 32px | 1.0 | Process heading |
+| h3 | 36 / 28px | 1.0 | Project titles, service titles, process step titles |
+| numeral | 44 / 32px | 1.0 | Project "01", process "01" |
 | lead | 20 / 18px | 1.5 | Intro text |
 | body | 16px | 1.6 | Paragraphs (never smaller) |
 | meta | 12–13px, uppercase, 0.08–0.1em tracking | 1.4 | Meta row labels, project meta line only |
 
 Rules
-- Headings in sentence case; one phrase in *italic orange*. Never two orange phrases in one heading.
+- Headings in sentence case, weight 800, tracking `-0.03em`, line-height `1.0`; one phrase in orange (colour only, no italic). Never two orange phrases in one heading.
 - Paragraph width ≤ 680px.
 - No mono "terminal" labels, no `01 //`, no "PHASE 01 •".
 
@@ -98,7 +98,7 @@ Rules
 - Outline: 1px `--ink`, `--ink` text. Hover `--paper-2` bg.
 - Text link: `--ink` 600 with underline on hover. Focus (all): 2px `--orange-text` outline, 2px offset.
 
-**Header** — wordmark "Sakib's *Creation*" (serif, italic orange word), nav links `--ink-2`, dark "Let's talk" pill. Sticky with `--paper` background and bottom `--line` after scroll. Mobile: menu button 44px, full-screen menu with serif links 32px. Brand line: From sketch to launch.
+**Header** — symbol + wordmark "SAKIB'S CREATION" (Archivo Black, 15–16px), nav links `--ink-2`, dark "Let's talk" pill. Sticky with `--paper` background and bottom `--line` after scroll. Mobile: menu button 44px, full-screen menu with Archivo 800 links 28px. Brand line: From sketch to launch.
 
 **Meta row** — 4 cells between top and bottom lines: Based in / I make / Tools / Clients. Label = meta style, value = body. 2×2 on mobile.
 

@@ -1,20 +1,19 @@
 import type { Metadata } from 'next';
-import { Instrument_Serif, Plus_Jakarta_Sans } from 'next/font/google';
+import { Archivo, Archivo_Black } from 'next/font/google';
 import { SERVICES, SITE_SETTINGS } from '@/data/content';
 import './globals.css';
 
-const instrumentSerif = Instrument_Serif({
+const archivo = Archivo({
   subsets: ['latin'],
-  weight: '400',
-  style: ['normal', 'italic'],
-  variable: '--font-instrument',
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-archivo',
   display: 'swap',
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
+const archivoBlack = Archivo_Black({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-jakarta',
+  weight: '400',
+  variable: '--font-archivo-black',
   display: 'swap',
 });
 
@@ -109,7 +108,7 @@ const jsonLd = {
       name: "Sakib's Creation",
       slogan: 'From sketch to launch',
       url: 'https://sakibscreation.vercel.app',
-      logo: 'https://sakibscreation.vercel.app/brand/sakib-logo-full-dark.png',
+      logo: 'https://sakibscreation.vercel.app/brand/logo-dark.svg',
       image: 'https://sakibscreation.vercel.app/opengraph-image',
       email: SITE_SETTINGS.email,
       telephone: '+8801839008339',
@@ -159,7 +158,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${instrumentSerif.variable} ${plusJakarta.variable}`}
+      className={`${archivo.variable} ${archivoBlack.variable}`}
     >
       <body
         suppressHydrationWarning

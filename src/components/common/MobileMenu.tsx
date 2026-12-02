@@ -108,7 +108,7 @@ export default function MobileMenu({
     >
       {/* Top Bar */}
       <div className="flex items-center justify-between border-b border-line pb-4">
-        <BrandLogo symbolSize={32} showTagline={false} />
+        <BrandLogo symbolSize={36} showTagline={false} />
 
         <button
           ref={closeButtonRef}
@@ -129,7 +129,7 @@ export default function MobileMenu({
               key={item.href}
               type="button"
               onClick={() => handleLinkClick(item.href)}
-              className="w-full min-h-[56px] py-3 flex items-center text-left font-display font-normal text-[32px] leading-[1.15] text-ink hover:text-orange-text transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text rounded-md"
+              className="w-full min-h-[56px] py-3 flex items-center text-left font-display font-extrabold text-[28px] leading-[1.15] tracking-[-0.03em] text-ink hover:text-orange-text transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text rounded-md"
             >
               {item.label}
             </button>

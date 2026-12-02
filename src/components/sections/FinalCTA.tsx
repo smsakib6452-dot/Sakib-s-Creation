@@ -122,8 +122,8 @@ export default function FinalCTA({ onOpenInquiry: _onOpenInquiry }: FinalCTAProp
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left Column (6 cols): Direct Contact Details */}
           <div className="lg:col-span-6 space-y-6">
-            <h2 className="font-display font-normal text-[44px] md:text-[80px] leading-[1.0] tracking-[-0.02em] text-paper">
-              Have a project <span className="italic text-orange-on-dark whitespace-nowrap">in mind?</span>
+            <h2 className="font-display font-extrabold text-[36px] md:text-[64px] leading-none tracking-[-0.03em] text-paper">
+              Have a project <span className="text-orange-on-dark whitespace-nowrap">in mind?</span>
             </h2>
 
             <p className="font-body text-base sm:text-lg text-paper/80 max-w-[480px] leading-[1.6]">
@@ -134,7 +134,7 @@ export default function FinalCTA({ onOpenInquiry: _onOpenInquiry }: FinalCTAProp
             <div className="pt-1">
               <a
                 href={`mailto:${SITE_SETTINGS.email}`}
-                className="font-display font-normal text-[30px] md:text-[48px] leading-[1.1] text-paper underline decoration-orange-on-dark decoration-2 underline-offset-8 hover:text-orange-on-dark transition-colors break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-on-dark focus-visible:ring-offset-4 focus-visible:ring-offset-ink rounded-sm"
+                className="font-display font-extrabold text-[26px] md:text-[40px] leading-[1.1] tracking-[-0.03em] text-paper underline decoration-orange-on-dark decoration-2 underline-offset-8 hover:text-orange-on-dark transition-colors break-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-on-dark focus-visible:ring-offset-4 focus-visible:ring-offset-ink rounded-sm"
               >
                 {SITE_SETTINGS.email}
               </a>

@@ -7,30 +7,29 @@ interface BrandLogoProps {
   className?: string;
   symbolSize?: number;
   showTagline?: boolean;
+  variant?: 'dark' | 'light';
 }
 
 export default function BrandLogo({
   className = '',
-  symbolSize = 34,
+  symbolSize = 36,
   showTagline: _showTagline = false,
+  variant = 'dark',
 }: BrandLogoProps) {
   void _showTagline;
-  return (
-    <div className={`flex items-center space-x-2 xs:space-x-2.5 sm:space-x-3 select-none group cursor-pointer justify-start shrink-0 ${className}`}>
-      {/* Authentic SAKIB'S CREATION Monogram */}
-      <BrandSymbol size={symbolSize} />
+  const textColor = variant === 'light' ? 'text-paper' : 'text-ink';
 
-      {/* Official Typography Lockup */}
-      <div className="flex flex-col justify-center items-start">
-        <div className="flex items-center space-x-1 leading-none w-full justify-start whitespace-nowrap">
-          <span className="font-display font-normal text-lg sm:text-xl tracking-normal text-ink group-hover:text-ink transition-colors">
-            Sakib&apos;s
-          </span>
-          <span className="font-display italic font-normal text-lg sm:text-xl tracking-normal text-orange-text group-hover:text-orange-text transition-colors">
-            Creation
-          </span>
-        </div>
-      </div>
+  return (
+    <div
+      className={`flex items-center gap-2.5 select-none group cursor-pointer justify-start shrink-0 ${className}`}
+    >
+      <BrandSymbol size={symbolSize} variant={variant} />
+
+      <span
+        className={`font-wordmark text-[15px] sm:text-base tracking-normal leading-none whitespace-nowrap ${textColor}`}
+      >
+        SAKIB&apos;S CREATION
+      </span>
     </div>
   );
 }

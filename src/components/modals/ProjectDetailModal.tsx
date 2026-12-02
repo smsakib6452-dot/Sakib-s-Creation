@@ -275,7 +275,7 @@ export default function ProjectDetailModal({
           <div className="space-y-2">
             <h2
               id="project-drawer-title"
-              className="font-display font-normal text-[30px] md:text-[36px] leading-[1.08] tracking-[-0.01em] text-ink"
+              className="font-display font-extrabold text-[28px] md:text-[32px] leading-[1.05] tracking-[-0.03em] text-ink"
             >
               {displayedProject.title}
             </h2>

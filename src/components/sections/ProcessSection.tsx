@@ -46,8 +46,8 @@ export default function ProcessSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column (5 cols, sticky on desktop) */}
           <div className="lg:col-span-5 lg:sticky lg:top-[120px] space-y-4">
-            <h2 className="font-display font-normal text-[40px] md:text-[64px] leading-[1.02] tracking-[-0.02em] text-ink">
-              How we <span className="italic text-orange-text">work together</span>
+            <h2 className="font-display font-extrabold text-[32px] md:text-[52px] leading-none tracking-[-0.03em] text-ink">
+              How we <span className="text-orange-text">work together</span>
             </h2>
             <p className="font-body text-base sm:text-lg text-ink-2 leading-[1.55] max-w-[420px]">
               Four simple steps, from the first message to the final files.
@@ -59,10 +59,10 @@ export default function ProcessSection() {
             {PROCESS_STEPS.map((step) => (
               <div key={step.number} className="py-7 md:py-9 space-y-3">
                 <div className="flex items-baseline gap-4 md:gap-5">
-                  <span className="font-display font-normal text-[40px] md:text-[56px] leading-none text-ink-4 shrink-0">
+                  <span className="font-display font-extrabold text-[32px] md:text-[44px] leading-none tracking-[-0.03em] text-ink-4 shrink-0">
                     {step.number}
                   </span>
-                  <h3 className="font-display font-normal text-[32px] leading-[1.08] tracking-[-0.01em] text-ink">
+                  <h3 className="font-display font-extrabold text-[28px] md:text-[36px] leading-none tracking-[-0.03em] text-ink">
                     {step.title}
                   </h3>
                 </div>

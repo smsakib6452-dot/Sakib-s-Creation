@@ -47,9 +47,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-paper/15">
           {/* Column 1: Wordmark + Brand Line */}
           <div className="md:col-span-5 space-y-3">
-            <div className="[&_span]:!text-paper [&_span:nth-child(2)]:!text-orange-on-dark">
-              <BrandLogo symbolSize={36} showTagline={false} />
-            </div>
+            <BrandLogo symbolSize={40} variant="light" showTagline={false} />
             <p className="font-body text-sm text-paper/75">
               From sketch to launch.
             </p>

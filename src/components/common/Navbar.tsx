@@ -85,7 +85,7 @@ export default function Navbar({ onOpenInquiry }: NavbarProps) {
             className="flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text rounded-lg"
             aria-label="Sakib's Creation — Home"
           >
-            <BrandLogo symbolSize={32} showTagline={false} />
+            <BrandLogo symbolSize={36} showTagline={false} />
           </a>
 
           {/* Center: Clean Sans Links + Live Chattogram Time Pill */}

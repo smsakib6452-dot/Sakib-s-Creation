@@ -53,8 +53,8 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
         }`}
       >
         {/* Left-Aligned Section Heading */}
-        <h2 className="font-display font-normal text-[44px] md:text-[80px] leading-[1.0] tracking-[-0.02em] text-ink">
-          What I can do <span className="italic text-orange-text">for you</span>
+        <h2 className="font-display font-extrabold text-[36px] md:text-[64px] leading-none tracking-[-0.03em] text-ink">
+          What I can do <span className="text-orange-text">for you</span>
         </h2>
 
         {/* Divided Services List Rows */}
@@ -69,10 +69,10 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-start">
                   {/* Numeral + Title */}
                   <div className="md:col-span-5 flex items-baseline gap-4 md:gap-5">
-                    <span className="font-display font-normal text-[40px] leading-none text-ink-4 shrink-0">
+                    <span className="font-display font-extrabold text-[32px] md:text-[44px] leading-none tracking-[-0.03em] text-ink-4 shrink-0">
                       {service.number}
                     </span>
-                    <h3 className="font-display font-normal text-[32px] leading-[1.08] tracking-[-0.01em] text-ink">
+                    <h3 className="font-display font-extrabold text-[28px] md:text-[36px] leading-none tracking-[-0.03em] text-ink">
                       {service.title}
                     </h3>
                   </div>

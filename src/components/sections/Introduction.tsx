@@ -45,8 +45,8 @@ export default function Introduction() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column (5 cols): Editorial Heading */}
           <div className="lg:col-span-5">
-            <h2 className="font-display font-normal text-[44px] md:text-[80px] leading-[1.0] tracking-[-0.02em] text-ink">
-              One person, from <span className="italic text-orange-text">sketch to launch</span>
+            <h2 className="font-display font-extrabold text-[36px] md:text-[64px] leading-none tracking-[-0.03em] text-ink">
+              One person, from <span className="text-orange-text">sketch to launch</span>
             </h2>
           </div>
 
@@ -74,7 +74,7 @@ export default function Introduction() {
                     key={vIdx}
                     className="py-4 md:py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
                   >
-                    <span className="md:col-span-5 font-display font-normal text-[24px] leading-[1.15] text-ink">
+                    <span className="md:col-span-5 font-display font-extrabold text-[22px] leading-[1.15] tracking-[-0.02em] text-ink">
                       {val.title}
                     </span>
                     <p className="md:col-span-7 font-body text-base text-ink-2 leading-[1.6]">

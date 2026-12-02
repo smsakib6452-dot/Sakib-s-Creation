@@ -20,8 +20,8 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
       <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 sm:pb-8 border-b border-line gap-4">
-          <h2 className="font-display font-normal text-4xl sm:text-5xl lg:text-6xl tracking-[-0.02em] text-ink">
-            Selected <span className="italic text-orange-text">work</span>
+          <h2 className="font-display font-extrabold text-[36px] md:text-[64px] leading-none tracking-[-0.03em] text-ink">
+            Selected <span className="text-orange-text">work</span>
           </h2>
 
           <p className="font-body text-sm sm:text-base text-ink-2">
@@ -68,10 +68,10 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
                     <div className={`md:col-span-5 space-y-3 md:space-y-4 ${isEvenCard ? 'md:order-1' : 'md:order-2'}`}>
                       {/* Numeral + Title (inline on mobile to keep card <= 85vh, stacked on md+) */}
                       <div className="flex items-baseline gap-3 md:block md:space-y-2">
-                        <span className="block font-display font-normal text-[32px] md:text-[56px] leading-none text-orange-text shrink-0">
+                        <span className="block font-display font-extrabold text-[32px] md:text-[44px] leading-none tracking-[-0.03em] text-orange-text shrink-0">
                           0{idx + 1}
                         </span>
-                        <h3 className="font-display font-normal text-[28px] md:text-[44px] leading-[1.08] tracking-[-0.01em] text-ink">
+                        <h3 className="font-display font-extrabold text-[28px] md:text-[36px] leading-none tracking-[-0.03em] text-ink">
                           {project.title}
                         </h3>
                       </div>
