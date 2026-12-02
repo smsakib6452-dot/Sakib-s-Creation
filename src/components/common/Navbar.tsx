@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import MagneticButton from './MagneticButton';
 import MobileMenu from './MobileMenu';
 import BrandLogo from './BrandLogo';
 import { Menu } from 'lucide-react';
@@ -68,13 +67,13 @@ export default function Navbar({ onOpenInquiry }: NavbarProps) {
     <>
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 select-none ${
-          isScrolled ? 'pt-3 px-3 sm:px-6' : 'pt-4 sm:pt-5 px-4 sm:px-8 lg:px-12'
+          isScrolled ? 'pt-3 px-2 sm:px-6' : 'pt-4 sm:pt-5 px-3 sm:px-8 lg:px-12'
         }`}
       >
         <div
-          className={`mx-auto flex items-center justify-between gap-4 transition-all duration-300 ${
+          className={`mx-auto flex items-center justify-between gap-2 sm:gap-4 transition-all duration-300 ${
             isScrolled
-              ? 'max-w-6xl px-4 sm:px-6 py-2.5 rounded-full bg-paper/95 border border-line'
+              ? 'max-w-6xl px-3 sm:px-6 py-2 rounded-full bg-paper/95 border border-line'
               : 'max-w-7xl px-0 py-1.5 rounded-full bg-transparent border border-transparent'
           }`}
         >
@@ -82,7 +81,7 @@ export default function Navbar({ onOpenInquiry }: NavbarProps) {
           <a
             href="#"
             onClick={(e) => handleNavClick(e, '#')}
-            className="flex-shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text rounded-lg"
+            className="min-w-0 shrink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text rounded-lg"
             aria-label="Sakib's Creation — Home"
           >
             <BrandLogo symbolSize={36} showTagline={false} />
@@ -114,14 +113,15 @@ export default function Navbar({ onOpenInquiry }: NavbarProps) {
             )}
           </div>
 
-          {/* Right: Dark Pill "Let's talk" + Mobile Menu Trigger */}
+          {/* Right: Dark Pill "Let's talk" (480px+) + Mobile Menu Trigger */}
           <div className="flex items-center gap-2.5 shrink-0">
-            <MagneticButton
+            <button
+              type="button"
               onClick={onOpenInquiry}
-              className="hidden sm:inline-flex h-10 px-5 rounded-full bg-ink hover:bg-orange text-paper hover:text-on-orange font-body text-xs font-semibold transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
+              className="hidden min-[480px]:inline-flex items-center justify-center h-10 px-5 rounded-full bg-ink hover:bg-orange text-paper hover:text-on-orange font-body text-xs font-semibold transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text"
             >
               Let&apos;s talk
-            </MagneticButton>
+            </button>
 
             <button
               type="button"

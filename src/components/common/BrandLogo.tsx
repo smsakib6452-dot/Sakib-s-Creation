@@ -21,12 +21,12 @@ export default function BrandLogo({
 
   return (
     <div
-      className={`flex items-center gap-2.5 select-none group cursor-pointer justify-start shrink-0 ${className}`}
+      className={`flex items-center gap-2 sm:gap-2.5 min-w-0 select-none group cursor-pointer justify-start ${className}`}
     >
       <BrandSymbol size={symbolSize} variant={variant} />
 
       <span
-        className={`font-wordmark text-[15px] sm:text-base tracking-normal leading-none whitespace-nowrap ${textColor}`}
+        className={`font-wordmark text-[13px] min-[360px]:text-[14px] sm:text-base tracking-normal leading-none whitespace-nowrap truncate ${textColor}`}
       >
         SAKIB&apos;S CREATION
       </span>
