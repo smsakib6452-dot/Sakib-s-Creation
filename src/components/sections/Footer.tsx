@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import BrandLogo from '../common/BrandLogo';
+import Container from '../common/Container';
 
 const FOOTER_PAGES = [
   { label: 'Work', href: '#work' },
@@ -41,8 +42,8 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative w-full bg-ink text-paper border-t border-paper/15 py-14 md:py-20 px-5 sm:px-8 lg:px-10">
-      <div className="max-w-[1240px] mx-auto space-y-12">
+    <footer className="relative w-full bg-ink text-paper border-t border-paper/15 py-14 md:py-20">
+      <Container className="space-y-12">
         {/* 3-Column Footer Grid */}
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-paper/15">
           {/* Column 1: Wordmark + Brand Line */}
@@ -98,7 +99,7 @@ export default function Footer() {
             Back to top &uarr;
           </button>
         </div>
-      </div>
+      </Container>
     </footer>
   );
 }

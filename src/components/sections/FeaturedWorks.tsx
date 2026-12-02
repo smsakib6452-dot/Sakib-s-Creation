@@ -4,6 +4,7 @@ import React from 'react';
 import Image from 'next/image';
 import { FEATURED_PROJECTS } from '@/data/content';
 import { ArrowUpRight } from 'lucide-react';
+import Container from '../common/Container';
 import { Project } from '@/types';
 
 interface FeaturedWorksProps {
@@ -14,10 +15,10 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
   return (
     <section
       id="work"
-      className="relative w-full scroll-mt-24 py-20 sm:py-28 lg:py-32 px-5 sm:px-8 lg:px-12 bg-paper border-t border-line"
+      className="relative w-full scroll-mt-24 py-[72px] md:py-32 bg-paper border-t border-line"
       aria-label="Selected work"
     >
-      <div className="max-w-7xl mx-auto space-y-12 sm:space-y-16">
+      <Container className="space-y-12 sm:space-y-16">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 sm:pb-8 border-b border-line gap-4">
           <h2 className="font-display font-extrabold text-[36px] md:text-[64px] leading-none tracking-[-0.03em] text-ink">
@@ -114,7 +115,7 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
             );
           })}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

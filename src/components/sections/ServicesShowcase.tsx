@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { SERVICES } from '@/data/content';
 import { Check, ChevronDown } from 'lucide-react';
+import Container from '../common/Container';
 
 interface ServicesShowcaseProps {
   onOpenInquiry: (serviceTitle?: string) => void;
@@ -17,15 +18,23 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
     const el = sectionRef.current;
     if (!el) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       requestAnimationFrame(() => setIsVisible(true));
       return;
     }
+
+    const fallbackTimer = window.setTimeout(() => {
+      setIsVisible(true);
+    }, 1500);
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           setIsVisible(true);
+          window.clearTimeout(fallbackTimer);
           observer.disconnect();
         }
       },
@@ -33,7 +42,10 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      observer.disconnect();
+    };
   }, []);
 
   const handleToggle = (idx: number) => {
@@ -44,14 +56,15 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
     <section
       id="services"
       ref={sectionRef}
-      className="relative w-full scroll-mt-24 py-[72px] md:py-32 px-5 sm:px-8 lg:px-10 bg-paper border-t border-line"
+      className="relative w-full scroll-mt-24 py-[72px] md:py-32 bg-paper border-t border-line"
       aria-label="Services"
     >
-      <div
-        className={`max-w-[1240px] mx-auto space-y-12 md:space-y-16 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-        }`}
-      >
+      <Container>
+        <div
+          className={`space-y-12 md:space-y-16 transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+          }`}
+        >
         {/* Left-Aligned Section Heading */}
         <h2 className="font-display font-extrabold text-[36px] md:text-[64px] leading-none tracking-[-0.03em] text-ink">
           What I can do <span className="text-orange-text whitespace-nowrap">for you</span>
@@ -155,8 +168,9 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
           >
             Ask about a project
           </button>
+          </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import MobileMenu from './MobileMenu';
 import BrandLogo from './BrandLogo';
+import Container from './Container';
 import { Menu } from 'lucide-react';
 
 interface NavbarProps {
@@ -67,16 +68,17 @@ export default function Navbar({ onOpenInquiry }: NavbarProps) {
     <>
       <header
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-300 select-none ${
-          isScrolled ? 'pt-3 px-2 sm:px-6' : 'pt-4 sm:pt-5 px-3 sm:px-8 lg:px-12'
+          isScrolled ? 'pt-3' : 'pt-4 sm:pt-5'
         }`}
       >
-        <div
-          className={`mx-auto flex items-center justify-between gap-2 sm:gap-4 transition-all duration-300 ${
-            isScrolled
-              ? 'max-w-6xl px-3 sm:px-6 py-2 rounded-full bg-paper/95 border border-line'
-              : 'max-w-7xl px-0 py-1.5 rounded-full bg-transparent border border-transparent'
-          }`}
-        >
+        <Container className={isScrolled ? 'px-2 sm:px-8 lg:px-10' : ''}>
+          <div
+            className={`flex items-center justify-between gap-2 sm:gap-4 transition-all duration-300 ${
+              isScrolled
+                ? 'px-3 sm:px-6 py-2 rounded-full bg-paper/95 border border-line'
+                : 'px-0 py-1.5 rounded-full bg-transparent border border-transparent'
+            }`}
+          >
           {/* Left: Wordmark (Sakib's Creation, no tagline) */}
           <a
             href="#"
@@ -133,7 +135,8 @@ export default function Navbar({ onOpenInquiry }: NavbarProps) {
               <Menu className="w-4 h-4" />
             </button>
           </div>
-        </div>
+          </div>
+        </Container>
       </header>
 
       {/* Fullscreen Mobile Menu Overlay */}

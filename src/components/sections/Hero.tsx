@@ -5,6 +5,7 @@ import Image from 'next/image';
 import gsap from 'gsap';
 import { ArrowUpRight } from 'lucide-react';
 import MagneticButton from '../common/MagneticButton';
+import Container from '../common/Container';
 import { SITE_SETTINGS } from '@/data/content';
 
 function WhatsAppIcon() {
@@ -110,7 +111,7 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
       className="relative w-full pt-28 sm:pt-32 lg:pt-36 bg-paper text-ink overflow-x-clip"
       aria-label="Hero Section"
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
+      <Container>
         {/* Main 12-Column Editorial Hero */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
           {/* Left Column (8 of 12): Availability, H1, Lead, CTAs */}
@@ -219,7 +220,7 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
             </div>
           ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

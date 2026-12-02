@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { SITE_SETTINGS } from '@/data/content';
+import Container from '../common/Container';
 import { Send, Mail, Copy, Check } from 'lucide-react';
 
 interface FinalCTAProps {
@@ -42,15 +43,23 @@ export default function FinalCTA({ onOpenInquiry: _onOpenInquiry }: FinalCTAProp
     const el = sectionRef.current;
     if (!el) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       requestAnimationFrame(() => setIsVisible(true));
       return;
     }
+
+    const fallbackTimer = window.setTimeout(() => {
+      setIsVisible(true);
+    }, 1500);
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           setIsVisible(true);
+          window.clearTimeout(fallbackTimer);
           observer.disconnect();
         }
       },
@@ -58,7 +67,10 @@ export default function FinalCTA({ onOpenInquiry: _onOpenInquiry }: FinalCTAProp
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      observer.disconnect();
+    };
   }, []);
 
   const generateMailtoUrl = () => {
@@ -111,14 +123,15 @@ export default function FinalCTA({ onOpenInquiry: _onOpenInquiry }: FinalCTAProp
     <section
       id="contact"
       ref={sectionRef}
-      className="relative w-full scroll-mt-24 py-[72px] md:py-32 px-5 sm:px-8 lg:px-10 bg-ink text-paper border-t border-paper/15"
+      className="relative w-full scroll-mt-24 py-[72px] md:py-32 bg-ink text-paper border-t border-paper/15"
       aria-label="Contact"
     >
-      <div
-        className={`max-w-[1240px] mx-auto transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-        }`}
-      >
+      <Container>
+        <div
+          className={`transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+          }`}
+        >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
           {/* Left Column (6 cols): Direct Contact Details */}
           <div className="lg:col-span-6 space-y-6">
@@ -340,8 +353,9 @@ export default function FinalCTA({ onOpenInquiry: _onOpenInquiry }: FinalCTAProp
               </form>
             )}
           </div>
+          </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

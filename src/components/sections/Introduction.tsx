@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { ABOUT_ME } from '@/data/content';
+import Container from '../common/Container';
 
 export default function Introduction() {
   const [isVisible, setIsVisible] = useState(false);
@@ -11,15 +12,23 @@ export default function Introduction() {
     const el = sectionRef.current;
     if (!el) return;
 
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (
+      typeof IntersectionObserver === 'undefined' ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
       requestAnimationFrame(() => setIsVisible(true));
       return;
     }
+
+    const fallbackTimer = window.setTimeout(() => {
+      setIsVisible(true);
+    }, 1500);
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
           setIsVisible(true);
+          window.clearTimeout(fallbackTimer);
           observer.disconnect();
         }
       },
@@ -27,21 +36,25 @@ export default function Introduction() {
     );
 
     observer.observe(el);
-    return () => observer.disconnect();
+    return () => {
+      window.clearTimeout(fallbackTimer);
+      observer.disconnect();
+    };
   }, []);
 
   return (
     <section
       id="about"
       ref={sectionRef}
-      className="relative w-full scroll-mt-24 py-[72px] md:py-32 px-5 sm:px-8 lg:px-10 bg-paper border-t border-line"
+      className="relative w-full scroll-mt-24 py-[72px] md:py-32 bg-paper border-t border-line"
       aria-label="About Sakib"
     >
-      <div
-        className={`max-w-[1240px] mx-auto transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
-          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
-        }`}
-      >
+      <Container>
+        <div
+          className={`transition-[opacity,transform] duration-[400ms] ease-out motion-reduce:transition-none motion-reduce:opacity-100 motion-reduce:translate-y-0 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
+          }`}
+        >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left Column (5 cols): Editorial Heading */}
           <div className="lg:col-span-5">
@@ -95,8 +108,9 @@ export default function Introduction() {
               </a>
             </div>
           </div>
+          </div>
         </div>
-      </div>
+      </Container>
     </section>
   );
 }
