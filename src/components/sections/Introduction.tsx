@@ -46,7 +46,7 @@ export default function Introduction() {
           {/* Left Column (5 cols): Editorial Heading */}
           <div className="lg:col-span-5">
             <h2 className="font-display font-extrabold text-[36px] md:text-[64px] leading-none tracking-[-0.03em] text-ink">
-              One person, from <span className="text-orange-text">sketch to launch</span>
+              One person, from <span className="text-orange-text whitespace-nowrap">sketch to launch</span>
             </h2>
           </div>
 

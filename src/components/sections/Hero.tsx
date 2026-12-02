@@ -132,11 +132,11 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
               aria-hidden="true"
               className="font-display font-extrabold text-[44px] sm:text-6xl lg:text-[88px] leading-none tracking-[-0.03em] text-ink"
             >
-              Hi, I&apos;m Sakib.{' '}
+              Hi, I&apos;m Sakib.
               <br />
-              I design{' '}
+              I design
               <span
-                className={`inline-block text-orange transition-all duration-300 ease-out ${
+                className={`block h-[1em] whitespace-nowrap text-orange transition-all duration-300 ease-out ${
                   isWordVisible
                     ? 'opacity-100 translate-y-0'
                     : 'opacity-0 translate-y-1.5'

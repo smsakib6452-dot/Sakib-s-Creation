@@ -47,7 +47,7 @@ export default function ProcessSection() {
           {/* Left Column (5 cols, sticky on desktop) */}
           <div className="lg:col-span-5 lg:sticky lg:top-[120px] space-y-4">
             <h2 className="font-display font-extrabold text-[32px] md:text-[52px] leading-none tracking-[-0.03em] text-ink">
-              How we <span className="text-orange-text">work together</span>
+              How we <span className="text-orange-text whitespace-nowrap">work together</span>
             </h2>
             <p className="font-body text-base sm:text-lg text-ink-2 leading-[1.55] max-w-[420px]">
               Four simple steps, from the first message to the final files.
