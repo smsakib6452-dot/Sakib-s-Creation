@@ -4,7 +4,7 @@ import path from 'path';
 import sharp from 'sharp';
 
 export const runtime = 'nodejs';
-export const alt = "Sakib's Creation — I design brands, social posts and websites";
+export const alt = "Sakib's Creation — I design websites, brands and social posts";
 export const size = {
   width: 1200,
   height: 630,
@@ -112,9 +112,12 @@ export default async function OpenGraphImage() {
                 color: '#1A1714',
               }}
             >
-              <span>I design brands,</span>
-              <span>social posts and</span>
-              <span style={{ color: '#E8571A' }}>websites</span>
+              <div style={{ display: 'flex', gap: '16px' }}>
+                <span>I design</span>
+                <span style={{ color: '#E8571A' }}>websites,</span>
+              </div>
+              <span>brands and</span>
+              <span>social posts</span>
             </div>
 
             <div
@@ -124,7 +127,7 @@ export default async function OpenGraphImage() {
                 color: '#5C564F',
               }}
             >
-              Graphic designer &amp; web developer · Chattogram, Bangladesh
+              Web designer &amp; graphic designer · Chattogram, Bangladesh
             </div>
           </div>
         </div>

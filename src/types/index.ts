@@ -153,3 +153,21 @@ export interface FocusPillar {
   image: string;
 }
 
+export interface DesignWorkImage {
+  gridSrc: string;
+  fullSrc: string;
+  width: number;
+  height: number;
+  alt: string;
+}
+
+export interface DesignWorkItem {
+  id: string;
+  group: 'infinity' | 'logos';
+  title: string;
+  client: string;
+  type: string;
+  isLogoCard?: boolean;
+  images: DesignWorkImage[];
+}
+

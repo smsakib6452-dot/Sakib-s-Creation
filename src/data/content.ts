@@ -9,6 +9,7 @@ import {
   AICreativeNode,
   Experiment,
   JourneyMilestone,
+  DesignWorkItem,
 } from '@/types';
 
 export const SITE_SETTINGS: SiteSettings = {
@@ -340,47 +341,8 @@ export const FEATURED_PROJECTS: Project[] = [
 
 export const SERVICES: ServiceOffering[] = [
   {
-    id: 'srv-01',
-    number: '01',
-    title: 'Brand & logo design',
-    category: 'Brand Identity',
-    tagline: 'A logo and visual style that makes your business easy to recognise.',
-    description:
-      'I design your logo, choose your colours and fonts, and put it all in a simple guide so everything you post or print looks like it comes from the same business.',
-    deliverables: [
-      'Logo files in PNG, SVG and PDF (light and dark versions)',
-      'Colour palette and font choices',
-      'One-page brand guide',
-      'Profile picture and cover image for your social pages',
-    ],
-    processSnippet: 'Short call → Ideas and sketches → Logo options → Final files',
-    tools: ['Adobe Illustrator', 'Adobe Photoshop'],
-    featured: true,
-    order: 1,
-  },
-  {
-    id: 'srv-02',
-    number: '02',
-    title: 'Social media & print design',
-    category: 'Social Media',
-    tagline: 'Posts that look professional and match your brand, plus posters, banners and book pages ready for print.',
-    description:
-      'I design posts, stories and campaign graphics for Facebook and Instagram. I can also make reusable templates so your team can post on time without waiting for a designer.',
-    deliverables: [
-      'Post and story designs in the right sizes',
-      'Event and campaign graphics',
-      'Editable templates for regular posts',
-      'Profile and cover images',
-      'Print-ready posters, banners and book pages',
-    ],
-    processSnippet: 'Your content → Design → Your feedback → Ready-to-post files',
-    tools: ['Adobe Photoshop', 'Adobe Illustrator'],
-    featured: true,
-    order: 2,
-  },
-  {
     id: 'srv-03',
-    number: '03',
+    number: '01',
     title: 'Website design & development',
     category: 'Websites',
     tagline: 'A fast website that works well on phones and brings people to contact you.',
@@ -395,6 +357,45 @@ export const SERVICES: ServiceOffering[] = [
     ],
     processSnippet: 'Plan the pages → Design → Build → Your review → Go live',
     tools: ['Next.js', 'Tailwind CSS', 'Vercel'],
+    featured: true,
+    order: 1,
+  },
+  {
+    id: 'srv-01',
+    number: '02',
+    title: 'Brand & logo design',
+    category: 'Brand Identity',
+    tagline: 'A logo and visual style that makes your business easy to recognise.',
+    description:
+      'I design your logo, choose your colours and fonts, and put it all in a simple guide so everything you post or print looks like it comes from the same business.',
+    deliverables: [
+      'Logo files in PNG, SVG and PDF (light and dark versions)',
+      'Colour palette and font choices',
+      'One-page brand guide',
+      'Profile picture and cover image for your social pages',
+    ],
+    processSnippet: 'Short call → Ideas and sketches → Logo options → Final files',
+    tools: ['Adobe Illustrator', 'Adobe Photoshop'],
+    featured: true,
+    order: 2,
+  },
+  {
+    id: 'srv-02',
+    number: '03',
+    title: 'Social media & print design',
+    category: 'Social Media',
+    tagline: 'Posts that look professional and match your brand, plus posters, banners and book pages ready for print.',
+    description:
+      'I design posts, stories and campaign graphics for Facebook and Instagram. I can also make reusable templates so your team can post on time without waiting for a designer.',
+    deliverables: [
+      'Post and story designs in the right sizes',
+      'Event and campaign graphics',
+      'Editable templates for regular posts',
+      'Profile and cover images',
+      'Print-ready posters, banners and book pages',
+    ],
+    processSnippet: 'Your content → Design → Your feedback → Ready-to-post files',
+    tools: ['Adobe Photoshop', 'Adobe Illustrator'],
     featured: true,
     order: 3,
   },
@@ -580,5 +581,152 @@ export const LEARNING_JOURNEY: JourneyMilestone[] = [
     description:
       'Focused on deep user experience design, mobile ergonomics, scalable design tokens in Figma, and crafting user-friendly digital products for global clients.',
     focusArea: 'UI/UX Architecture & Product Prototyping',
+  },
+];
+
+export const DESIGN_WORK: DesignWorkItem[] = [
+  {
+    id: 'design-flood-relief',
+    group: 'infinity',
+    title: 'Flood relief appeal',
+    client: 'Infinity Bangladesh',
+    type: 'Social media post',
+    images: [
+      {
+        gridSrc: '/images/design/infinity-flood-relief-poster.webp',
+        fullSrc: '/images/design/infinity-flood-relief-poster-full.webp',
+        width: 1024,
+        height: 1024,
+        alt: 'Flood relief appeal poster for Infinity Bangladesh, flood photos placed inside the Infinity logo shape',
+      },
+    ],
+  },
+  {
+    id: 'design-21-february',
+    group: 'infinity',
+    title: '21 February tribute',
+    client: 'Infinity Bangladesh',
+    type: 'Social media post',
+    images: [
+      {
+        gridSrc: '/images/design/infinity-21-february-poster.webp',
+        fullSrc: '/images/design/infinity-21-february-poster-full.webp',
+        width: 1200,
+        height: 1200,
+        alt: 'International Mother Language Day poster with a glowing Shaheed Minar',
+      },
+    ],
+  },
+  {
+    id: 'design-eid-gift',
+    group: 'infinity',
+    title: 'Eid gift campaign',
+    client: 'Infinity Bangladesh',
+    type: 'Social media post',
+    images: [
+      {
+        gridSrc: '/images/design/infinity-eid-gift-campaign.webp',
+        fullSrc: '/images/design/infinity-eid-gift-campaign-full.webp',
+        width: 1200,
+        height: 1200,
+        alt: 'Eid gift distribution campaign poster for Infinity Bangladesh with festive typography and donation details',
+      },
+    ],
+  },
+  {
+    id: 'design-sharodiyo',
+    group: 'infinity',
+    title: 'Sharodiyo greeting',
+    client: 'Infinity Bangladesh',
+    type: 'Social media post',
+    images: [
+      {
+        gridSrc: '/images/design/infinity-sharodiyo-greeting.webp',
+        fullSrc: '/images/design/infinity-sharodiyo-greeting-full.webp',
+        width: 1200,
+        height: 1200,
+        alt: 'Sharodiyo Durga Puja greeting social media post designed for Infinity Bangladesh',
+      },
+    ],
+  },
+  {
+    id: 'design-ramadan-calendar',
+    group: 'infinity',
+    title: 'Ramadan calendar 2026',
+    client: 'Infinity Bangladesh',
+    type: 'Print design (calendar)',
+    images: [
+      {
+        gridSrc: '/images/design/infinity-ramadan-calendar-wall.webp',
+        fullSrc: '/images/design/infinity-ramadan-calendar-wall-full.webp',
+        width: 1200,
+        height: 900,
+        alt: 'Wall calendar print mockup for Infinity Bangladesh 2026 Ramadan sehri and iftar timetable',
+      },
+      {
+        gridSrc: '/images/design/infinity-ramadan-calendar-desk.webp',
+        fullSrc: '/images/design/infinity-ramadan-calendar-desk-full.webp',
+        width: 1200,
+        height: 900,
+        alt: 'Desk calendar print mockup for Infinity Bangladesh 2026 Ramadan timetable',
+      },
+    ],
+  },
+  {
+    id: 'design-condolence',
+    group: 'infinity',
+    title: 'Condolence banner',
+    client: 'Infinity Bangladesh',
+    type: 'Banner',
+    images: [
+      {
+        gridSrc: '/images/design/infinity-condolence-banner.webp',
+        fullSrc: '/images/design/infinity-condolence-banner-full.webp',
+        width: 1200,
+        height: 600,
+        alt: 'Wide condolence banner designed for Infinity Bangladesh with clean commemorative typography',
+      },
+    ],
+  },
+  {
+    id: 'design-akhis-makeover',
+    group: 'logos',
+    title: "Akhi's Makeover logo",
+    client: 'Beauty salon, Chattogram',
+    type: 'Logo design',
+    isLogoCard: true,
+    images: [
+      {
+        gridSrc: '/images/design/akhis-makeover-logo.webp',
+        fullSrc: '/images/design/akhis-makeover-logo-full.webp',
+        width: 1200,
+        height: 1200,
+        alt: "Brand logo mark for Akhi's Makeover beauty salon in Chattogram",
+      },
+      {
+        gridSrc: '/images/design/akhis-makeover-logo-mockup.webp',
+        fullSrc: '/images/design/akhis-makeover-logo-mockup-full.webp',
+        width: 1200,
+        height: 1200,
+        alt: "Akhi's Makeover logo presented on a textured brand stationery mockup",
+      },
+    ],
+  },
+  {
+    id: 'design-sakibs-creation',
+    group: 'logos',
+    title: "Sakib's Creation brand",
+    client: 'My own brand',
+    type: 'Logo design',
+    isLogoCard: true,
+    images: [
+      {
+        gridSrc: '/brand/logo-dark.svg',
+        fullSrc: '/brand/logo-dark.svg',
+        width: 1080,
+        height: 434,
+        alt: "Sakib's Creation studio logo featuring the geometric SC monogram and wordmark",
+      },
+    ],
   },
 ];

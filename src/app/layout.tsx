@@ -18,9 +18,9 @@ const archivoBlack = Archivo_Black({
 });
 
 export const metadata: Metadata = {
-  title: "Graphic Designer & Web Developer in Chattogram | Sakib's Creation",
+  title: "Web Designer & Graphic Designer in Chattogram | Sakib's Creation",
   description:
-    'Sakib — graphic designer and web developer in Chattogram, Bangladesh. Brand design, social media & print design, and fast websites for growing businesses.',
+    'Sakib — web designer and graphic designer in Chattogram, Bangladesh. Fast, mobile-friendly websites, logos, social media and print for growing businesses.',
   keywords: [
     "Sakib's Creation",
     'Graphic Designer',
@@ -45,9 +45,9 @@ export const metadata: Metadata = {
     telephone: false,
   },
   openGraph: {
-    title: "Graphic Designer & Web Developer in Chattogram | Sakib's Creation",
+    title: "Web Designer & Graphic Designer in Chattogram | Sakib's Creation",
     description:
-      'Sakib — graphic designer and web developer in Chattogram, Bangladesh. Brand design, social media & print design, and fast websites for growing businesses.',
+      'Sakib — web designer and graphic designer in Chattogram, Bangladesh. Fast, mobile-friendly websites, logos, social media and print for growing businesses.',
     url: 'https://sakibscreation.vercel.app',
     siteName: "Sakib's Creation",
     locale: 'en_US',
@@ -55,9 +55,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: "Graphic Designer & Web Developer in Chattogram | Sakib's Creation",
+    title: "Web Designer & Graphic Designer in Chattogram | Sakib's Creation",
     description:
-      'Sakib — graphic designer and web developer in Chattogram, Bangladesh. Brand design, social media & print design, and fast websites for growing businesses.',
+      'Sakib — web designer and graphic designer in Chattogram, Bangladesh. Fast, mobile-friendly websites, logos, social media and print for growing businesses.',
   },
   robots: {
     index: true,
@@ -80,7 +80,7 @@ const jsonLd = {
       '@id': 'https://sakibscreation.vercel.app/#person',
       name: 'Md Shahidul Alam Sakib',
       alternateName: ['Sakib', 'SM Sakib', 'Shahidul Alam Sakib'],
-      jobTitle: 'Graphic Designer & Web Developer',
+      jobTitle: 'Web Designer & Graphic Designer',
       image: 'https://sakibscreation.vercel.app/images/sakib-portrait.webp',
       url: 'https://sakibscreation.vercel.app',
       sameAs: socialUrls,

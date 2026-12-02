@@ -12,6 +12,7 @@ interface NavbarProps {
 
 const NAV_ITEMS = [
   { label: 'Work', href: '#work' },
+  { label: 'Design', href: '#design' },
   { label: 'Services', href: '#services' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },

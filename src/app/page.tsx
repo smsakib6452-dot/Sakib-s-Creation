@@ -9,6 +9,7 @@ import Navbar from '@/components/common/Navbar';
 import Hero from '@/components/sections/Hero';
 import Introduction from '@/components/sections/Introduction';
 import FeaturedWorks from '@/components/sections/FeaturedWorks';
+import DesignWork from '@/components/sections/DesignWork';
 import ServicesShowcase from '@/components/sections/ServicesShowcase';
 import ProcessSection from '@/components/sections/ProcessSection';
 import FinalCTA from '@/components/sections/FinalCTA';
@@ -47,10 +48,13 @@ export default function Home() {
         {/* 1. Hero Section (with Meta Row) */}
         <Hero onOpenInquiry={() => openInquiry()} />
 
-        {/* 2. Selected Work / Project Stack */}
+        {/* 2. Selected Websites Stack */}
         <FeaturedWorks onSelectProject={(proj) => setSelectedProject(proj)} />
 
-        {/* 3. Core Services Showcase */}
+        {/* 3. Graphic Design Portfolio */}
+        <DesignWork />
+
+        {/* 4. Core Services Showcase */}
         <ServicesShowcase onOpenInquiry={openInquiry} />
 
         {/* 4. Introduction & About */}

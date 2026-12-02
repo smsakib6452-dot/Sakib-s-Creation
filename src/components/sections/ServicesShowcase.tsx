@@ -142,6 +142,17 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
                       How it goes: {service.processSnippet}
                     </p>
 
+                    {(service.id === 'srv-01' || service.id === 'srv-02') && (
+                      <div className="pt-1">
+                        <a
+                          href="#design"
+                          className="min-h-[44px] inline-flex items-center font-body text-sm font-semibold text-ink hover:text-orange-text hover:underline underline-offset-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text rounded-md"
+                        >
+                          See design work &rarr;
+                        </a>
+                      </div>
+                    )}
+
                     {service.id === 'srv-03' && (
                       <div className="pt-1">
                         <a

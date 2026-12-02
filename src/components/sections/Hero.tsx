@@ -27,11 +27,11 @@ interface HeroProps {
   onOpenInquiry?: () => void;
 }
 
-const ROTATING_WORDS = ['brands', 'social posts', 'websites'] as const;
+const ROTATING_WORDS = ['websites', 'brands', 'social posts'] as const;
 
 const META_ITEMS = [
   { label: 'BASED IN', value: 'Chattogram, Bangladesh' },
-  { label: 'I MAKE', value: 'Logos, posts & websites' },
+  { label: 'I MAKE', value: 'Websites, logos & posts' },
   { label: 'TOOLS', value: 'Illustrator, Photoshop, Next.js' },
   { label: 'CLIENTS', value: 'Bangladesh & worldwide' },
 ] as const;
@@ -127,7 +127,7 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
 
             {/* Semantic H1 for SEO & Screen Readers; Visual Headline Below */}
             <h1 className="sr-only">
-              Hi, I&apos;m Sakib. I design brands, social posts and websites.
+              Hi, I&apos;m Sakib. I design websites, brands and social posts.
             </h1>
             <p
               aria-hidden="true"
@@ -149,7 +149,7 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
 
             {/* Lead Paragraph */}
             <p className="font-body text-lg sm:text-[20px] text-ink-2 max-w-[560px] leading-[1.55]">
-              Logos, social media posts and fast websites for growing businesses, made by one person from first sketch to launch.
+              Websites, logos and social posts for growing businesses, made by one person from first sketch to launch.
             </p>
 
             {/* Primary & Secondary Pill CTAs (52px height) */}

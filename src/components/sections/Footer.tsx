@@ -6,6 +6,7 @@ import Container from '../common/Container';
 
 const FOOTER_PAGES = [
   { label: 'Work', href: '#work' },
+  { label: 'Design', href: '#design' },
   { label: 'Services', href: '#services' },
   { label: 'About', href: '#about' },
   { label: 'Process', href: '#process' },
