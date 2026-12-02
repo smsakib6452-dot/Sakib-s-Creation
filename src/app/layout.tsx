@@ -79,7 +79,8 @@ const jsonLd = {
     {
       '@type': 'Person',
       '@id': 'https://sakibscreation.vercel.app/#person',
-      name: 'Sakib',
+      name: 'Md Shahidul Alam Sakib',
+      alternateName: ['Sakib', 'SM Sakib', 'Shahidul Alam Sakib'],
       jobTitle: 'Graphic Designer & Web Developer',
       image: 'https://sakibscreation.vercel.app/images/sakib-portrait.webp',
       url: 'https://sakibscreation.vercel.app',

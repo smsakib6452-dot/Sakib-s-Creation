@@ -55,7 +55,10 @@ export default function Introduction() {
             {/* Bio Paragraphs */}
             <div className="space-y-4 font-body text-[18px] sm:text-[20px] leading-[1.55] text-ink-2 max-w-[680px]">
               {ABOUT_ME.bio.map((para, idx) => (
-                <p key={idx}>{para}</p>
+                <p key={idx}>
+                  {idx === 0 ? "I'm Md Shahidul Alam Sakib, Sakib to most people. " : ''}
+                  {para}
+                </p>
               ))}
             </div>
 

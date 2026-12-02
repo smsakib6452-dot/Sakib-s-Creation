@@ -90,7 +90,7 @@ export default function Footer() {
 
         {/* Bottom Row */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-body text-sm text-paper/75">
-          <span>&copy; 2026 Sakib&apos;s Creation</span>
+          <span>&copy; 2026 Sakib&apos;s Creation &middot; Md Shahidul Alam Sakib</span>
 
           <button
             type="button"
