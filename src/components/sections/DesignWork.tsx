@@ -148,7 +148,7 @@ export default function DesignWork() {
           </h2>
 
           <p className="font-body text-sm sm:text-base text-ink-2">
-            Posters, print and logos for real clients in Chattogram.
+            Posters, print and logos for organisations and businesses in Chattogram.
           </p>
         </div>
 
@@ -159,7 +159,7 @@ export default function DesignWork() {
               Infinity Bangladesh
             </h3>
             <p className="font-body text-base text-ink-2 max-w-[680px]">
-              A youth-led volunteer organisation in Chattogram. I design their social posts, banners and print.
+              A youth-led volunteer organisation in Chattogram. I&apos;ve been part of it since 2015, designed for it since 2019, and now serve as its president.
             </p>
           </div>
 

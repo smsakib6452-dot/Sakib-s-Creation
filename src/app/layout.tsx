@@ -101,6 +101,16 @@ const jsonLd = {
       worksFor: {
         '@id': 'https://sakibscreation.vercel.app/#business',
       },
+      memberOf: {
+        '@type': 'OrganizationRole',
+        roleName: 'President',
+        startDate: '2026',
+        memberOf: {
+          '@type': 'Organization',
+          name: 'Infinity Bangladesh',
+          url: 'https://infinitybangladesh.vercel.app/',
+        },
+      },
     },
     {
       '@type': 'ProfessionalService',
