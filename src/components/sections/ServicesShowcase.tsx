@@ -67,7 +67,7 @@ export default function ServicesShowcase({ onOpenInquiry }: ServicesShowcaseProp
         >
         {/* Left-Aligned Section Heading */}
         <h2 className="font-display font-extrabold text-[36px] md:text-[64px] leading-none tracking-[-0.03em] text-ink">
-          What I can do <span className="text-orange-text whitespace-nowrap">for you</span>
+          What I can do <span className="whitespace-nowrap">for you</span>
         </h2>
 
         {/* Divided Services List Rows */}

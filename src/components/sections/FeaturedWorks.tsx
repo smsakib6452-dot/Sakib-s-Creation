@@ -22,7 +22,7 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 sm:pb-8 border-b border-line gap-4">
           <h2 className="font-display font-extrabold text-[36px] md:text-[64px] leading-none tracking-[-0.03em] text-ink">
-            Selected <span className="text-orange-text whitespace-nowrap">websites</span>
+            Selected <span className="whitespace-nowrap">websites</span>
           </h2>
 
           <p className="font-body text-sm sm:text-base text-ink-2">

@@ -453,7 +453,7 @@ export const PROCESS_STEPS: ProcessStep[] = [
     title: 'Ready to use',
     shortSummary: 'You get final files, or your website goes live.',
     description:
-      'You receive final files in the formats you need. Websites are published, checked on phones, and set up so Google can find them.',
+      'You receive final files in the formats you need. Websites are published, checked on phones first, and set up so Google can find them.',
     activities: [
       'Final files',
       'Website published',

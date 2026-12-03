@@ -59,7 +59,7 @@ export default function Introduction() {
           {/* Left Column (5 cols): Editorial Heading */}
           <div className="lg:col-span-5">
             <h2 className="font-display font-extrabold text-[36px] md:text-[64px] leading-none tracking-[-0.03em] text-ink">
-              One person, from <span className="text-orange-text whitespace-nowrap">sketch to launch</span>
+              One person, from sketch to launch
             </h2>
           </div>
 
@@ -73,29 +73,6 @@ export default function Introduction() {
                   {para}
                 </p>
               ))}
-            </div>
-
-            {/* What you can expect */}
-            <div className="space-y-4 pt-2">
-              <h3 className="font-body text-sm font-semibold text-ink">
-                What you can expect
-              </h3>
-
-              <div className="border-y border-line divide-y divide-line">
-                {ABOUT_ME.values.map((val, vIdx) => (
-                  <div
-                    key={vIdx}
-                    className="py-4 md:py-5 grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-6 items-baseline"
-                  >
-                    <span className="md:col-span-5 font-display font-extrabold text-[22px] leading-[1.15] tracking-[-0.02em] text-ink">
-                      {val.title}
-                    </span>
-                    <p className="md:col-span-7 font-body text-base text-ink-2 leading-[1.6]">
-                      {val.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
             </div>
 
             {/* Text Link to Contact */}

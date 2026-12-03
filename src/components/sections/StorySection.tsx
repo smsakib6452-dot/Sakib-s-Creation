@@ -32,7 +32,7 @@ const STORY_ENTRIES: StoryEntry[] = [
     title: 'AI training course (2 months)',
     organisation: 'Department of Youth Development, Government of Bangladesh',
     bullets: [
-      'Selected for the first batch: 50 classes, 300 hours, completed with a certificate.',
+      'Selected for the first batch of a 2-month course.',
     ],
     bigLabel: '2026',
   },
@@ -193,7 +193,7 @@ export default function StorySection() {
           <div className="lg:col-span-5 lg:sticky lg:top-[120px] space-y-6">
             <div className="space-y-4">
               <h2 className="font-display font-extrabold text-[36px] md:text-[64px] leading-none tracking-[-0.03em] text-ink">
-                How I <span className="text-orange-text whitespace-nowrap">got here</span>
+                How I <span className="whitespace-nowrap">got here</span>
               </h2>
               <p className="font-body text-base sm:text-lg text-ink-2 leading-[1.55] max-w-[420px]">
                 Infinity&apos;s work is team work. These are the roles I&apos;ve held, and the things we did together.

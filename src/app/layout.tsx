@@ -115,18 +115,6 @@ const jsonLd = {
         '@type': 'CollegeOrUniversity',
         name: 'National University, Bangladesh',
       },
-      hasCredential: [
-        {
-          '@type': 'EducationalOccupationalCredential',
-          name: 'AI training course (300 hours)',
-          credentialCategory: 'certificate',
-          recognizedBy: {
-            '@type': 'GovernmentOrganization',
-            name: 'Department of Youth Development, Government of Bangladesh',
-          },
-          dateCreated: '2026',
-        },
-      ],
     },
     {
       '@type': 'ProfessionalService',
