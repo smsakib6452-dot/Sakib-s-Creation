@@ -76,7 +76,7 @@ export default function Navbar({ onOpenInquiry }: NavbarProps) {
           <div
             className={`flex items-center justify-between gap-2 sm:gap-4 transition-all duration-300 ${
               isScrolled
-                ? 'px-3 sm:px-6 py-2 rounded-full bg-paper/95 border border-line'
+                ? 'px-3 sm:px-6 py-2 rounded-full bg-paper/95 [@supports(backdrop-filter:blur(1px))]:bg-white/55 [@supports(-webkit-backdrop-filter:blur(1px))]:bg-white/55 backdrop-blur-[18px] backdrop-saturate-[1.6] border border-white/85 shadow-[0_8px_30px_rgba(60,40,20,0.08),inset_0_1px_0_rgba(255,255,255,0.9)]'
                 : 'px-0 py-1.5 rounded-full bg-transparent border border-transparent'
             }`}
           >
