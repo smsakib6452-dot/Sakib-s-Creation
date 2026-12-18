@@ -26,7 +26,7 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
           </h2>
 
           <p className="font-body text-base sm:text-lg text-ink-2 max-w-[560px] mt-3">
-            All five are live. Open any of them.
+            Live sites, each designed and built by me.
           </p>
         </div>
 
