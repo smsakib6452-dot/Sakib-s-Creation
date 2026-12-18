@@ -12,8 +12,8 @@ interface MobileMenuProps {
 }
 
 const NAV_LINKS = [
-  { label: 'Work', href: '#work' },
-  { label: 'Design', href: '#design' },
+  { label: 'Websites', href: '#work' },
+  { label: 'Graphic design', href: '#design' },
   { label: 'Services', href: '#services' },
   { label: 'About', href: '#about' },
   { label: 'Story', href: '#story' },

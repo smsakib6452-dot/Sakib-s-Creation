@@ -16,17 +16,17 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
     <section
       id="work"
       className="relative w-full scroll-mt-24 py-[72px] md:py-32 bg-paper border-t border-line"
-      aria-label="Selected websites"
+      aria-label="Websites"
     >
       <Container className="space-y-12 sm:space-y-16">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 sm:pb-8 border-b border-line gap-4">
+        <div className="pb-6 sm:pb-8 border-b border-line">
           <h2 className="font-display font-extrabold text-[36px] md:text-[64px] leading-none tracking-[-0.03em] text-ink">
-            Selected <span className="whitespace-nowrap">websites</span>
+            Websites
           </h2>
 
-          <p className="font-body text-sm sm:text-base text-ink-2">
-            Five real websites, all live.
+          <p className="font-body text-base sm:text-lg text-ink-2 max-w-[560px] mt-3">
+            All five are live. Open any of them.
           </p>
         </div>
 

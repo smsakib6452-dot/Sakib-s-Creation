@@ -138,16 +138,16 @@ export default function DesignWork() {
     <section
       id="design"
       className="relative w-full scroll-mt-24 py-[72px] md:py-32 bg-paper border-t border-line"
-      aria-label="Design work"
+      aria-label="Graphic design"
     >
       <Container className="space-y-12 md:space-y-16">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between pb-6 sm:pb-8 border-b border-line gap-4">
+        <div className="pb-6 sm:pb-8 border-b border-line">
           <h2 className="font-display font-extrabold text-[36px] md:text-[64px] leading-none tracking-[-0.03em] text-ink">
-            Design <span className="whitespace-nowrap">work</span>
+            Graphic design
           </h2>
 
-          <p className="font-body text-sm sm:text-base text-ink-2">
+          <p className="font-body text-base sm:text-lg text-ink-2 max-w-[560px] mt-3">
             Posters, print and logos for organisations and businesses in Chattogram.
           </p>
         </div>

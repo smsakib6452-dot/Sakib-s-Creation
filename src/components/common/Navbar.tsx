@@ -11,8 +11,8 @@ interface NavbarProps {
 }
 
 const NAV_ITEMS = [
-  { label: 'Work', href: '#work' },
-  { label: 'Design', href: '#design' },
+  { label: 'Websites', href: '#work' },
+  { label: 'Graphic design', href: '#design' },
   { label: 'Services', href: '#services' },
   { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
@@ -98,7 +98,7 @@ export default function Navbar({ onOpenInquiry }: NavbarProps) {
                   key={item.label}
                   type="button"
                   onClick={(e) => handleNavClick(e, item.href)}
-                  className="font-body text-sm font-medium text-ink-2 hover:text-ink transition-colors duration-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text rounded-md py-1"
+                  className="font-body text-sm font-medium text-ink-2 hover:text-ink transition-colors duration-200 cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-text rounded-md py-1"
                 >
                   {item.label}
                 </button>
@@ -107,7 +107,7 @@ export default function Navbar({ onOpenInquiry }: NavbarProps) {
 
             {chattogramTime && (
               <div
-                className="hidden md:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper-2 border border-line font-body text-xs text-ink-2 whitespace-nowrap"
+                className="hidden xl:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-paper-2 border border-line font-body text-xs text-ink-2 whitespace-nowrap"
                 aria-label={`Local time in Chattogram: ${chattogramTime}`}
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-success shrink-0" aria-hidden="true" />
