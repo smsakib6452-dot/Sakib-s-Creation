@@ -22,12 +22,8 @@ export default function FeaturedWorks({ onSelectProject }: FeaturedWorksProps) {
         {/* Section Header */}
         <div className="pb-6 sm:pb-8 border-b border-line">
           <h2 className="font-display font-extrabold text-[36px] md:text-[64px] leading-none tracking-[-0.03em] text-ink">
-            Websites
+            Websites I designed and built
           </h2>
-
-          <p className="font-body text-base sm:text-lg text-ink-2 max-w-[560px] mt-3">
-            Live sites, each designed and built by me.
-          </p>
         </div>
 
         {/* Sticky Project Stack */}
