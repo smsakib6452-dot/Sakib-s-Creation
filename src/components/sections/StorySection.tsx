@@ -51,8 +51,17 @@ const STORY_ENTRIES: StoryEntry[] = [
     periodLabel: '2023',
     title: 'M.Sc in Botany',
     organisation: 'National University · B.Sc in Botany, 2022',
-    bullets: ['Trained in graphic design alongside my studies.'],
+    bullets: ['Studied botany while designing for Infinity Bangladesh.'],
     bigLabel: '2023',
+  },
+  {
+    id: 'story-2020',
+    period: <span className="whitespace-nowrap">June — December 2020</span>,
+    periodLabel: 'June — December 2020',
+    title: 'Graphic design course',
+    organisation: 'Arafat IT Institute, Chattogram',
+    bullets: ['Formal training in graphic design, alongside my design work for Infinity Bangladesh.'],
+    bigLabel: '2020',
   },
   {
     id: 'story-2019',
@@ -62,10 +71,6 @@ const STORY_ENTRIES: StoryEntry[] = [
     organisation: 'Infinity Bangladesh',
     bullets: [
       'Posts, banners, print and Ramadan calendars for the team since 2019.',
-      <React.Fragment key="arafat">
-        Graphic design course at Arafat IT Institute (
-        <span className="whitespace-nowrap">June — December 2020</span>).
-      </React.Fragment>,
       "Built and launched Infinity's website in 2026.",
     ],
     bigLabel: '2019',

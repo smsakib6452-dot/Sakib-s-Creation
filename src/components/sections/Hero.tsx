@@ -26,12 +26,12 @@ interface HeroProps {
   onOpenInquiry?: () => void;
 }
 
-const ROTATING_WORDS = ['websites', 'brands', 'social posts'] as const;
+const ROTATING_WORDS = ['websites', 'logos', 'posters', 'social posts'] as const;
 
 const META_ITEMS = [
   { label: 'Based in', value: 'Chattogram, Bangladesh' },
   { label: 'I make', value: 'Websites, logos & posts' },
-  { label: 'Tools', value: 'Illustrator, Photoshop, Next.js' },
+  { label: 'Designing for', value: 'Infinity Bangladesh, since 2019' },
   { label: 'Clients', value: 'Bangladesh & worldwide' },
 ] as const;
 
@@ -116,7 +116,7 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
 
             {/* Semantic H1 for SEO & Screen Readers; Visual Headline Below */}
             <h1 className="sr-only">
-              Hi, I&apos;m Sakib. I design websites, brands and social posts.
+              Hi, I&apos;m Sakib. I design websites, logos, posters and social posts.
             </h1>
             <p
               aria-hidden="true"
