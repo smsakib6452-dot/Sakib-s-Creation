@@ -1,11 +1,10 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import gsap from 'gsap';
-import { ArrowUpRight } from 'lucide-react';
 import MagneticButton from '../common/MagneticButton';
 import Container from '../common/Container';
+import HeroPortraitFrame from '../common/HeroPortraitFrame';
 import { SITE_SETTINGS } from '@/data/content';
 
 function WhatsAppIcon() {
@@ -30,17 +29,16 @@ interface HeroProps {
 const ROTATING_WORDS = ['websites', 'brands', 'social posts'] as const;
 
 const META_ITEMS = [
-  { label: 'BASED IN', value: 'Chattogram, Bangladesh' },
-  { label: 'I MAKE', value: 'Websites, logos & posts' },
-  { label: 'TOOLS', value: 'Illustrator, Photoshop, Next.js' },
-  { label: 'CLIENTS', value: 'Bangladesh & worldwide' },
+  { label: 'Based in', value: 'Chattogram, Bangladesh' },
+  { label: 'I make', value: 'Websites, logos & posts' },
+  { label: 'Tools', value: 'Illustrator, Photoshop, Next.js' },
+  { label: 'Clients', value: 'Bangladesh & worldwide' },
 ] as const;
 
 export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
   void _onOpenInquiry;
 
   const contentRef = useRef<HTMLDivElement>(null);
-  const portraitRef = useRef<HTMLDivElement>(null);
   const metaRef = useRef<HTMLDivElement>(null);
 
   const [wordIndex, setWordIndex] = useState(0);
@@ -81,15 +79,6 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
       );
     }
 
-    if (portraitRef.current) {
-      tl.fromTo(
-        portraitRef.current,
-        { opacity: 0, y: 12 },
-        { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out', clearProps: 'opacity,transform' },
-        0.08
-      );
-    }
-
     if (metaRef.current) {
       tl.fromTo(
         metaRef.current,
@@ -113,11 +102,11 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
     >
       <Container>
         {/* Main 12-Column Editorial Hero */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-end">
-          {/* Left Column (8 of 12): Availability, H1, Lead, CTAs */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+          {/* Left Column (7 of 12): Availability, H1, Lead, CTAs */}
           <div
             ref={contentRef}
-            className="lg:col-span-8 pb-2 sm:pb-4 lg:pb-14 space-y-6 sm:space-y-7"
+            className="lg:col-span-7 pb-0 lg:py-8 space-y-6 sm:space-y-7"
           >
             {/* Availability Line */}
             <div className="inline-flex items-center gap-2.5 text-sm font-body text-ink-2">
@@ -131,7 +120,7 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
             </h1>
             <p
               aria-hidden="true"
-              className="font-display font-extrabold text-[44px] sm:text-6xl lg:text-[88px] leading-none tracking-[-0.03em] text-ink"
+              className="font-display font-extrabold text-[44px] sm:text-6xl lg:text-[72px] xl:text-[88px] leading-none tracking-[-0.03em] text-ink"
             >
               Hi, I&apos;m Sakib.
               <br />
@@ -159,10 +148,7 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
                 href="#work"
                 className="h-[52px] px-7 rounded-full bg-orange hover:bg-ink text-on-orange hover:text-paper font-body text-sm font-semibold transition-colors duration-200"
               >
-                <span className="inline-flex items-center gap-2">
-                  <span>See my work</span>
-                  <ArrowUpRight className="w-4 h-4 shrink-0" aria-hidden="true" />
-                </span>
+                <span>See my work</span>
               </MagneticButton>
 
               <MagneticButton
@@ -180,24 +166,15 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
             </div>
           </div>
 
-          {/* Right Column (4 of 12): Transparent Cut-Out Portrait Flush to Meta Top Border */}
-          <div
-            ref={portraitRef}
-            className="lg:col-span-4 flex items-end justify-center lg:justify-end self-end"
-          >
-            <Image
-              src="/images/sakib-portrait.webp"
-              alt="Sakib, graphic designer and web developer in Chattogram"
-              width={1612}
-              height={1612}
-              priority
-              sizes="(min-width: 1024px) 480px, 80vw"
-              className="block w-full max-w-[300px] sm:max-w-[360px] lg:w-[480px] lg:max-w-none lg:ml-auto lg:-mr-6 xl:-mr-10 h-auto object-contain object-bottom"
-            />
+          {/* Right Column (5 of 12): Designer Canvas Frame Flush to Meta Top Border */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end self-end pt-6 lg:pt-8 pb-0">
+            <div className="w-full max-w-[420px] lg:max-w-[580px] mx-auto lg:mx-0 lg:ml-auto">
+              <HeroPortraitFrame />
+            </div>
           </div>
         </div>
 
-        {/* Meta Row Directly Beneath Hero (Flush with Portrait Bottom) */}
+        {/* Meta Row Directly Beneath Hero (Flush with Frame Bottom) */}
         <div
           ref={metaRef}
           className="border-y border-line grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-line"
@@ -211,7 +188,7 @@ export default function Hero({ onOpenInquiry: _onOpenInquiry }: HeroProps) {
                 idx < 2 ? 'border-t-0' : ''
               }`}
             >
-              <span className="block font-body text-xs uppercase tracking-wide text-ink-3 font-medium">
+              <span className="block font-body text-sm text-ink-3 font-medium">
                 {item.label}
               </span>
               <span className="block font-body text-base text-ink font-medium mt-1">
